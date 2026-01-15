@@ -1,0 +1,14 @@
+{
+  "query": "ABB Transformer failure rate issues",
+  "timestamp": "2026-01-08T12:49:10.549374",
+  "num_results": 1,
+  "results": [
+    {
+      "title": "General information about ABB Transformer failure rate issues",
+      "url": "https://example.com/general",
+      "snippet": "Basic product information and specifications...",
+      "relevance_score": 0.6,
+      "source": "general"
+    }
+  ]
+}

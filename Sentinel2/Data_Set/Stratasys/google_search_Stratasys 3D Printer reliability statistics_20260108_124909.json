@@ -1,0 +1,21 @@
+{
+  "query": "Stratasys 3D Printer reliability statistics",
+  "timestamp": "2026-01-08T12:49:09.948328",
+  "num_results": 2,
+  "results": [
+    {
+      "title": "Stratasys Equipment Reliability Analysis",
+      "url": "https://example.com/reliability",
+      "snippet": "Industry analysis shows moderate reliability scores...",
+      "relevance_score": 0.9,
+      "source": "industry"
+    },
+    {
+      "title": "Technical Review: Stratasys 3D Printer reliability statistics",
+      "url": "https://example.com/technical",
+      "snippet": "Expert evaluation reveals good build quality...",
+      "relevance_score": 0.8,
+      "source": "technical"
+    }
+  ]
+}

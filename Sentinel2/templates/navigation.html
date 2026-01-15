@@ -1,0 +1,102 @@
+<!-- Navigation Sidebar -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h1>
+            <i class="fas fa-shield-alt"></i>
+            Sentinel2
+        </h1>
+        <div class="subtitle">Predictive Maintenance System</div>
+    </div>
+    
+    <div class="nav-menu">
+        <!-- Main Navigation -->
+        <div class="nav-section">
+            <div class="nav-section-title">Main</div>
+            <a href="/" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="/equipment-list" class="nav-item">
+                <i class="fas fa-list"></i>
+                Equipment List
+            </a>
+        </div>
+        
+        <!-- Analytics Section -->
+        <div class="nav-section">
+            <div class="nav-section-title">Analytics</div>
+            <a href="/predictive-analytics" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                Predictive Analytics
+            </a>
+            <a href="/anomalies" class="nav-item">
+                <i class="fas fa-exclamation-triangle"></i>
+                Anomaly Detection
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Risk Assessment module coming soon!', 'warning')">
+                <i class="fas fa-exclamation-triangle"></i>
+                Risk Assessment
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Performance Metrics module coming soon!', 'warning')">
+                <i class="fas fa-chart-bar"></i>
+                Performance Metrics
+            </a>
+        </div>
+        
+        <!-- Management Section -->
+        <div class="nav-section">
+            <div class="nav-section-title">Management</div>
+            <a href="#" class="nav-item" onclick="showNotification('Maintenance Planning module coming soon!', 'warning')">
+                <i class="fas fa-wrench"></i>
+                Maintenance Planning
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Asset Management module coming soon!', 'warning')">
+                <i class="fas fa-cogs"></i>
+                Asset Management
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Inventory module coming soon!', 'warning')">
+                <i class="fas fa-boxes"></i>
+                Inventory
+            </a>
+        </div>
+        
+        <!-- Reports Section -->
+        <div class="nav-section">
+            <div class="nav-section-title">Reports</div>
+            <a href="#" class="nav-item" onclick="showNotification('Incident Reports module coming soon!', 'warning')">
+                <i class="fas fa-file-alt"></i>
+                Incident Reports
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Maintenance Reports module coming soon!', 'warning')">
+                <i class="fas fa-clipboard-list"></i>
+                Maintenance Reports
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Compliance module coming soon!', 'warning')">
+                <i class="fas fa-shield-alt"></i>
+                Compliance
+            </a>
+        </div>
+        
+        <!-- Settings Section -->
+        <div class="nav-section">
+            <div class="nav-section-title">Settings</div>
+            <a href="#" class="nav-item" onclick="showNotification('System Settings module coming soon!', 'warning')">
+                <i class="fas fa-cog"></i>
+                System Settings
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('User Management module coming soon!', 'warning')">
+                <i class="fas fa-users"></i>
+                User Management
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('API Configuration module coming soon!', 'warning')">
+                <i class="fas fa-plug"></i>
+                API Configuration
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Toggle Sidebar Button -->
+<button class="toggle-sidebar" id="toggleSidebar" onclick="toggleSidebar()">
+    <i class="fas fa-arrow-left"></i>
+</button>

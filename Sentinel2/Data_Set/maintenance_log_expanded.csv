@@ -1,0 +1,940 @@
+equipment_id,maintenance_date,service_type,description,technician,parts_used,cost,duration_hours,next_due_date,status
+EQP-001,2022-02-18,Corrective,Replace failed parts,Lisa Park,Maintenance parts for Valve System,4300.14,8.7,2022-07-24,Completed
+EQP-001,2021-01-12,Corrective,Fix reported issue,John Smith,Maintenance parts for Valve System,6248.53,7.4,2021-02-26,Completed
+EQP-001,2023-06-02,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Valve System,827.98,6.5,2023-09-13,Completed
+EQP-001,2021-01-23,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Valve System,1985.5,4.5,2021-05-21,Completed
+EQP-001,2019-07-29,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Valve System,1266.56,7.5,2019-11-29,Completed
+EQP-001,2018-01-29,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Valve System,1169.15,2.2,2018-12-01,Completed
+EQP-001,2022-07-27,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Valve System,355.09,7.2,2022-08-31,Completed
+EQP-001,2021-01-12,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Valve System,4794.04,13.7,2021-03-08,Completed
+EQP-002,2025-06-15,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Laser Cutter,1749.7,7.6,2025-11-03,Completed
+EQP-002,2025-06-15,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Laser Cutter,6802.85,10.4,2025-09-26,Completed
+EQP-002,2024-03-12,Preventive,Preventive system check,Lisa Park,Maintenance parts for Laser Cutter,923.65,3.4,2024-07-27,Completed
+EQP-002,2024-04-30,Corrective,Fix reported issue,Tom Wilson,Maintenance parts for Laser Cutter,1004.52,13.6,2024-09-28,Completed
+EQP-002,2024-08-25,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Laser Cutter,1372.77,3.8,2025-04-25,Completed
+EQP-002,2025-12-03,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Laser Cutter,3607.36,7.0,2026-05-13,Completed
+EQP-003,2025-01-24,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Assembly Line,6970.32,10.9,2025-04-18,Completed
+EQP-003,2025-06-01,Predictive,Data-driven maintenance,Lisa Park,Maintenance parts for Assembly Line,2823.52,9.5,2025-07-16,Completed
+EQP-003,2025-04-27,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Assembly Line,632.67,6.5,2025-12-26,Completed
+EQP-004,2022-11-15,Predictive,Condition-based maintenance,Mike Johnson,Maintenance parts for Industrial Robot,2011.6,10.6,2023-02-21,Completed
+EQP-004,2024-09-16,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Industrial Robot,625.03,3.4,2025-03-01,Completed
+EQP-004,2021-03-29,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Industrial Robot,1035.49,5.4,2022-02-05,Completed
+EQP-004,2024-09-17,Predictive,Predictive maintenance service,Mike Johnson,Maintenance parts for Industrial Robot,730.27,4.2,2024-12-22,Completed
+EQP-004,2024-10-11,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Industrial Robot,7728.4,9.8,2024-11-15,Completed
+EQP-004,2025-11-27,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Industrial Robot,1924.32,10.8,2026-04-10,Completed
+EQP-004,2024-11-07,Corrective,Repair malfunctioning component,Sarah Davis,Maintenance parts for Industrial Robot,3476.71,14.1,2025-01-11,Completed
+EQP-005,2024-06-19,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Industrial Robot,4414.68,13.9,2024-11-30,Completed
+EQP-005,2023-08-19,Predictive,Predictive maintenance service,Mike Johnson,Maintenance parts for Industrial Robot,1919.52,10.0,2023-12-07,Completed
+EQP-006,2024-11-17,Predictive,Predictive maintenance service,Tom Wilson,Maintenance parts for Motor System,689.55,4.6,2025-02-25,Completed
+EQP-006,2025-05-13,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Motor System,300.67,5.2,2025-10-07,Completed
+EQP-006,2025-09-30,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Motor System,1933.97,7.3,2026-03-13,Completed
+EQP-006,2025-07-20,Corrective,Fix reported issue,John Smith,Maintenance parts for Motor System,658.06,15.6,2025-08-27,Completed
+EQP-006,2024-11-21,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Motor System,756.68,7.8,2025-08-23,Completed
+EQP-006,2025-09-19,Predictive,Data-driven maintenance,Mike Johnson,Maintenance parts for Motor System,1348.87,11.2,2026-01-27,Completed
+EQP-006,2025-01-23,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Motor System,735.36,7.2,2025-07-14,Completed
+EQP-007,2025-11-03,Corrective,Repair malfunctioning component,Tom Wilson,Maintenance parts for Packaging Machine,2555.27,5.0,2026-04-07,Completed
+EQP-007,2025-07-04,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Packaging Machine,1491.29,7.3,2025-11-22,Completed
+EQP-007,2025-01-27,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Packaging Machine,833.34,5.6,2025-10-11,Completed
+EQP-007,2025-01-14,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Packaging Machine,1354.47,3.1,2025-11-27,Completed
+EQP-007,2017-04-11,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Packaging Machine,764.7,2.5,2017-09-28,Completed
+EQP-007,2023-01-13,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Packaging Machine,6852.2,12.2,2023-05-04,Completed
+EQP-008,2023-05-26,Preventive,Preventive system check,John Smith,Maintenance parts for Welding Robot,1688.18,6.8,2023-12-03,Completed
+EQP-008,2024-12-21,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Welding Robot,1777.5,7.7,2025-07-13,Completed
+EQP-008,2022-10-12,Predictive,Predictive maintenance service,Mike Johnson,Maintenance parts for Welding Robot,2748.48,11.8,2022-12-31,Completed
+EQP-008,2023-08-06,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Welding Robot,972.03,3.6,2023-12-19,Completed
+EQP-008,2023-08-09,Predictive,Condition-based maintenance,Tom Wilson,Maintenance parts for Welding Robot,338.11,7.7,2024-01-02,Completed
+EQP-008,2023-04-25,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Welding Robot,542.98,7.2,2023-12-07,Completed
+EQP-008,2025-06-03,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Welding Robot,1741.41,5.6,2026-01-23,Completed
+EQP-008,2024-12-29,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Welding Robot,251.79,7.9,2025-07-27,Completed
+EQP-009,2023-07-03,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Filter System,354.33,4.8,2024-03-14,Completed
+EQP-009,2025-12-17,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Filter System,1475.22,6.4,2026-07-26,Completed
+EQP-009,2022-08-24,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for Filter System,2996.47,6.8,2022-12-22,Completed
+EQP-009,2025-11-14,Emergency,Critical failure repair,Mike Johnson,Maintenance parts for Filter System,10933.92,20.6,2025-12-15,Completed
+EQP-009,2024-12-09,Corrective,Fix reported issue,Lisa Park,Maintenance parts for Filter System,7831.43,12.1,2025-02-10,Completed
+EQP-009,2022-05-05,Corrective,Fix reported issue,Tom Wilson,Maintenance parts for Filter System,1774.0,9.9,2022-08-29,Completed
+EQP-009,2022-11-07,Preventive,Preventive system check,John Smith,Maintenance parts for Filter System,979.27,3.6,2023-07-15,Completed
+EQP-009,2022-10-29,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Filter System,1546.08,7.6,2023-06-20,Completed
+EQP-010,2024-12-16,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Testing Equipment,767.98,8.0,2025-06-01,Completed
+EQP-010,2025-11-25,Predictive,Data-driven maintenance,Sarah Davis,Maintenance parts for Testing Equipment,443.7,4.3,2026-02-21,Completed
+EQP-010,2023-08-11,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Testing Equipment,1470.73,4.6,2024-07-19,Completed
+EQP-010,2024-09-30,Preventive,Preventive system check,John Smith,Maintenance parts for Testing Equipment,1073.36,5.0,2025-03-14,Completed
+EQP-010,2024-06-27,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Testing Equipment,525.18,3.0,2025-06-12,Completed
+EQP-011,2025-03-13,Emergency,Emergency repair service,John Smith,Maintenance parts for Welding Robot,8364.22,16.3,2025-07-27,Completed
+EQP-011,2024-04-02,Corrective,Repair malfunctioning component,Tom Wilson,Maintenance parts for Welding Robot,7155.26,4.3,2024-06-02,Completed
+EQP-011,2024-08-10,Corrective,Repair malfunctioning component,Tom Wilson,Maintenance parts for Welding Robot,6777.33,5.8,2024-09-29,Completed
+EQP-011,2025-11-21,Corrective,Corrective maintenance repair,Mike Johnson,Maintenance parts for Welding Robot,3905.42,15.5,2025-12-22,Completed
+EQP-012,2025-10-13,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for Hydraulic Press,2936.87,12.8,2026-04-06,Completed
+EQP-013,2018-01-05,Predictive,Sensor-based maintenance,Lisa Park,Maintenance parts for 3D Printer,1172.56,3.5,2018-02-22,Completed
+EQP-013,2024-03-21,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for 3D Printer,659.3,3.4,2025-01-09,Completed
+EQP-013,2017-09-12,Predictive,Predictive maintenance service,John Smith,Maintenance parts for 3D Printer,1348.96,6.6,2017-11-20,Completed
+EQP-013,2020-10-24,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for 3D Printer,1524.6,7.5,2021-03-30,Completed
+EQP-014,2023-08-15,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Assembly Line,3840.82,8.7,2023-11-21,Completed
+EQP-014,2024-03-29,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Assembly Line,1659.79,5.7,2025-02-04,Completed
+EQP-015,2019-07-08,Corrective,Corrective maintenance repair,Tom Wilson,Maintenance parts for Packaging Machine,5573.3,11.8,2019-09-15,Completed
+EQP-015,2024-12-22,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Packaging Machine,1129.78,9.6,2025-02-10,Completed
+EQP-016,2020-06-01,Emergency,Critical failure repair,Tom Wilson,Maintenance parts for Cooling Tower,13640.65,21.1,2020-11-11,Completed
+EQP-016,2022-01-24,Corrective,Emergency repair completed,Lisa Park,Maintenance parts for Cooling Tower,1073.99,4.5,2022-03-22,Completed
+EQP-016,2023-07-08,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Cooling Tower,1389.54,5.4,2024-02-12,Completed
+EQP-016,2021-08-10,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Cooling Tower,622.02,12.9,2022-01-05,Completed
+EQP-016,2020-10-17,Predictive,Condition-based maintenance,Mike Johnson,Maintenance parts for Cooling Tower,524.88,10.9,2021-01-31,Completed
+EQP-017,2025-05-20,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Motor System,6558.76,8.1,2025-08-05,Completed
+EQP-017,2023-10-12,Preventive,Preventive system check,Lisa Park,Maintenance parts for Motor System,666.77,6.0,2024-08-19,Completed
+EQP-017,2023-04-24,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Motor System,223.95,5.9,2024-03-14,Completed
+EQP-017,2025-09-11,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Motor System,5944.34,7.6,2026-01-11,Completed
+EQP-017,2025-07-07,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Motor System,443.21,3.1,2025-10-13,Completed
+EQP-017,2025-09-01,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Motor System,1367.52,5.9,2026-07-11,Completed
+EQP-017,2023-10-18,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Motor System,466.7,4.5,2024-03-15,Completed
+EQP-017,2025-10-16,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Motor System,1934.96,4.8,2026-09-01,Completed
+EQP-018,2022-06-16,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Welding Robot,291.66,2.0,2023-04-23,Completed
+EQP-018,2025-10-04,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Welding Robot,5983.09,16.0,2025-11-12,Completed
+EQP-018,2024-09-06,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Welding Robot,1504.31,7.6,2025-08-11,Completed
+EQP-018,2020-11-17,Corrective,Corrective maintenance repair,Tom Wilson,Maintenance parts for Welding Robot,4823.03,10.6,2021-02-23,Completed
+EQP-019,2019-10-28,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Generator,1006.99,4.6,2020-04-17,Completed
+EQP-019,2020-09-01,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Generator,617.79,3.3,2021-05-22,Completed
+EQP-019,2025-11-17,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Generator,1501.39,4.3,2026-09-16,Completed
+EQP-019,2023-10-23,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Generator,5163.82,7.4,2023-12-14,Completed
+EQP-019,2019-12-17,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Generator,1290.35,2.6,2020-10-14,Completed
+EQP-019,2021-12-01,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Generator,284.69,2.1,2022-07-12,Completed
+EQP-019,2020-04-16,Preventive,Preventive system check,John Smith,Maintenance parts for Generator,257.55,2.4,2021-02-20,Completed
+EQP-019,2025-06-09,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Generator,603.37,3.5,2026-02-28,Completed
+EQP-020,2025-07-26,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for PLC Control System,1736.13,7.2,2025-12-16,Completed
+EQP-021,2025-05-03,Emergency,Emergency repair service,Lisa Park,Maintenance parts for Filter System,14645.24,20.1,2025-06-28,Completed
+EQP-021,2024-03-03,Corrective,Replace failed parts,Sarah Davis,Maintenance parts for Filter System,5224.45,14.5,2024-07-03,Completed
+EQP-021,2024-11-15,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Filter System,4237.93,14.4,2025-01-23,Completed
+EQP-021,2024-12-28,Predictive,Condition-based maintenance,John Smith,Maintenance parts for Filter System,2591.21,7.0,2025-05-13,Completed
+EQP-021,2024-09-28,Predictive,Data-driven maintenance,Mike Johnson,Maintenance parts for Filter System,1221.56,7.5,2024-11-18,Completed
+EQP-021,2025-02-05,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Filter System,3204.83,12.0,2025-04-14,Completed
+EQP-021,2025-03-27,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Filter System,6513.27,9.0,2025-08-08,Completed
+EQP-021,2025-07-02,Corrective,Fix reported issue,Lisa Park,Maintenance parts for Filter System,7578.05,9.3,2025-08-03,Completed
+EQP-022,2024-09-01,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Valve System,1967.5,3.0,2024-12-31,Completed
+EQP-022,2024-07-14,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Valve System,7268.83,4.7,2024-12-24,Completed
+EQP-023,2024-11-20,Predictive,Sensor-based maintenance,John Smith,Maintenance parts for Material Handler,2248.19,5.8,2025-03-18,Completed
+EQP-023,2023-07-08,Predictive,Predictive maintenance service,Lisa Park,Maintenance parts for Material Handler,2190.8,7.0,2023-09-28,Completed
+EQP-023,2025-05-04,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Material Handler,6315.5,14.6,2025-06-24,Completed
+EQP-023,2024-02-18,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Material Handler,1136.85,5.2,2024-09-04,Completed
+EQP-023,2023-11-18,Corrective,Replace failed parts,Lisa Park,Maintenance parts for Material Handler,675.66,14.7,2024-05-04,Completed
+EQP-023,2023-04-13,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Material Handler,1507.72,7.9,2023-09-06,Completed
+EQP-023,2024-07-24,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Material Handler,838.05,2.3,2024-12-24,Completed
+EQP-024,2025-10-01,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for HVAC System,3042.35,6.8,2026-03-28,Completed
+EQP-024,2025-12-12,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for HVAC System,1245.91,5.6,2026-06-06,Completed
+EQP-024,2025-12-12,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for HVAC System,389.41,5.1,2026-06-18,Completed
+EQP-024,2025-08-01,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for HVAC System,1691.19,2.5,2025-11-30,Completed
+EQP-024,2025-02-16,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for HVAC System,340.53,6.1,2025-12-09,Completed
+EQP-025,2025-03-12,Corrective,Corrective maintenance repair,Tom Wilson,Maintenance parts for Testing Equipment,7973.84,12.3,2025-08-14,Completed
+EQP-025,2024-11-28,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Testing Equipment,1072.58,4.7,2025-11-15,Completed
+EQP-025,2024-10-13,Corrective,Corrective maintenance repair,Mike Johnson,Maintenance parts for Testing Equipment,4050.17,13.0,2025-04-04,Completed
+EQP-025,2024-10-14,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Testing Equipment,1327.52,8.4,2025-01-26,Completed
+EQP-025,2025-12-02,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Testing Equipment,748.86,4.2,2026-07-30,Completed
+EQP-025,2024-07-13,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Testing Equipment,6378.44,9.1,2024-10-29,Completed
+EQP-025,2025-01-21,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Testing Equipment,203.75,5.3,2025-05-25,Completed
+EQP-026,2023-01-31,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Sensor Array,3892.81,8.1,2023-06-06,Completed
+EQP-026,2025-10-06,Predictive,Predictive maintenance service,Tom Wilson,Maintenance parts for Sensor Array,2357.27,7.5,2026-03-02,Completed
+EQP-026,2025-03-03,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Sensor Array,360.77,5.7,2025-12-27,Completed
+EQP-026,2020-04-19,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Sensor Array,1760.69,11.6,2020-09-09,Completed
+EQP-026,2024-12-06,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Sensor Array,1472.98,5.4,2025-08-11,Completed
+EQP-026,2024-12-03,Preventive,Preventive system check,Lisa Park,Maintenance parts for Sensor Array,353.27,7.7,2025-03-30,Completed
+EQP-026,2023-07-17,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Sensor Array,1104.75,2.1,2024-07-13,Completed
+EQP-027,2022-07-23,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for CNC Machine,6722.68,14.1,2023-01-17,Completed
+EQP-028,2025-02-09,Corrective,Fix reported issue,Mike Johnson,Maintenance parts for Industrial Robot,3513.48,4.5,2025-03-16,Completed
+EQP-028,2023-01-14,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for Industrial Robot,1747.37,3.9,2023-08-23,Completed
+EQP-029,2022-02-14,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Motor System,1580.26,7.1,2022-04-07,Completed
+EQP-029,2023-04-15,Emergency,Critical failure repair,Sarah Davis,Maintenance parts for Motor System,3368.67,17.1,2023-08-06,Completed
+EQP-030,2020-08-22,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Motor System,776.07,4.5,2021-05-04,Completed
+EQP-031,2025-12-12,Predictive,Condition-based maintenance,Sarah Davis,Maintenance parts for Air Compressor,846.91,9.8,2026-06-10,Completed
+EQP-031,2025-01-03,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Air Compressor,3387.87,5.4,2025-02-17,Completed
+EQP-031,2024-12-05,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Air Compressor,4131.29,8.9,2025-03-04,Completed
+EQP-031,2024-05-19,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Air Compressor,5563.23,7.0,2024-11-07,Completed
+EQP-031,2024-06-24,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for Air Compressor,1129.31,11.6,2024-09-14,Completed
+EQP-031,2024-09-03,Corrective,Replace failed parts,Lisa Park,Maintenance parts for Air Compressor,6365.18,10.5,2025-01-19,Completed
+EQP-031,2024-11-22,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Air Compressor,1930.01,5.7,2025-05-16,Completed
+EQP-032,2025-09-12,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Sensor Array,1711.08,4.3,2026-06-08,Completed
+EQP-033,2023-07-01,Preventive,Preventive system check,John Smith,Maintenance parts for HVAC System,1213.55,3.8,2024-04-18,Completed
+EQP-033,2025-09-12,Preventive,Preventive system check,Lisa Park,Maintenance parts for HVAC System,1997.88,7.3,2026-03-28,Completed
+EQP-033,2024-10-13,Emergency,Urgent maintenance response,Tom Wilson,Maintenance parts for HVAC System,13375.04,23.0,2025-01-17,Completed
+EQP-033,2024-02-19,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for HVAC System,814.93,4.8,2024-11-03,Completed
+EQP-033,2025-12-06,Corrective,Repair malfunctioning component,Sarah Davis,Maintenance parts for HVAC System,5065.9,4.1,2026-01-07,Completed
+EQP-034,2025-11-12,Predictive,Data-driven maintenance,Lisa Park,Maintenance parts for Valve System,2358.66,7.8,2025-12-31,Completed
+EQP-034,2019-12-24,Predictive,Data-driven maintenance,Lisa Park,Maintenance parts for Valve System,2115.06,6.2,2020-04-28,Completed
+EQP-034,2023-08-25,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Valve System,424.57,4.2,2024-02-29,Completed
+EQP-034,2019-09-27,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Valve System,1565.16,6.1,2020-06-26,Completed
+EQP-034,2020-08-22,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Valve System,2482.72,5.0,2021-01-25,Completed
+EQP-034,2020-01-17,Preventive,Preventive system check,John Smith,Maintenance parts for Valve System,576.36,3.2,2020-11-04,Completed
+EQP-034,2022-09-29,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Valve System,1778.58,6.3,2023-03-22,Completed
+EQP-035,2018-09-13,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for PLC Control System,1455.73,15.2,2018-12-10,Completed
+EQP-035,2021-01-16,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for PLC Control System,1985.51,6.2,2022-01-13,Completed
+EQP-035,2020-10-20,Corrective,Corrective maintenance repair,Mike Johnson,Maintenance parts for PLC Control System,514.66,9.1,2020-12-02,Completed
+EQP-036,2023-07-23,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Industrial Robot,1039.86,4.2,2023-11-12,Completed
+EQP-036,2019-07-10,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Industrial Robot,1158.34,3.9,2020-04-25,Completed
+EQP-036,2022-09-30,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Industrial Robot,1653.81,7.9,2023-04-23,Completed
+EQP-036,2019-10-30,Predictive,Predictive maintenance service,John Smith,Maintenance parts for Industrial Robot,744.1,5.8,2019-12-23,Completed
+EQP-036,2024-05-17,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Industrial Robot,1266.56,5.8,2025-02-02,Completed
+EQP-036,2021-10-07,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Industrial Robot,1925.84,7.0,2022-06-24,Completed
+EQP-036,2021-08-25,Predictive,Data-driven maintenance,John Smith,Maintenance parts for Industrial Robot,2363.07,8.6,2022-02-19,Completed
+EQP-037,2016-11-12,Predictive,Data-driven maintenance,Sarah Davis,Maintenance parts for CNC Machine,1145.85,10.6,2016-12-28,Completed
+EQP-037,2016-11-17,Predictive,Data-driven maintenance,John Smith,Maintenance parts for CNC Machine,447.93,8.5,2017-04-06,Completed
+EQP-038,2022-10-09,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Laser Cutter,6874.47,8.8,2023-02-21,Completed
+EQP-038,2025-10-26,Corrective,Emergency repair completed,Lisa Park,Maintenance parts for Laser Cutter,579.55,8.6,2026-03-14,Completed
+EQP-039,2024-01-10,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Filter System,3905.58,7.9,2024-03-29,Completed
+EQP-039,2022-09-12,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Filter System,1267.2,7.0,2023-02-13,Completed
+EQP-040,2023-09-06,Preventive,Preventive system check,John Smith,Maintenance parts for Air Compressor,1000.32,3.5,2023-12-27,Completed
+EQP-040,2022-05-28,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Air Compressor,1123.63,5.9,2023-02-25,Completed
+EQP-040,2024-12-17,Predictive,Predictive maintenance service,Mike Johnson,Maintenance parts for Air Compressor,698.0,5.8,2025-04-13,Completed
+EQP-040,2023-10-04,Emergency,Critical failure repair,Sarah Davis,Maintenance parts for Air Compressor,9210.16,18.2,2023-11-17,Completed
+EQP-040,2024-07-13,Predictive,Condition-based maintenance,Sarah Davis,Maintenance parts for Air Compressor,1439.57,4.8,2024-10-02,Completed
+EQP-041,2021-09-30,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Power Supply,1450.61,7.9,2022-06-16,Completed
+EQP-041,2024-04-07,Emergency,Critical failure repair,Tom Wilson,Maintenance parts for Power Supply,5194.84,11.9,2024-06-02,Completed
+EQP-042,2025-05-18,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Injection Molder,1349.78,6.2,2026-04-11,Completed
+EQP-043,2021-04-30,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Cleaning System,1653.09,4.3,2022-02-18,Completed
+EQP-043,2018-09-21,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Cleaning System,844.2,5.3,2019-03-02,Completed
+EQP-043,2023-08-02,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Cleaning System,1842.88,4.2,2023-11-15,Completed
+EQP-043,2020-11-12,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Cleaning System,1793.69,6.3,2021-08-02,Completed
+EQP-044,2020-02-16,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Laser Cutter,1717.19,7.5,2020-05-26,Completed
+EQP-044,2022-05-17,Corrective,Repair malfunctioning component,Sarah Davis,Maintenance parts for Laser Cutter,3037.87,6.5,2022-10-10,Completed
+EQP-044,2022-04-09,Predictive,Predictive maintenance service,John Smith,Maintenance parts for Laser Cutter,2841.14,11.8,2022-08-28,Completed
+EQP-044,2019-06-15,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Laser Cutter,1630.82,3.2,2020-03-24,Completed
+EQP-045,2024-01-07,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Laser Cutter,1857.82,6.6,2024-07-11,Completed
+EQP-045,2020-08-04,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Laser Cutter,2353.79,11.6,2020-11-13,Completed
+EQP-045,2022-12-29,Emergency,Urgent maintenance response,Lisa Park,Maintenance parts for Laser Cutter,3929.33,7.5,2023-05-28,Completed
+EQP-045,2018-01-08,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Laser Cutter,1552.35,5.9,2018-12-24,Completed
+EQP-045,2022-11-20,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Laser Cutter,2913.67,8.5,2023-04-22,Completed
+EQP-045,2022-08-10,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Laser Cutter,1348.59,6.7,2022-11-26,Completed
+EQP-046,2021-03-30,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Generator,912.62,3.8,2022-01-07,Completed
+EQP-046,2020-09-23,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Generator,987.23,3.8,2020-11-13,Completed
+EQP-046,2023-12-14,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Generator,4879.72,9.6,2024-04-08,Completed
+EQP-046,2024-01-10,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Generator,861.52,5.0,2024-08-26,Completed
+EQP-047,2021-05-24,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Assembly Line,1361.64,4.2,2021-10-03,Completed
+EQP-048,2024-11-03,Predictive,Condition-based maintenance,Sarah Davis,Maintenance parts for Cleaning System,620.19,6.2,2025-04-21,Completed
+EQP-048,2024-12-31,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Cleaning System,650.04,6.5,2025-08-18,Completed
+EQP-049,2022-12-07,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Cooling Tower,707.32,4.1,2023-09-29,Completed
+EQP-049,2020-02-20,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Cooling Tower,1980.69,7.7,2020-12-09,Completed
+EQP-049,2022-07-20,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Cooling Tower,4058.29,10.2,2023-01-07,Completed
+EQP-050,2020-07-06,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Cooling Tower,6843.51,9.1,2020-11-19,Completed
+EQP-050,2021-08-11,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Cooling Tower,254.19,2.8,2022-01-13,Completed
+EQP-050,2024-12-19,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Cooling Tower,811.68,4.5,2025-10-11,Completed
+EQP-050,2020-01-20,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Cooling Tower,1221.64,2.2,2020-06-29,Completed
+EQP-050,2020-05-24,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Cooling Tower,7353.14,10.9,2020-10-01,Completed
+EQP-050,2018-12-25,Predictive,Condition-based maintenance,Mike Johnson,Maintenance parts for Cooling Tower,1743.12,4.7,2019-02-20,Completed
+EQP-050,2023-01-29,Emergency,Critical failure repair,Lisa Park,Maintenance parts for Cooling Tower,13526.41,7.7,2023-03-26,Completed
+EQP-050,2018-09-07,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Cooling Tower,1079.5,3.1,2019-01-10,Completed
+EQP-051,2022-04-21,Preventive,Preventive system check,John Smith,Maintenance parts for Material Handler,325.96,2.3,2023-04-11,Completed
+EQP-051,2021-12-02,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Material Handler,903.99,7.9,2022-05-07,Completed
+EQP-051,2024-09-07,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Material Handler,900.19,7.4,2025-03-21,Completed
+EQP-051,2022-04-20,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Material Handler,485.81,5.5,2022-12-24,Completed
+EQP-051,2022-04-09,Corrective,Corrective maintenance repair,Tom Wilson,Maintenance parts for Material Handler,2565.81,4.1,2022-06-14,Completed
+EQP-052,2024-10-21,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Mixing Tank,4443.92,14.9,2025-03-25,Completed
+EQP-052,2025-07-08,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Mixing Tank,2659.34,14.6,2025-12-01,Completed
+EQP-053,2020-11-28,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Power Supply,3612.9,6.2,2021-04-17,Completed
+EQP-053,2020-11-02,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for Power Supply,2186.01,3.9,2020-12-13,Completed
+EQP-053,2018-04-18,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Power Supply,725.4,7.5,2018-11-05,Completed
+EQP-053,2021-02-19,Emergency,Critical failure repair,Lisa Park,Maintenance parts for Power Supply,2697.23,12.6,2021-04-16,Completed
+EQP-053,2025-02-13,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Power Supply,3882.02,7.0,2025-07-22,Completed
+EQP-054,2019-05-10,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Injection Molder,886.08,6.5,2019-11-15,Completed
+EQP-054,2019-06-24,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Injection Molder,1476.38,2.8,2020-05-16,Completed
+EQP-054,2024-03-24,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Injection Molder,1382.64,6.3,2025-02-01,Completed
+EQP-054,2024-05-02,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for Injection Molder,760.59,3.2,2024-06-26,Completed
+EQP-054,2022-05-09,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Injection Molder,503.22,6.0,2022-08-12,Completed
+EQP-054,2020-10-10,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Injection Molder,590.01,2.2,2021-10-07,Completed
+EQP-054,2024-01-05,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Injection Molder,5307.59,12.6,2024-03-01,Completed
+EQP-054,2022-07-06,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Injection Molder,208.4,6.6,2023-01-15,Completed
+EQP-055,2021-09-14,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Laser Cutter,959.03,7.9,2022-06-03,Completed
+EQP-055,2019-09-26,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Laser Cutter,1634.46,7.0,2020-03-19,Completed
+EQP-055,2019-07-10,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Laser Cutter,1668.12,3.9,2020-01-13,Completed
+EQP-055,2021-05-08,Predictive,Data-driven maintenance,John Smith,Maintenance parts for Laser Cutter,2835.09,4.1,2021-07-31,Completed
+EQP-055,2023-01-10,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Laser Cutter,923.85,3.9,2023-10-26,Completed
+EQP-055,2024-03-04,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Laser Cutter,1369.9,4.2,2024-07-06,Completed
+EQP-056,2022-11-10,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Welding Robot,7873.27,5.2,2023-04-26,Completed
+EQP-056,2022-02-17,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Welding Robot,1279.76,7.9,2022-12-02,Completed
+EQP-056,2023-01-12,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Welding Robot,1960.44,6.0,2023-05-16,Completed
+EQP-056,2021-04-08,Corrective,Emergency repair completed,Lisa Park,Maintenance parts for Welding Robot,3866.84,10.1,2021-07-06,Completed
+EQP-056,2024-06-18,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Welding Robot,2244.54,11.4,2024-08-18,Completed
+EQP-056,2022-06-30,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Welding Robot,5148.25,4.7,2022-11-02,Completed
+EQP-056,2022-10-31,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Welding Robot,567.89,2.2,2023-09-13,Completed
+EQP-057,2022-10-14,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for Cooling Tower,1137.57,7.9,2023-06-08,Completed
+EQP-057,2022-03-27,Predictive,Sensor-based maintenance,Sarah Davis,Maintenance parts for Cooling Tower,1225.37,4.9,2022-05-09,Completed
+EQP-057,2022-02-28,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Cooling Tower,4411.04,6.2,2022-03-31,Completed
+EQP-058,2024-11-27,Emergency,Emergency repair service,Sarah Davis,Maintenance parts for Conveyor System,9881.14,8.5,2025-02-17,Completed
+EQP-058,2024-12-08,Preventive,Preventive system check,Lisa Park,Maintenance parts for Conveyor System,1696.2,7.6,2025-07-06,Completed
+EQP-058,2024-12-02,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Conveyor System,760.63,6.3,2025-07-05,Completed
+EQP-058,2025-01-21,Corrective,Fix reported issue,Mike Johnson,Maintenance parts for Conveyor System,2640.15,9.4,2025-04-12,Completed
+EQP-058,2026-01-07,Corrective,Repair malfunctioning component,Sarah Davis,Maintenance parts for Conveyor System,7632.6,8.3,2026-05-13,Completed
+EQP-058,2025-06-21,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Conveyor System,1296.91,4.6,2025-12-07,Completed
+EQP-058,2024-11-02,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Conveyor System,6905.32,13.1,2025-02-16,Completed
+EQP-058,2025-07-25,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Conveyor System,663.13,4.8,2026-06-12,Completed
+EQP-059,2024-01-06,Corrective,Repair malfunctioning component,Sarah Davis,Maintenance parts for Hydraulic Press,2999.26,12.6,2024-03-26,Completed
+EQP-059,2025-12-31,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Hydraulic Press,1750.98,6.4,2026-10-08,Completed
+EQP-059,2023-02-17,Predictive,Data-driven maintenance,Mike Johnson,Maintenance parts for Hydraulic Press,2920.33,6.4,2023-07-22,Completed
+EQP-059,2024-06-15,Emergency,Emergency repair service,Tom Wilson,Maintenance parts for Hydraulic Press,6723.03,6.7,2024-08-15,Completed
+EQP-059,2024-01-13,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Hydraulic Press,1922.77,6.6,2024-10-07,Completed
+EQP-059,2024-11-02,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Hydraulic Press,1453.62,5.9,2025-09-05,Completed
+EQP-059,2022-03-22,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Hydraulic Press,1335.71,6.1,2022-09-03,Completed
+EQP-060,2025-11-06,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Injection Molder,1283.87,7.7,2026-04-27,Completed
+EQP-060,2025-01-21,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Injection Molder,3482.5,11.0,2025-03-12,Completed
+EQP-060,2025-02-27,Predictive,Predictive maintenance service,Lisa Park,Maintenance parts for Injection Molder,2540.32,5.3,2025-06-14,Completed
+EQP-060,2025-08-22,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Injection Molder,4895.6,12.8,2025-10-13,Completed
+EQP-060,2025-10-14,Corrective,Fix reported issue,Tom Wilson,Maintenance parts for Injection Molder,6606.71,7.2,2026-01-05,Completed
+EQP-060,2025-11-15,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Injection Molder,1669.5,2.0,2026-03-20,Completed
+EQP-060,2025-08-18,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Injection Molder,1519.48,3.0,2026-05-26,Completed
+EQP-060,2025-11-18,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Injection Molder,527.57,7.7,2026-10-04,Completed
+EQP-061,2023-05-20,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for CNC Machine,1656.52,3.2,2024-03-14,Completed
+EQP-061,2025-11-08,Predictive,Condition-based maintenance,John Smith,Maintenance parts for CNC Machine,2644.58,4.5,2026-02-21,Completed
+EQP-061,2024-06-16,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for CNC Machine,815.87,5.5,2025-05-16,Completed
+EQP-061,2022-11-27,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for CNC Machine,1553.24,2.0,2023-03-18,Completed
+EQP-062,2022-05-15,Corrective,Corrective maintenance repair,Tom Wilson,Maintenance parts for Air Compressor,5022.39,15.8,2022-08-21,Completed
+EQP-062,2021-10-26,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Air Compressor,3720.9,8.4,2022-02-20,Completed
+EQP-062,2025-09-02,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Air Compressor,1397.14,4.3,2025-12-30,Completed
+EQP-062,2020-03-19,Predictive,Condition-based maintenance,John Smith,Maintenance parts for Air Compressor,1533.68,9.3,2020-05-23,Completed
+EQP-063,2024-08-03,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for HVAC System,863.17,5.7,2025-07-02,Completed
+EQP-063,2023-12-07,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for HVAC System,7896.36,15.5,2024-03-28,Completed
+EQP-064,2017-12-14,Emergency,Critical failure repair,Tom Wilson,Maintenance parts for Sensor Array,5557.35,14.0,2018-05-17,Completed
+EQP-064,2025-09-23,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Sensor Array,3112.5,15.3,2026-02-21,Completed
+EQP-064,2025-09-03,Preventive,Preventive system check,Lisa Park,Maintenance parts for Sensor Array,551.14,2.9,2026-08-25,Completed
+EQP-064,2025-06-23,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Sensor Array,4234.44,5.0,2025-12-10,Completed
+EQP-064,2019-04-29,Predictive,Condition-based maintenance,Sarah Davis,Maintenance parts for Sensor Array,1601.86,7.9,2019-07-30,Completed
+EQP-064,2019-05-09,Corrective,Repair malfunctioning component,Sarah Davis,Maintenance parts for Sensor Array,1291.02,15.9,2019-06-15,Completed
+EQP-065,2025-05-31,Corrective,Replace failed parts,Sarah Davis,Maintenance parts for Laser Cutter,5893.81,12.0,2025-07-31,Completed
+EQP-065,2025-11-02,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Laser Cutter,1178.31,12.3,2026-01-28,Completed
+EQP-065,2026-01-09,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Laser Cutter,878.62,6.3,2026-10-21,Completed
+EQP-065,2025-07-25,Predictive,Predictive maintenance service,John Smith,Maintenance parts for Laser Cutter,999.55,5.6,2025-09-21,Completed
+EQP-065,2025-04-17,Corrective,Replace failed parts,Sarah Davis,Maintenance parts for Laser Cutter,6084.63,5.4,2025-08-19,Completed
+EQP-065,2025-03-20,Emergency,Critical failure repair,Sarah Davis,Maintenance parts for Laser Cutter,11316.85,11.6,2025-09-03,Completed
+EQP-066,2021-12-06,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Packaging Machine,1635.53,7.6,2022-05-09,Completed
+EQP-066,2024-08-15,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Packaging Machine,1299.39,4.1,2025-01-09,Completed
+EQP-066,2018-10-20,Predictive,Sensor-based maintenance,Sarah Davis,Maintenance parts for Packaging Machine,2560.48,7.5,2019-03-15,Completed
+EQP-066,2023-12-04,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Packaging Machine,1277.98,3.9,2024-05-05,Completed
+EQP-066,2025-02-06,Corrective,Replace failed parts,John Smith,Maintenance parts for Packaging Machine,4212.69,12.4,2025-06-12,Completed
+EQP-066,2020-11-30,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Packaging Machine,1726.53,7.6,2021-06-23,Completed
+EQP-066,2025-11-18,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Packaging Machine,1509.31,3.8,2026-05-08,Completed
+EQP-067,2023-05-23,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Laser Cutter,1982.57,6.5,2024-03-08,Completed
+EQP-067,2024-06-16,Corrective,Fix reported issue,Tom Wilson,Maintenance parts for Laser Cutter,5722.82,6.3,2024-12-03,Completed
+EQP-067,2022-01-16,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Laser Cutter,1758.54,2.3,2022-09-18,Completed
+EQP-067,2025-03-02,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Laser Cutter,995.39,4.9,2025-08-13,Completed
+EQP-067,2022-09-20,Predictive,Predictive maintenance service,John Smith,Maintenance parts for Laser Cutter,2285.36,3.1,2023-03-16,Completed
+EQP-067,2025-04-20,Corrective,Replace failed parts,John Smith,Maintenance parts for Laser Cutter,3324.17,15.8,2025-07-02,Completed
+EQP-067,2022-01-13,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Laser Cutter,523.34,2.3,2023-01-01,Completed
+EQP-068,2022-03-05,Corrective,Corrective maintenance repair,Tom Wilson,Maintenance parts for Generator,2337.51,5.4,2022-07-14,Completed
+EQP-068,2023-01-14,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Generator,5395.98,8.5,2023-03-07,Completed
+EQP-068,2025-12-05,Corrective,Fix reported issue,John Smith,Maintenance parts for Generator,5242.5,9.3,2026-01-06,Completed
+EQP-068,2021-12-29,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Generator,1354.54,7.5,2022-07-22,Completed
+EQP-068,2024-08-18,Corrective,Emergency repair completed,Lisa Park,Maintenance parts for Generator,4096.24,12.3,2024-10-11,Completed
+EQP-068,2022-05-10,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Generator,737.05,2.8,2023-01-21,Completed
+EQP-068,2025-05-05,Predictive,Predictive maintenance service,Lisa Park,Maintenance parts for Generator,1394.39,9.3,2025-09-12,Completed
+EQP-069,2019-08-06,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for PLC Control System,4542.36,13.8,2019-10-06,Completed
+EQP-069,2020-03-12,Preventive,Preventive system check,Mike Johnson,Maintenance parts for PLC Control System,1451.39,2.0,2021-01-24,Completed
+EQP-069,2020-04-04,Preventive,Preventive system check,John Smith,Maintenance parts for PLC Control System,571.21,3.0,2020-11-11,Completed
+EQP-069,2019-10-30,Emergency,Critical failure repair,Tom Wilson,Maintenance parts for PLC Control System,5180.09,23.4,2020-01-11,Completed
+EQP-069,2018-11-18,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for PLC Control System,1903.19,5.1,2019-07-16,Completed
+EQP-069,2023-11-14,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for PLC Control System,1451.18,5.1,2024-08-10,Completed
+EQP-069,2024-11-30,Corrective,Repair malfunctioning component,Sarah Davis,Maintenance parts for PLC Control System,5469.63,4.5,2025-01-08,Completed
+EQP-069,2020-06-20,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for PLC Control System,1923.36,5.6,2021-01-06,Completed
+EQP-070,2020-12-24,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Power Supply,959.63,5.3,2021-08-04,Completed
+EQP-070,2025-02-26,Predictive,Data-driven maintenance,Sarah Davis,Maintenance parts for Power Supply,1531.38,11.5,2025-07-14,Completed
+EQP-070,2023-11-18,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Power Supply,1991.65,6.2,2024-05-24,Completed
+EQP-070,2024-03-10,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Power Supply,5037.09,9.0,2024-05-18,Completed
+EQP-070,2022-09-25,Preventive,Preventive system check,John Smith,Maintenance parts for Power Supply,645.5,3.6,2023-09-22,Completed
+EQP-070,2025-07-16,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Power Supply,2970.18,5.1,2025-11-08,Completed
+EQP-071,2020-03-13,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for Sensor Array,878.88,7.8,2020-12-21,Completed
+EQP-071,2019-01-19,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Sensor Array,1259.89,6.8,2019-06-06,Completed
+EQP-071,2021-07-31,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Sensor Array,4636.57,11.3,2021-09-11,Completed
+EQP-072,2025-11-21,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Sensor Array,1650.95,6.1,2026-11-18,Completed
+EQP-072,2025-01-03,Predictive,Data-driven maintenance,Lisa Park,Maintenance parts for Sensor Array,1587.53,4.1,2025-02-04,Completed
+EQP-072,2025-09-03,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Sensor Array,456.81,5.4,2026-04-17,Completed
+EQP-072,2025-09-28,Corrective,Fix reported issue,Tom Wilson,Maintenance parts for Sensor Array,5806.27,7.0,2026-02-12,Completed
+EQP-072,2022-09-13,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Sensor Array,1637.24,5.0,2023-05-02,Completed
+EQP-072,2024-08-05,Predictive,Predictive maintenance service,Tom Wilson,Maintenance parts for Sensor Array,1124.01,10.7,2024-11-21,Completed
+EQP-073,2022-07-08,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for Air Compressor,5974.65,15.3,2022-09-18,Completed
+EQP-073,2022-05-02,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Air Compressor,1197.49,5.0,2022-08-05,Completed
+EQP-073,2025-10-22,Corrective,Replace failed parts,John Smith,Maintenance parts for Air Compressor,4097.42,10.2,2026-04-06,Completed
+EQP-073,2024-04-14,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Air Compressor,1839.6,6.5,2025-02-15,Completed
+EQP-073,2023-12-12,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Air Compressor,1431.34,2.3,2024-10-26,Completed
+EQP-073,2025-10-17,Predictive,Predictive maintenance service,Lisa Park,Maintenance parts for Air Compressor,772.0,6.3,2025-12-20,Completed
+EQP-074,2023-05-22,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Quality Control Scanner,506.87,7.8,2024-02-09,Completed
+EQP-074,2023-10-06,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Quality Control Scanner,728.38,3.3,2024-07-23,Completed
+EQP-074,2024-10-23,Predictive,Condition-based maintenance,John Smith,Maintenance parts for Quality Control Scanner,2825.62,11.0,2025-03-26,Completed
+EQP-074,2025-02-04,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Quality Control Scanner,791.39,4.1,2025-05-07,Completed
+EQP-074,2024-02-23,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Quality Control Scanner,382.41,5.0,2024-07-05,Completed
+EQP-074,2025-12-26,Predictive,Data-driven maintenance,Mike Johnson,Maintenance parts for Quality Control Scanner,634.38,7.4,2026-03-05,Completed
+EQP-075,2023-03-28,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Quality Control Scanner,856.09,7.4,2024-03-26,Completed
+EQP-075,2019-03-07,Emergency,Critical failure repair,Tom Wilson,Maintenance parts for Quality Control Scanner,12751.0,8.9,2019-07-05,Completed
+EQP-075,2018-01-09,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Quality Control Scanner,399.2,3.7,2018-06-16,Completed
+EQP-075,2022-09-06,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Quality Control Scanner,1702.34,6.4,2023-02-05,Completed
+EQP-076,2024-08-22,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for PLC Control System,1639.68,6.3,2025-05-05,Completed
+EQP-076,2025-02-03,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for PLC Control System,1485.63,15.5,2025-03-10,Completed
+EQP-077,2025-02-14,Corrective,Replace failed parts,Lisa Park,Maintenance parts for Conveyor System,890.3,14.0,2025-07-03,Completed
+EQP-077,2024-03-07,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Conveyor System,708.0,2.5,2025-01-10,Completed
+EQP-077,2025-11-21,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Conveyor System,536.35,3.7,2026-04-18,Completed
+EQP-078,2025-06-04,Predictive,Predictive maintenance service,Lisa Park,Maintenance parts for Assembly Line,1579.51,10.0,2025-07-30,Completed
+EQP-078,2025-02-11,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Assembly Line,1332.03,2.9,2025-07-12,Completed
+EQP-078,2023-12-09,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Assembly Line,1872.38,4.6,2024-06-18,Completed
+EQP-078,2021-12-22,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Assembly Line,751.6,5.8,2022-07-18,Completed
+EQP-079,2024-07-18,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Air Compressor,968.73,2.3,2024-12-11,Completed
+EQP-079,2024-05-15,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Air Compressor,1480.85,3.5,2024-09-06,Completed
+EQP-079,2023-06-19,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Air Compressor,581.56,4.8,2023-11-07,Completed
+EQP-079,2023-11-14,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Air Compressor,854.45,3.8,2024-04-01,Completed
+EQP-079,2025-04-07,Corrective,Replace failed parts,Lisa Park,Maintenance parts for Air Compressor,2984.09,12.9,2025-08-07,Completed
+EQP-079,2024-10-31,Corrective,Replace failed parts,John Smith,Maintenance parts for Air Compressor,5376.86,6.5,2025-03-08,Completed
+EQP-080,2024-12-05,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Pump System,1402.66,11.0,2025-02-21,Completed
+EQP-080,2025-09-25,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Pump System,334.78,5.3,2026-06-17,Completed
+EQP-081,2022-08-11,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Cooling Tower,828.58,6.3,2023-01-28,Completed
+EQP-081,2024-03-28,Predictive,Data-driven maintenance,John Smith,Maintenance parts for Cooling Tower,2000.63,4.1,2024-08-16,Completed
+EQP-081,2025-10-04,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Cooling Tower,1623.59,3.0,2026-05-22,Completed
+EQP-081,2023-08-05,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Cooling Tower,309.43,7.8,2024-02-08,Completed
+EQP-081,2025-11-23,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Cooling Tower,7786.54,6.0,2026-05-02,Completed
+EQP-081,2024-09-20,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Cooling Tower,572.46,2.0,2025-04-09,Completed
+EQP-081,2020-06-11,Predictive,Data-driven maintenance,Mike Johnson,Maintenance parts for Cooling Tower,1660.31,9.5,2020-09-15,Completed
+EQP-081,2022-10-25,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Cooling Tower,1193.87,3.0,2023-02-15,Completed
+EQP-082,2021-09-17,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for CNC Machine,1895.68,3.7,2022-02-22,Completed
+EQP-082,2019-01-07,Corrective,Replace failed parts,John Smith,Maintenance parts for CNC Machine,7921.52,6.5,2019-03-07,Completed
+EQP-082,2025-09-17,Preventive,Preventive system check,Sarah Davis,Maintenance parts for CNC Machine,1949.99,3.9,2026-04-30,Completed
+EQP-082,2023-01-07,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for CNC Machine,1176.51,3.5,2023-02-08,Completed
+EQP-083,2023-05-04,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Cleaning System,1167.3,7.9,2023-09-25,Completed
+EQP-083,2023-02-02,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for Cleaning System,2505.49,5.0,2023-05-11,Completed
+EQP-083,2024-08-20,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Cleaning System,1513.66,4.6,2025-02-01,Completed
+EQP-083,2021-04-02,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Cleaning System,533.05,7.2,2021-10-05,Completed
+EQP-084,2024-09-18,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Industrial Robot,237.89,3.0,2025-03-17,Completed
+EQP-084,2024-03-30,Corrective,Repair malfunctioning component,Tom Wilson,Maintenance parts for Industrial Robot,1576.42,9.1,2024-08-23,Completed
+EQP-084,2017-08-29,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Industrial Robot,5950.73,13.7,2017-10-23,Completed
+EQP-084,2020-11-03,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Industrial Robot,1574.2,5.9,2021-02-23,Completed
+EQP-084,2019-04-28,Corrective,Fix reported issue,John Smith,Maintenance parts for Industrial Robot,1569.77,11.5,2019-05-31,Completed
+EQP-084,2025-05-31,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Industrial Robot,1734.9,2.5,2025-11-08,Completed
+EQP-084,2025-01-20,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for Industrial Robot,6615.99,7.7,2025-06-21,Completed
+EQP-084,2019-04-09,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Industrial Robot,1329.47,2.7,2019-07-30,Completed
+EQP-085,2023-08-27,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for Valve System,1563.76,14.9,2023-10-02,Completed
+EQP-085,2025-06-21,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Valve System,1379.66,3.4,2026-04-03,Completed
+EQP-085,2025-11-01,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Valve System,604.14,7.7,2026-06-23,Completed
+EQP-085,2023-07-04,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Valve System,3203.7,15.1,2023-08-24,Completed
+EQP-085,2023-12-04,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Valve System,802.72,3.1,2024-10-06,Completed
+EQP-086,2024-08-09,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Laser Cutter,2663.59,5.4,2025-01-13,Completed
+EQP-086,2020-07-29,Predictive,Condition-based maintenance,Sarah Davis,Maintenance parts for Laser Cutter,2429.91,10.8,2020-10-05,Completed
+EQP-086,2021-03-10,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Laser Cutter,1498.42,6.7,2022-02-07,Completed
+EQP-086,2018-11-13,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Laser Cutter,1585.01,7.9,2019-01-14,Completed
+EQP-086,2021-12-01,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Laser Cutter,962.9,6.2,2022-09-28,Completed
+EQP-087,2024-11-22,Predictive,Predictive maintenance service,Lisa Park,Maintenance parts for Welding Robot,1334.6,7.9,2025-05-08,Completed
+EQP-087,2025-05-23,Corrective,Replace failed parts,Lisa Park,Maintenance parts for Welding Robot,3384.7,11.0,2025-10-07,Completed
+EQP-087,2025-07-05,Corrective,Replace failed parts,Sarah Davis,Maintenance parts for Welding Robot,5773.2,6.8,2025-08-04,Completed
+EQP-087,2025-11-22,Preventive,Preventive system check,John Smith,Maintenance parts for Welding Robot,1053.07,2.8,2026-04-17,Completed
+EQP-087,2025-12-23,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Welding Robot,730.46,2.9,2026-10-24,Completed
+EQP-087,2024-12-29,Predictive,Condition-based maintenance,Tom Wilson,Maintenance parts for Welding Robot,2316.89,4.1,2025-03-05,Completed
+EQP-088,2024-09-10,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for Mixing Tank,1392.95,2.4,2025-02-27,Completed
+EQP-089,2024-09-01,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Air Compressor,338.72,5.4,2025-07-01,Completed
+EQP-089,2025-10-15,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Air Compressor,1546.59,6.2,2026-06-15,Completed
+EQP-089,2024-10-18,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Air Compressor,6360.48,12.3,2025-01-29,Completed
+EQP-090,2019-08-04,Predictive,Condition-based maintenance,John Smith,Maintenance parts for Quality Control Scanner,1931.27,4.6,2019-10-14,Completed
+EQP-090,2023-05-13,Predictive,Data-driven maintenance,Lisa Park,Maintenance parts for Quality Control Scanner,1796.22,10.5,2023-11-05,Completed
+EQP-090,2022-05-08,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Quality Control Scanner,7485.88,7.3,2022-06-30,Completed
+EQP-091,2018-06-24,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Valve System,5142.83,6.6,2018-09-09,Completed
+EQP-091,2023-11-11,Predictive,Data-driven maintenance,Tom Wilson,Maintenance parts for Valve System,1589.02,8.9,2024-03-23,Completed
+EQP-091,2018-12-04,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Valve System,1363.96,3.2,2019-04-28,Completed
+EQP-091,2017-12-12,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Valve System,250.49,3.7,2018-05-05,Completed
+EQP-091,2019-06-14,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Valve System,1908.08,6.4,2019-07-22,Completed
+EQP-091,2020-02-04,Preventive,Preventive system check,John Smith,Maintenance parts for Valve System,1216.63,5.4,2021-01-06,Completed
+EQP-091,2017-08-12,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Valve System,215.26,4.1,2018-04-03,Completed
+EQP-092,2022-07-29,Corrective,Fix reported issue,Mike Johnson,Maintenance parts for Assembly Line,7803.88,12.4,2022-09-21,Completed
+EQP-092,2023-02-04,Predictive,Condition-based maintenance,Lisa Park,Maintenance parts for Assembly Line,1655.88,10.0,2023-03-12,Completed
+EQP-092,2025-04-10,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Assembly Line,1763.86,2.2,2025-09-29,Completed
+EQP-092,2024-08-20,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Assembly Line,1915.07,3.4,2025-03-08,Completed
+EQP-093,2025-10-14,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for PLC Control System,5385.46,15.2,2026-02-08,Completed
+EQP-093,2025-04-08,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for PLC Control System,1322.25,7.6,2025-07-27,Completed
+EQP-093,2025-06-02,Preventive,Preventive system check,John Smith,Maintenance parts for PLC Control System,1292.38,7.7,2026-05-12,Completed
+EQP-094,2022-03-09,Corrective,Fix reported issue,Tom Wilson,Maintenance parts for Material Handler,4603.52,15.6,2022-04-30,Completed
+EQP-095,2025-01-16,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Cooling Tower,490.65,3.7,2025-10-19,Completed
+EQP-095,2022-12-29,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Cooling Tower,664.3,4.8,2023-08-07,Completed
+EQP-096,2020-12-12,Emergency,Urgent maintenance response,Tom Wilson,Maintenance parts for Filter System,1554.3,21.5,2021-04-23,Completed
+EQP-096,2021-01-02,Preventive,Preventive system check,John Smith,Maintenance parts for Filter System,1720.7,7.7,2021-10-10,Completed
+EQP-096,2024-03-11,Corrective,Fix reported issue,Lisa Park,Maintenance parts for Filter System,7080.56,15.9,2024-04-20,Completed
+EQP-097,2025-04-27,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Cleaning System,559.57,14.2,2025-08-09,Completed
+EQP-098,2024-03-21,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for PLC Control System,601.49,7.2,2024-08-05,Completed
+EQP-098,2023-01-19,Preventive,Preventive system check,Sarah Davis,Maintenance parts for PLC Control System,1820.23,4.8,2023-06-01,Completed
+EQP-098,2019-01-15,Predictive,Data-driven maintenance,John Smith,Maintenance parts for PLC Control System,2374.18,4.8,2019-05-09,Completed
+EQP-099,2022-11-19,Emergency,Urgent maintenance response,Mike Johnson,Maintenance parts for Valve System,3976.89,19.3,2023-01-17,Completed
+EQP-099,2024-02-21,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Valve System,1907.36,2.9,2024-09-07,Completed
+EQP-099,2025-06-01,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Valve System,1593.57,2.4,2026-03-03,Completed
+EQP-099,2024-05-09,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Valve System,1762.44,7.7,2025-03-11,Completed
+EQP-099,2021-11-14,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Valve System,1563.03,7.3,2022-01-03,Completed
+EQP-099,2024-02-09,Predictive,Predictive maintenance service,John Smith,Maintenance parts for Valve System,2108.04,5.3,2024-03-23,Completed
+EQP-100,2023-12-21,Emergency,Urgent maintenance response,Tom Wilson,Maintenance parts for Laser Cutter,3303.47,12.3,2024-05-06,Completed
+EQP-100,2025-06-20,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Laser Cutter,7741.92,9.2,2025-12-13,Completed
+EQP-100,2020-03-31,Corrective,Emergency repair completed,Lisa Park,Maintenance parts for Laser Cutter,1989.2,12.7,2020-09-25,Completed
+EQP-100,2021-10-04,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Laser Cutter,225.54,7.4,2022-03-18,Completed
+EQP-100,2023-09-08,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Laser Cutter,673.04,6.3,2024-07-24,Completed
+EQP-100,2025-03-05,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Laser Cutter,1230.85,6.6,2025-05-22,Completed
+EQP-100,2021-12-31,Corrective,Replace failed parts,John Smith,Maintenance parts for Laser Cutter,3110.64,15.4,2022-06-26,Completed
+EQP-101,2025-10-05,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Packaging Machine,1813.98,5.0,2026-03-07,Completed
+EQP-101,2025-04-19,Emergency,Urgent maintenance response,Tom Wilson,Maintenance parts for Packaging Machine,6745.42,12.3,2025-10-04,Completed
+EQP-101,2024-12-11,Emergency,Urgent maintenance response,Mike Johnson,Maintenance parts for Packaging Machine,2587.32,9.2,2025-04-29,Completed
+EQP-101,2023-12-23,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Packaging Machine,4570.72,8.6,2024-05-12,Completed
+EQP-101,2025-06-12,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Packaging Machine,7965.22,13.7,2025-08-07,Completed
+EQP-101,2025-04-20,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Packaging Machine,386.62,6.5,2025-09-08,Completed
+EQP-102,2022-10-13,Predictive,Predictive maintenance service,John Smith,Maintenance parts for Pump System,901.77,7.1,2023-02-17,Completed
+EQP-103,2022-10-12,Emergency,Urgent maintenance response,Tom Wilson,Maintenance parts for 3D Printer,14546.63,22.5,2023-02-24,Completed
+EQP-103,2017-08-07,Predictive,Predictive maintenance service,Mike Johnson,Maintenance parts for 3D Printer,1670.41,5.4,2017-11-12,Completed
+EQP-103,2022-03-01,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for 3D Printer,7251.4,9.0,2022-04-03,Completed
+EQP-103,2019-03-27,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for 3D Printer,6650.26,11.2,2019-07-20,Completed
+EQP-104,2024-03-27,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Injection Molder,1944.95,11.7,2024-05-09,Completed
+EQP-104,2025-04-14,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Injection Molder,1959.24,3.0,2025-12-22,Completed
+EQP-104,2023-10-08,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Injection Molder,1478.04,2.8,2024-03-06,Completed
+EQP-104,2025-01-28,Predictive,Sensor-based maintenance,Sarah Davis,Maintenance parts for Injection Molder,2560.81,4.4,2025-05-20,Completed
+EQP-104,2023-05-27,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Injection Molder,220.77,6.6,2023-11-11,Completed
+EQP-104,2025-12-05,Predictive,Condition-based maintenance,Tom Wilson,Maintenance parts for Injection Molder,1843.84,3.2,2026-02-06,Completed
+EQP-104,2024-11-20,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Injection Molder,734.46,5.2,2025-06-23,Completed
+EQP-105,2025-09-24,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for Quality Control Scanner,1882.96,5.8,2026-02-13,Completed
+EQP-105,2024-08-10,Predictive,Condition-based maintenance,John Smith,Maintenance parts for Quality Control Scanner,589.11,5.5,2024-10-25,Completed
+EQP-105,2022-06-20,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Quality Control Scanner,1842.89,3.2,2022-11-08,Completed
+EQP-105,2022-02-26,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Quality Control Scanner,1926.59,2.5,2022-12-27,Completed
+EQP-105,2023-10-17,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for Quality Control Scanner,6564.12,6.2,2023-11-18,Completed
+EQP-106,2023-04-25,Emergency,Urgent maintenance response,John Smith,Maintenance parts for Power Supply,7774.75,17.1,2023-10-11,Completed
+EQP-107,2022-02-13,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for Valve System,1946.34,4.4,2022-03-20,Completed
+EQP-107,2022-01-03,Corrective,Replace failed parts,John Smith,Maintenance parts for Valve System,7001.56,5.4,2022-03-29,Completed
+EQP-107,2019-12-10,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Valve System,1509.94,7.6,2020-07-24,Completed
+EQP-108,2023-12-24,Emergency,Urgent maintenance response,Tom Wilson,Maintenance parts for Control Panel,10913.17,17.7,2024-05-21,Completed
+EQP-108,2025-04-22,Corrective,Corrective maintenance repair,Mike Johnson,Maintenance parts for Control Panel,7417.61,7.0,2025-07-11,Completed
+EQP-108,2025-01-23,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Control Panel,760.85,6.8,2025-12-28,Completed
+EQP-108,2025-05-12,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Control Panel,1668.61,5.7,2026-02-22,Completed
+EQP-108,2023-12-25,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Control Panel,7234.21,13.8,2024-05-18,Completed
+EQP-108,2023-01-19,Emergency,Urgent maintenance response,Mike Johnson,Maintenance parts for Control Panel,9216.17,11.3,2023-07-03,Completed
+EQP-108,2025-02-03,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Control Panel,1656.27,4.6,2025-08-07,Completed
+EQP-108,2024-03-27,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Control Panel,869.54,6.7,2024-08-26,Completed
+EQP-109,2024-06-17,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Injection Molder,584.79,5.4,2025-02-26,Completed
+EQP-109,2023-01-15,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Injection Molder,1283.24,5.2,2023-06-06,Completed
+EQP-109,2019-11-10,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Injection Molder,4804.61,11.8,2020-03-30,Completed
+EQP-109,2025-11-11,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Injection Molder,289.39,5.0,2026-03-04,Completed
+EQP-109,2021-06-19,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Injection Molder,508.05,4.0,2022-04-01,Completed
+EQP-109,2023-03-16,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Injection Molder,1358.6,7.1,2023-06-16,Completed
+EQP-110,2020-05-01,Predictive,Data-driven maintenance,John Smith,Maintenance parts for Control Panel,399.92,7.8,2020-10-13,Completed
+EQP-110,2022-08-24,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Control Panel,4024.2,14.0,2023-01-07,Completed
+EQP-110,2021-12-11,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Control Panel,920.62,5.3,2022-08-18,Completed
+EQP-110,2025-09-24,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Control Panel,1453.62,4.7,2026-02-23,Completed
+EQP-110,2025-10-17,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Control Panel,286.1,2.1,2026-03-09,Completed
+EQP-111,2021-02-04,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Packaging Machine,1503.39,6.9,2022-02-04,Completed
+EQP-111,2019-02-23,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Packaging Machine,399.45,7.7,2019-07-01,Completed
+EQP-111,2022-04-01,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Packaging Machine,2524.34,6.0,2022-06-05,Completed
+EQP-111,2023-09-22,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Packaging Machine,1751.41,6.5,2024-07-19,Completed
+EQP-111,2019-12-06,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Packaging Machine,4834.14,11.9,2020-03-16,Completed
+EQP-111,2023-12-21,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Packaging Machine,1579.16,6.3,2024-09-16,Completed
+EQP-111,2021-04-10,Corrective,Replace failed parts,John Smith,Maintenance parts for Packaging Machine,5712.24,4.9,2021-09-13,Completed
+EQP-112,2018-02-18,Corrective,Corrective maintenance repair,Mike Johnson,Maintenance parts for Cooling Tower,6638.84,6.3,2018-04-15,Completed
+EQP-112,2020-04-29,Predictive,Sensor-based maintenance,Sarah Davis,Maintenance parts for Cooling Tower,2353.32,5.8,2020-09-22,Completed
+EQP-112,2023-08-24,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Cooling Tower,593.81,4.2,2024-07-10,Completed
+EQP-112,2023-09-30,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Cooling Tower,538.32,3.7,2024-03-22,Completed
+EQP-113,2021-03-29,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for CNC Machine,1541.05,3.4,2022-02-17,Completed
+EQP-113,2022-07-31,Preventive,Preventive system check,Mike Johnson,Maintenance parts for CNC Machine,1014.75,3.6,2022-12-11,Completed
+EQP-114,2022-10-16,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Motor System,975.53,4.0,2023-08-27,Completed
+EQP-114,2024-07-23,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Motor System,1517.6,4.5,2025-03-20,Completed
+EQP-114,2024-12-05,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Motor System,1153.21,5.0,2025-10-12,Completed
+EQP-114,2020-12-21,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for Motor System,2146.85,4.6,2021-01-29,Completed
+EQP-114,2023-05-26,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Motor System,381.86,3.4,2024-03-18,Completed
+EQP-114,2024-10-26,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Motor System,1091.31,3.0,2025-05-08,Completed
+EQP-114,2023-08-23,Corrective,Fix reported issue,Lisa Park,Maintenance parts for Motor System,6004.12,5.1,2024-01-28,Completed
+EQP-115,2025-08-29,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Laser Cutter,506.42,6.1,2026-02-20,Completed
+EQP-115,2021-02-04,Predictive,Predictive maintenance service,Mike Johnson,Maintenance parts for Laser Cutter,2898.06,9.0,2021-06-23,Completed
+EQP-115,2017-08-09,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Laser Cutter,1786.26,3.0,2017-11-11,Completed
+EQP-115,2021-04-27,Emergency,Critical failure repair,John Smith,Maintenance parts for Laser Cutter,1014.09,21.7,2021-09-24,Completed
+EQP-115,2017-11-17,Predictive,Sensor-based maintenance,Sarah Davis,Maintenance parts for Laser Cutter,2555.47,7.7,2018-01-28,Completed
+EQP-115,2018-06-04,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Laser Cutter,1014.71,6.4,2019-01-11,Completed
+EQP-115,2020-03-19,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Laser Cutter,1689.95,3.8,2020-12-04,Completed
+EQP-115,2024-10-25,Predictive,Data-driven maintenance,Sarah Davis,Maintenance parts for Laser Cutter,604.45,9.2,2024-11-29,Completed
+EQP-116,2025-01-18,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Packaging Machine,3178.96,4.4,2025-07-14,Completed
+EQP-116,2025-06-10,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Packaging Machine,548.92,7.7,2025-11-02,Completed
+EQP-116,2025-12-16,Predictive,Data-driven maintenance,Mike Johnson,Maintenance parts for Packaging Machine,2965.8,10.9,2026-02-28,Completed
+EQP-116,2025-05-30,Predictive,Data-driven maintenance,Mike Johnson,Maintenance parts for Packaging Machine,1890.7,11.5,2025-09-07,Completed
+EQP-116,2024-12-19,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Packaging Machine,1463.3,7.0,2025-05-20,Completed
+EQP-116,2025-09-15,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Packaging Machine,2663.06,15.6,2026-02-19,Completed
+EQP-116,2025-09-27,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Packaging Machine,7750.04,11.5,2025-12-07,Completed
+EQP-117,2025-05-09,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Air Compressor,228.07,2.2,2025-12-29,Completed
+EQP-117,2024-11-21,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Air Compressor,209.16,4.1,2025-02-19,Completed
+EQP-117,2025-04-01,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Air Compressor,1613.47,5.0,2025-09-17,Completed
+EQP-117,2025-04-21,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Air Compressor,977.69,7.5,2025-12-15,Completed
+EQP-117,2024-08-19,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Air Compressor,647.71,6.1,2025-06-02,Completed
+EQP-117,2025-08-30,Emergency,Emergency repair service,Sarah Davis,Maintenance parts for Air Compressor,13502.47,22.6,2025-12-17,Completed
+EQP-117,2025-10-07,Corrective,Fix reported issue,Mike Johnson,Maintenance parts for Air Compressor,6532.85,5.7,2025-12-27,Completed
+EQP-117,2024-12-03,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Air Compressor,741.91,2.5,2025-10-25,Completed
+EQP-118,2024-08-09,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Air Compressor,1220.32,10.3,2024-11-27,Completed
+EQP-118,2024-07-03,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Air Compressor,1039.79,7.8,2025-05-25,Completed
+EQP-118,2025-08-19,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Air Compressor,359.17,2.8,2026-04-20,Completed
+EQP-119,2017-08-02,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Conveyor System,7083.54,4.6,2017-12-10,Completed
+EQP-119,2020-09-04,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Conveyor System,6556.11,14.5,2021-01-29,Completed
+EQP-119,2017-02-08,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Conveyor System,800.27,2.6,2017-10-04,Completed
+EQP-119,2021-07-23,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Conveyor System,1410.82,11.0,2021-12-30,Completed
+EQP-119,2024-01-10,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Conveyor System,1211.69,7.8,2024-06-17,Completed
+EQP-119,2023-09-26,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Conveyor System,2756.69,7.7,2023-10-27,Completed
+EQP-120,2023-10-20,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Generator,1286.82,2.7,2024-03-07,Completed
+EQP-120,2024-04-21,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for Generator,1698.91,4.7,2024-08-17,Completed
+EQP-120,2024-11-03,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Generator,1676.49,7.1,2025-06-14,Completed
+EQP-120,2025-08-15,Predictive,Condition-based maintenance,Sarah Davis,Maintenance parts for Generator,1467.35,8.7,2025-10-31,Completed
+EQP-121,2021-04-09,Corrective,Emergency repair completed,John Smith,Maintenance parts for Assembly Line,2002.63,9.8,2021-07-22,Completed
+EQP-121,2025-12-16,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Assembly Line,904.14,6.2,2026-05-09,Completed
+EQP-121,2024-01-12,Predictive,Predictive maintenance service,Tom Wilson,Maintenance parts for Assembly Line,375.52,7.1,2024-07-04,Completed
+EQP-121,2019-06-25,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Assembly Line,5338.32,14.7,2019-11-15,Completed
+EQP-122,2021-04-21,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Valve System,698.43,7.9,2022-01-19,Completed
+EQP-122,2025-05-21,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Valve System,903.12,2.4,2025-11-04,Completed
+EQP-122,2023-07-19,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Valve System,701.01,6.6,2024-03-20,Completed
+EQP-122,2020-07-04,Predictive,Data-driven maintenance,Lisa Park,Maintenance parts for Valve System,1316.61,7.2,2020-09-18,Completed
+EQP-122,2025-06-05,Corrective,Emergency repair completed,Lisa Park,Maintenance parts for Valve System,2444.2,12.4,2025-12-02,Completed
+EQP-122,2023-08-24,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for Valve System,1006.77,4.4,2023-11-02,Completed
+EQP-123,2024-09-02,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for PLC Control System,782.59,3.4,2025-04-01,Completed
+EQP-123,2024-11-11,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for PLC Control System,6168.6,9.0,2024-12-27,Completed
+EQP-124,2020-09-22,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Cleaning System,994.75,4.2,2021-01-05,Completed
+EQP-124,2023-01-17,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Cleaning System,879.73,7.9,2023-07-28,Completed
+EQP-124,2022-04-11,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Cleaning System,605.89,6.5,2023-02-17,Completed
+EQP-124,2021-08-07,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for Cleaning System,1332.41,6.0,2022-02-17,Completed
+EQP-124,2021-01-07,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Cleaning System,2390.84,8.1,2021-02-24,Completed
+EQP-125,2025-12-13,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Cooling Tower,1226.67,4.8,2026-09-09,Completed
+EQP-125,2021-07-28,Predictive,Data-driven maintenance,Lisa Park,Maintenance parts for Cooling Tower,1454.28,6.4,2021-09-14,Completed
+EQP-125,2020-11-26,Preventive,Preventive system check,John Smith,Maintenance parts for Cooling Tower,736.81,2.7,2021-06-22,Completed
+EQP-126,2017-08-30,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Injection Molder,1860.09,3.5,2018-05-30,Completed
+EQP-126,2019-03-07,Emergency,Emergency repair service,Lisa Park,Maintenance parts for Injection Molder,8481.93,10.3,2019-08-16,Completed
+EQP-126,2023-01-07,Preventive,Preventive system check,Lisa Park,Maintenance parts for Injection Molder,301.97,6.2,2023-06-02,Completed
+EQP-126,2022-09-10,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Injection Molder,2063.73,3.3,2023-01-25,Completed
+EQP-126,2019-08-29,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for Injection Molder,450.72,5.3,2020-05-13,Completed
+EQP-126,2020-01-20,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Injection Molder,1827.78,6.2,2020-05-07,Completed
+EQP-127,2025-08-10,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Filter System,7470.23,14.7,2026-01-09,Completed
+EQP-127,2025-03-14,Corrective,Repair malfunctioning component,Tom Wilson,Maintenance parts for Filter System,767.0,10.1,2025-07-11,Completed
+EQP-128,2023-08-03,Corrective,Replace failed parts,Lisa Park,Maintenance parts for Power Supply,660.82,4.7,2023-10-22,Completed
+EQP-128,2025-04-18,Predictive,Condition-based maintenance,Sarah Davis,Maintenance parts for Power Supply,1791.74,3.5,2025-08-22,Completed
+EQP-128,2024-04-18,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Power Supply,1533.28,9.3,2024-08-20,Completed
+EQP-128,2022-12-21,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Power Supply,628.71,2.6,2023-03-26,Completed
+EQP-128,2024-03-14,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Power Supply,4760.36,15.9,2024-04-16,Completed
+EQP-128,2022-03-16,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Power Supply,989.4,3.7,2022-11-21,Completed
+EQP-128,2025-04-06,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Power Supply,7985.67,5.6,2025-08-15,Completed
+EQP-128,2025-07-28,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Power Supply,337.48,7.6,2026-02-08,Completed
+EQP-129,2025-12-31,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Testing Equipment,1894.57,6.7,2026-08-27,Completed
+EQP-129,2024-02-20,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Testing Equipment,2183.98,7.5,2024-04-03,Completed
+EQP-129,2023-06-28,Corrective,Emergency repair completed,Lisa Park,Maintenance parts for Testing Equipment,4146.56,4.9,2023-09-01,Completed
+EQP-129,2022-06-24,Preventive,Preventive system check,John Smith,Maintenance parts for Testing Equipment,579.39,4.2,2022-12-03,Completed
+EQP-129,2022-07-03,Corrective,Corrective maintenance repair,Mike Johnson,Maintenance parts for Testing Equipment,7647.84,4.3,2022-08-10,Completed
+EQP-129,2022-09-29,Corrective,Fix reported issue,Lisa Park,Maintenance parts for Testing Equipment,6703.84,5.0,2023-01-08,Completed
+EQP-130,2025-07-06,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Power Supply,892.39,2.3,2026-01-17,Completed
+EQP-130,2025-01-28,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Power Supply,891.95,7.7,2025-07-15,Completed
+EQP-130,2024-11-08,Predictive,Sensor-based maintenance,John Smith,Maintenance parts for Power Supply,2791.29,11.2,2025-02-01,Completed
+EQP-130,2025-04-18,Corrective,Emergency repair completed,John Smith,Maintenance parts for Power Supply,3755.57,9.1,2025-06-01,Completed
+EQP-130,2025-08-05,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Power Supply,1745.33,7.6,2026-06-28,Completed
+EQP-130,2025-08-15,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Power Supply,2450.76,15.5,2026-01-11,Completed
+EQP-130,2025-01-01,Predictive,Sensor-based maintenance,Sarah Davis,Maintenance parts for Power Supply,2458.89,11.6,2025-02-21,Completed
+EQP-131,2023-01-26,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for Power Supply,5116.6,8.3,2023-04-30,Completed
+EQP-131,2021-03-31,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Power Supply,1389.4,7.0,2021-09-28,Completed
+EQP-131,2023-10-09,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Power Supply,1039.59,7.8,2024-09-08,Completed
+EQP-131,2022-05-26,Preventive,Preventive system check,John Smith,Maintenance parts for Power Supply,1889.9,3.7,2023-01-31,Completed
+EQP-131,2023-08-25,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Power Supply,667.17,5.0,2024-03-18,Completed
+EQP-132,2025-10-25,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Control Panel,1358.35,4.5,2026-04-02,Completed
+EQP-132,2025-09-16,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Control Panel,1491.24,2.4,2026-04-26,Completed
+EQP-132,2024-02-17,Corrective,Fix reported issue,Mike Johnson,Maintenance parts for Control Panel,4553.31,4.5,2024-05-17,Completed
+EQP-133,2017-04-09,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for Quality Control Scanner,4332.77,6.8,2017-07-31,Completed
+EQP-133,2020-07-26,Predictive,Data-driven maintenance,Sarah Davis,Maintenance parts for Quality Control Scanner,492.76,6.8,2020-11-05,Completed
+EQP-134,2021-05-08,Corrective,Fix reported issue,Tom Wilson,Maintenance parts for Industrial Robot,3012.39,8.9,2021-09-10,Completed
+EQP-135,2025-08-11,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for HVAC System,280.3,7.6,2025-11-22,Completed
+EQP-135,2025-07-29,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for HVAC System,1119.43,6.7,2026-07-14,Completed
+EQP-135,2025-11-12,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for HVAC System,881.91,5.5,2026-04-27,Completed
+EQP-135,2026-01-02,Emergency,Emergency repair service,Lisa Park,Maintenance parts for HVAC System,14372.51,23.3,2026-03-30,Completed
+EQP-135,2025-04-12,Emergency,Critical failure repair,Lisa Park,Maintenance parts for HVAC System,8675.26,13.5,2025-06-12,Completed
+EQP-136,2025-11-16,Preventive,Preventive system check,Lisa Park,Maintenance parts for Cooling Tower,1136.6,3.9,2026-05-24,Completed
+EQP-137,2022-04-09,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for PLC Control System,615.6,3.9,2022-09-05,Completed
+EQP-137,2024-07-10,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for PLC Control System,3214.11,8.2,2024-12-16,Completed
+EQP-137,2023-08-06,Corrective,Emergency repair completed,Lisa Park,Maintenance parts for PLC Control System,2227.62,13.4,2023-11-02,Completed
+EQP-137,2020-12-09,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for PLC Control System,2396.41,6.7,2021-06-06,Completed
+EQP-137,2022-06-15,Corrective,Fix reported issue,Lisa Park,Maintenance parts for PLC Control System,2853.83,5.0,2022-10-30,Completed
+EQP-138,2025-10-06,Corrective,Replace failed parts,Sarah Davis,Maintenance parts for Welding Robot,7249.04,14.5,2025-11-08,Completed
+EQP-138,2021-07-29,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Welding Robot,1480.49,4.8,2021-12-17,Completed
+EQP-138,2020-08-08,Predictive,Condition-based maintenance,Lisa Park,Maintenance parts for Welding Robot,2163.13,11.9,2020-10-10,Completed
+EQP-139,2024-03-26,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Welding Robot,1454.47,3.4,2024-11-21,Completed
+EQP-139,2023-10-03,Predictive,Sensor-based maintenance,John Smith,Maintenance parts for Welding Robot,1896.99,8.5,2023-11-13,Completed
+EQP-139,2026-01-03,Predictive,Data-driven maintenance,Mike Johnson,Maintenance parts for Welding Robot,2758.82,8.7,2026-05-24,Completed
+EQP-139,2024-07-17,Corrective,Replace failed parts,John Smith,Maintenance parts for Welding Robot,5927.81,11.1,2024-12-24,Completed
+EQP-139,2022-09-20,Predictive,Sensor-based maintenance,Tom Wilson,Maintenance parts for Welding Robot,2119.55,7.1,2023-01-10,Completed
+EQP-139,2022-11-09,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Welding Robot,2594.75,13.3,2023-02-06,Completed
+EQP-139,2024-08-19,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Welding Robot,1131.82,5.2,2025-08-04,Completed
+EQP-140,2024-10-30,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Packaging Machine,1916.32,2.3,2025-05-15,Completed
+EQP-140,2025-05-19,Preventive,Preventive system check,John Smith,Maintenance parts for Packaging Machine,765.86,4.1,2025-11-09,Completed
+EQP-140,2024-09-24,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Packaging Machine,602.54,3.0,2025-05-04,Completed
+EQP-140,2024-03-22,Predictive,Sensor-based maintenance,Sarah Davis,Maintenance parts for Packaging Machine,680.71,4.9,2024-08-29,Completed
+EQP-140,2024-01-02,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Packaging Machine,7698.93,10.5,2024-03-21,Completed
+EQP-141,2024-04-30,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Cooling Tower,1895.25,5.4,2025-03-13,Completed
+EQP-141,2024-08-11,Predictive,Sensor-based maintenance,Tom Wilson,Maintenance parts for Cooling Tower,2778.59,9.4,2024-10-10,Completed
+EQP-141,2025-06-20,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Cooling Tower,1756.1,8.0,2025-11-16,Completed
+EQP-141,2024-06-23,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Cooling Tower,5955.21,7.9,2024-11-29,Completed
+EQP-141,2025-01-11,Preventive,Preventive system check,John Smith,Maintenance parts for Cooling Tower,1409.75,2.4,2025-09-19,Completed
+EQP-141,2025-06-21,Preventive,Preventive system check,John Smith,Maintenance parts for Cooling Tower,771.55,7.0,2025-10-07,Completed
+EQP-141,2024-12-11,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Cooling Tower,1769.81,3.3,2025-06-19,Completed
+EQP-141,2025-07-29,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Cooling Tower,1520.41,3.7,2026-02-05,Completed
+EQP-142,2023-12-20,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Mixing Tank,1203.93,3.3,2024-06-18,Completed
+EQP-142,2025-02-17,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Mixing Tank,3352.18,11.0,2025-06-16,Completed
+EQP-142,2025-06-12,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Mixing Tank,7084.17,14.1,2025-09-24,Completed
+EQP-142,2025-05-01,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Mixing Tank,4983.82,10.5,2025-08-14,Completed
+EQP-143,2018-09-26,Emergency,Urgent maintenance response,Tom Wilson,Maintenance parts for Testing Equipment,6874.32,14.0,2018-12-28,Completed
+EQP-143,2018-10-10,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Testing Equipment,1389.1,4.1,2019-07-30,Completed
+EQP-143,2022-11-25,Predictive,Data-driven maintenance,Mike Johnson,Maintenance parts for Testing Equipment,1922.86,9.2,2023-01-01,Completed
+EQP-143,2020-06-24,Corrective,Corrective maintenance repair,Mike Johnson,Maintenance parts for Testing Equipment,956.02,13.3,2020-09-28,Completed
+EQP-144,2022-06-03,Predictive,Data-driven maintenance,Tom Wilson,Maintenance parts for Industrial Robot,1376.43,11.2,2022-09-09,Completed
+EQP-144,2020-06-26,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Industrial Robot,755.32,4.5,2020-12-18,Completed
+EQP-144,2020-05-05,Corrective,Repair malfunctioning component,Sarah Davis,Maintenance parts for Industrial Robot,7609.08,11.4,2020-08-27,Completed
+EQP-144,2024-10-24,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Industrial Robot,6518.1,5.1,2025-02-16,Completed
+EQP-144,2024-03-25,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Industrial Robot,1133.57,4.2,2024-10-02,Completed
+EQP-144,2024-01-15,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Industrial Robot,722.34,3.0,2024-10-22,Completed
+EQP-144,2022-09-01,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Industrial Robot,1892.02,2.2,2022-12-10,Completed
+EQP-145,2025-11-17,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Assembly Line,276.11,3.7,2026-02-27,Completed
+EQP-145,2025-03-02,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Assembly Line,1663.39,4.3,2025-12-22,Completed
+EQP-146,2021-01-07,Preventive,Preventive system check,John Smith,Maintenance parts for Generator,1499.8,6.6,2021-11-05,Completed
+EQP-146,2020-03-26,Corrective,Emergency repair completed,Tom Wilson,Maintenance parts for Generator,5036.54,5.8,2020-09-22,Completed
+EQP-146,2022-03-31,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Generator,2418.88,6.8,2022-05-05,Completed
+EQP-146,2023-02-21,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Generator,675.69,5.9,2024-01-18,Completed
+EQP-146,2023-05-02,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Generator,1940.4,5.4,2024-04-03,Completed
+EQP-147,2021-05-23,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Assembly Line,1509.6,7.7,2021-10-15,Completed
+EQP-147,2019-08-13,Corrective,Repair malfunctioning component,Tom Wilson,Maintenance parts for Assembly Line,3480.11,6.8,2019-12-15,Completed
+EQP-147,2023-06-02,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Assembly Line,798.38,6.9,2023-10-12,Completed
+EQP-147,2023-05-24,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Assembly Line,1268.14,2.5,2024-03-15,Completed
+EQP-148,2023-12-19,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Cleaning System,6204.36,4.7,2024-05-23,Completed
+EQP-148,2023-05-05,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Cleaning System,1701.78,2.2,2024-02-27,Completed
+EQP-148,2022-07-15,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Cleaning System,6460.22,10.5,2022-11-02,Completed
+EQP-148,2022-11-02,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Cleaning System,1125.98,7.2,2023-03-13,Completed
+EQP-148,2023-06-02,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Cleaning System,1454.62,4.2,2023-11-12,Completed
+EQP-148,2021-12-18,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Cleaning System,270.31,4.5,2022-06-13,Completed
+EQP-148,2023-10-06,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Cleaning System,952.67,2.1,2024-03-04,Completed
+EQP-148,2022-09-06,Corrective,Fix reported issue,Lisa Park,Maintenance parts for Cleaning System,4418.6,11.4,2023-01-09,Completed
+EQP-149,2019-02-03,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for PLC Control System,1645.06,7.7,2019-11-10,Completed
+EQP-149,2024-04-14,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for PLC Control System,579.11,4.0,2024-09-20,Completed
+EQP-149,2023-05-21,Corrective,Corrective maintenance repair,Tom Wilson,Maintenance parts for PLC Control System,573.66,9.0,2023-07-28,Completed
+EQP-150,2021-03-22,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Generator,558.68,2.6,2022-02-09,Completed
+EQP-150,2021-09-20,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Generator,1270.02,2.4,2022-04-13,Completed
+EQP-151,2024-03-21,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Welding Robot,1252.04,3.8,2025-01-11,Completed
+EQP-152,2021-06-27,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for Motor System,5979.94,7.4,2021-10-02,Completed
+EQP-152,2021-08-17,Preventive,Preventive system check,Lisa Park,Maintenance parts for Motor System,1257.17,6.6,2022-05-03,Completed
+EQP-152,2025-05-20,Predictive,Sensor-based maintenance,Sarah Davis,Maintenance parts for Motor System,2909.98,9.6,2025-10-18,Completed
+EQP-152,2021-12-30,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Motor System,1980.36,2.5,2022-06-13,Completed
+EQP-153,2025-07-30,Predictive,Sensor-based maintenance,Lisa Park,Maintenance parts for Cooling Tower,510.03,11.7,2025-10-03,Completed
+EQP-153,2025-06-24,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Cooling Tower,788.76,5.0,2025-11-21,Completed
+EQP-153,2025-10-25,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Cooling Tower,1471.24,4.1,2026-10-17,Completed
+EQP-154,2025-03-15,Predictive,Predictive maintenance service,Tom Wilson,Maintenance parts for PLC Control System,2852.82,10.5,2025-05-20,Completed
+EQP-154,2024-09-12,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for PLC Control System,1433.66,5.3,2025-07-21,Completed
+EQP-155,2020-05-31,Predictive,Data-driven maintenance,Sarah Davis,Maintenance parts for Laser Cutter,2381.01,6.1,2020-10-16,Completed
+EQP-155,2022-04-10,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Laser Cutter,1879.75,8.0,2022-10-17,Completed
+EQP-155,2024-03-06,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Laser Cutter,4896.41,7.9,2024-07-08,Completed
+EQP-156,2024-05-22,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Filter System,1355.01,4.4,2024-12-27,Completed
+EQP-157,2023-01-17,Predictive,Data-driven maintenance,Sarah Davis,Maintenance parts for Cleaning System,2992.53,8.7,2023-06-21,Completed
+EQP-158,2025-10-25,Predictive,Condition-based maintenance,Sarah Davis,Maintenance parts for HVAC System,403.12,3.3,2026-01-02,Completed
+EQP-158,2024-01-31,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for HVAC System,300.89,5.8,2024-05-31,Completed
+EQP-158,2023-12-27,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for HVAC System,2955.19,4.7,2024-01-30,Completed
+EQP-158,2025-08-07,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for HVAC System,2723.89,4.5,2026-02-03,Completed
+EQP-158,2025-02-28,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for HVAC System,949.48,6.0,2025-06-29,Completed
+EQP-158,2024-04-03,Predictive,Predictive maintenance service,John Smith,Maintenance parts for HVAC System,2268.18,3.8,2024-08-24,Completed
+EQP-158,2024-06-27,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for HVAC System,3569.39,11.6,2024-07-27,Completed
+EQP-158,2024-06-25,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for HVAC System,3060.89,10.8,2024-08-16,Completed
+EQP-159,2021-09-08,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Industrial Robot,528.5,2.5,2022-05-18,Completed
+EQP-159,2024-09-15,Emergency,Emergency repair service,Tom Wilson,Maintenance parts for Industrial Robot,12042.31,9.9,2025-01-18,Completed
+EQP-159,2021-08-25,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for Industrial Robot,1131.01,9.1,2021-11-11,Completed
+EQP-159,2022-12-07,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Industrial Robot,520.41,2.8,2023-08-15,Completed
+EQP-159,2022-06-17,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Industrial Robot,2685.64,4.6,2022-09-30,Completed
+EQP-159,2025-02-07,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Industrial Robot,1081.79,5.5,2025-11-02,Completed
+EQP-159,2023-09-18,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for Industrial Robot,399.17,10.5,2024-01-24,Completed
+EQP-159,2024-03-17,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for Industrial Robot,3101.91,13.7,2024-06-28,Completed
+EQP-160,2025-10-11,Emergency,Critical failure repair,Lisa Park,Maintenance parts for Industrial Robot,12618.01,20.3,2025-12-03,Completed
+EQP-160,2025-11-17,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Industrial Robot,1041.84,2.2,2026-04-15,Completed
+EQP-160,2025-09-20,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Industrial Robot,1548.61,11.0,2026-01-23,Completed
+EQP-160,2025-04-29,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Industrial Robot,2917.79,5.3,2025-08-28,Completed
+EQP-160,2025-01-07,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Industrial Robot,806.01,7.4,2025-07-11,Completed
+EQP-160,2025-03-23,Preventive,Preventive system check,Lisa Park,Maintenance parts for Industrial Robot,535.09,2.1,2026-02-09,Completed
+EQP-161,2025-07-02,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for CNC Machine,654.63,4.2,2026-03-21,Completed
+EQP-161,2024-11-30,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for CNC Machine,1947.38,7.3,2025-11-14,Completed
+EQP-161,2022-01-10,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for CNC Machine,1917.17,4.4,2022-04-24,Completed
+EQP-161,2023-01-18,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for CNC Machine,1795.87,7.8,2024-01-11,Completed
+EQP-161,2023-09-04,Corrective,Replace failed parts,John Smith,Maintenance parts for CNC Machine,5475.55,13.5,2023-10-17,Completed
+EQP-161,2020-10-09,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for CNC Machine,6511.17,9.5,2020-12-20,Completed
+EQP-161,2017-04-25,Corrective,Replace failed parts,Sarah Davis,Maintenance parts for CNC Machine,7122.16,7.6,2017-06-14,Completed
+EQP-162,2019-03-28,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Air Compressor,477.45,5.3,2020-01-03,Completed
+EQP-162,2022-04-24,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Air Compressor,1047.44,6.1,2022-11-08,Completed
+EQP-162,2024-06-14,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Air Compressor,1471.2,6.6,2024-10-31,Completed
+EQP-162,2018-05-26,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Air Compressor,919.79,4.0,2019-01-15,Completed
+EQP-163,2023-12-08,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for CNC Machine,1405.78,7.8,2024-03-20,Completed
+EQP-163,2024-10-08,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for CNC Machine,864.44,4.0,2025-01-06,Completed
+EQP-163,2024-08-31,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for CNC Machine,5341.83,5.7,2024-11-17,Completed
+EQP-163,2020-04-25,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for CNC Machine,811.26,5.9,2021-02-26,Completed
+EQP-163,2021-02-21,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for CNC Machine,262.69,7.8,2021-12-23,Completed
+EQP-163,2019-10-12,Preventive,Preventive system check,Mike Johnson,Maintenance parts for CNC Machine,1701.62,4.8,2020-02-21,Completed
+EQP-163,2025-08-22,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for CNC Machine,6526.63,4.1,2025-12-11,Completed
+EQP-164,2024-10-01,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Cleaning System,1376.87,6.0,2025-08-03,Completed
+EQP-164,2020-06-13,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Cleaning System,1286.54,6.8,2021-04-29,Completed
+EQP-164,2021-03-27,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Cleaning System,6831.26,15.7,2021-05-24,Completed
+EQP-164,2021-10-22,Corrective,Corrective maintenance repair,Mike Johnson,Maintenance parts for Cleaning System,7027.36,5.0,2021-11-22,Completed
+EQP-164,2024-12-27,Corrective,Replace failed parts,Tom Wilson,Maintenance parts for Cleaning System,4361.72,11.4,2025-05-22,Completed
+EQP-164,2017-08-06,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for Cleaning System,418.79,4.9,2018-05-10,Completed
+EQP-164,2023-10-10,Corrective,Fix reported issue,Lisa Park,Maintenance parts for Cleaning System,3692.77,12.1,2023-11-15,Completed
+EQP-165,2021-03-31,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Motor System,231.53,3.9,2021-07-17,Completed
+EQP-165,2020-06-29,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for Motor System,1156.28,4.4,2020-12-25,Completed
+EQP-165,2025-03-29,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Motor System,1339.26,4.6,2025-11-14,Completed
+EQP-165,2024-05-18,Corrective,Replace failed parts,Lisa Park,Maintenance parts for Motor System,7390.81,14.8,2024-10-29,Completed
+EQP-165,2024-05-19,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Motor System,871.03,2.9,2024-10-07,Completed
+EQP-166,2022-10-26,Predictive,Sensor-based maintenance,John Smith,Maintenance parts for Testing Equipment,1440.83,3.2,2023-01-29,Completed
+EQP-166,2025-08-13,Predictive,Condition-based maintenance,Lisa Park,Maintenance parts for Testing Equipment,2442.84,8.1,2025-11-28,Completed
+EQP-167,2025-07-24,Corrective,Fix reported issue,Mike Johnson,Maintenance parts for Valve System,4800.02,6.6,2025-12-12,Completed
+EQP-167,2025-09-16,Corrective,Replace failed parts,Sarah Davis,Maintenance parts for Valve System,2576.4,12.1,2026-01-26,Completed
+EQP-167,2025-07-08,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Valve System,932.93,2.1,2026-05-06,Completed
+EQP-167,2024-05-21,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Valve System,1622.46,5.8,2024-10-07,Completed
+EQP-168,2023-08-26,Corrective,Replace failed parts,Lisa Park,Maintenance parts for Testing Equipment,977.92,7.5,2024-01-20,Completed
+EQP-168,2024-10-11,Corrective,Fix reported issue,John Smith,Maintenance parts for Testing Equipment,4560.93,9.7,2025-04-01,Completed
+EQP-168,2024-07-24,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Testing Equipment,1680.73,2.9,2025-07-04,Completed
+EQP-168,2025-02-03,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Testing Equipment,2417.69,4.4,2025-07-29,Completed
+EQP-169,2024-09-20,Emergency,Emergency repair service,Mike Johnson,Maintenance parts for Filter System,3905.72,23.7,2025-01-22,Completed
+EQP-169,2023-03-18,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for Filter System,5558.76,4.4,2023-09-13,Completed
+EQP-169,2025-01-27,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Filter System,947.71,6.6,2025-09-19,Completed
+EQP-169,2025-09-29,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Filter System,875.51,5.2,2026-07-09,Completed
+EQP-169,2022-04-07,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Filter System,580.35,2.7,2022-12-01,Completed
+EQP-169,2022-06-19,Corrective,Corrective maintenance repair,Tom Wilson,Maintenance parts for Filter System,4625.53,8.2,2022-09-12,Completed
+EQP-169,2024-12-07,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Filter System,1334.5,6.0,2025-08-16,Completed
+EQP-169,2024-07-29,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Filter System,6942.92,9.9,2024-12-24,Completed
+EQP-170,2022-10-14,Predictive,Predictive maintenance service,Tom Wilson,Maintenance parts for Power Supply,1380.15,3.0,2023-02-06,Completed
+EQP-170,2025-08-01,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Power Supply,890.04,5.9,2026-06-01,Completed
+EQP-170,2022-12-18,Corrective,Emergency repair completed,John Smith,Maintenance parts for Power Supply,2181.44,11.3,2023-05-25,Completed
+EQP-170,2025-04-07,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for Power Supply,7591.17,7.9,2025-07-09,Completed
+EQP-170,2025-02-04,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for Power Supply,7638.85,4.3,2025-06-13,Completed
+EQP-170,2024-10-09,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for Power Supply,1535.98,9.5,2025-01-08,Completed
+EQP-170,2024-07-21,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for Power Supply,1171.36,5.6,2024-08-27,Completed
+EQP-170,2025-02-21,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Power Supply,1430.61,4.7,2025-09-22,Completed
+EQP-171,2023-06-07,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Filter System,6784.07,14.5,2023-08-16,Completed
+EQP-171,2023-03-21,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for Filter System,551.62,4.4,2023-08-02,Completed
+EQP-171,2023-04-06,Predictive,Condition-based maintenance,John Smith,Maintenance parts for Filter System,2414.22,11.6,2023-09-20,Completed
+EQP-171,2024-08-21,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Filter System,5860.73,9.3,2024-10-05,Completed
+EQP-171,2025-03-06,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Filter System,854.07,6.3,2026-02-20,Completed
+EQP-171,2023-01-11,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Filter System,1594.88,7.1,2023-07-08,Completed
+EQP-171,2024-09-03,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Filter System,1381.77,2.9,2025-04-05,Completed
+EQP-171,2021-10-21,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Filter System,1355.66,2.4,2022-09-27,Completed
+EQP-172,2024-01-16,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Testing Equipment,795.19,4.7,2024-08-25,Completed
+EQP-172,2023-08-31,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Testing Equipment,1610.18,7.5,2023-11-25,Completed
+EQP-172,2025-04-13,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Testing Equipment,751.99,6.3,2025-12-15,Completed
+EQP-172,2024-08-02,Corrective,Replace failed parts,Lisa Park,Maintenance parts for Testing Equipment,6078.0,12.3,2024-10-08,Completed
+EQP-172,2023-10-05,Predictive,Sensor-based maintenance,Lisa Park,Maintenance parts for Testing Equipment,2019.26,3.3,2023-12-28,Completed
+EQP-173,2019-05-13,Corrective,Fix reported issue,Tom Wilson,Maintenance parts for HVAC System,3231.21,10.1,2019-10-22,Completed
+EQP-173,2023-01-18,Corrective,Replace failed parts,Lisa Park,Maintenance parts for HVAC System,7793.02,11.7,2023-07-17,Completed
+EQP-173,2021-03-23,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for HVAC System,6990.57,9.8,2021-06-04,Completed
+EQP-173,2023-02-08,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for HVAC System,225.62,7.7,2023-10-31,Completed
+EQP-173,2021-03-02,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for HVAC System,700.97,6.7,2021-07-31,Completed
+EQP-174,2025-05-03,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Assembly Line,1711.96,7.1,2026-04-26,Completed
+EQP-174,2025-09-04,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Assembly Line,917.28,2.6,2026-05-20,Completed
+EQP-174,2024-09-24,Preventive,Preventive system check,John Smith,Maintenance parts for Assembly Line,1723.89,5.2,2025-02-01,Completed
+EQP-174,2025-04-06,Corrective,Replace failed parts,Sarah Davis,Maintenance parts for Assembly Line,2335.19,13.6,2025-06-21,Completed
+EQP-174,2024-12-15,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Assembly Line,1830.73,15.8,2025-03-23,Completed
+EQP-174,2025-01-10,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Assembly Line,1520.01,7.5,2025-06-16,Completed
+EQP-175,2018-04-08,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Filter System,1254.22,5.5,2019-03-01,Completed
+EQP-175,2023-08-10,Predictive,Condition-based maintenance,Tom Wilson,Maintenance parts for Filter System,1160.92,8.7,2023-10-29,Completed
+EQP-175,2018-11-21,Preventive,Scheduled maintenance service,Lisa Park,Maintenance parts for Filter System,555.31,5.3,2019-06-09,Completed
+EQP-175,2023-01-18,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Filter System,1247.08,7.2,2023-06-14,Completed
+EQP-175,2024-10-16,Preventive,Preventive system check,Tom Wilson,Maintenance parts for Filter System,1559.98,8.0,2025-05-22,Completed
+EQP-176,2025-05-31,Corrective,Fix reported issue,Mike Johnson,Maintenance parts for Pump System,4304.7,10.2,2025-09-14,Completed
+EQP-176,2025-12-09,Corrective,Fix reported issue,Tom Wilson,Maintenance parts for Pump System,2564.66,10.7,2026-03-28,Completed
+EQP-176,2024-11-17,Emergency,Emergency repair service,Tom Wilson,Maintenance parts for Pump System,7826.13,11.7,2025-04-26,Completed
+EQP-176,2025-06-01,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Pump System,1568.79,6.0,2025-10-17,Completed
+EQP-176,2025-03-15,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Pump System,6669.18,6.3,2025-05-11,Completed
+EQP-177,2020-12-10,Corrective,Fix reported issue,Lisa Park,Maintenance parts for CNC Machine,6248.15,9.7,2021-03-26,Completed
+EQP-177,2019-11-09,Corrective,Replace failed parts,Sarah Davis,Maintenance parts for CNC Machine,2928.24,6.3,2020-03-19,Completed
+EQP-177,2019-04-08,Corrective,Replace failed parts,Lisa Park,Maintenance parts for CNC Machine,2942.61,10.2,2019-09-06,Completed
+EQP-177,2022-03-04,Corrective,Fix reported issue,Mike Johnson,Maintenance parts for CNC Machine,2215.43,7.2,2022-06-19,Completed
+EQP-178,2024-01-12,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for PLC Control System,1692.62,3.9,2024-09-15,Completed
+EQP-178,2025-06-21,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for PLC Control System,210.21,7.6,2025-10-17,Completed
+EQP-178,2024-04-18,Corrective,Replace failed parts,Sarah Davis,Maintenance parts for PLC Control System,7812.39,13.2,2024-05-22,Completed
+EQP-179,2024-02-22,Preventive,Preventive replacement of wear parts,Mike Johnson,Maintenance parts for Power Supply,242.62,4.6,2024-12-03,Completed
+EQP-179,2025-11-01,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Power Supply,6481.06,11.4,2026-03-23,Completed
+EQP-179,2023-04-22,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Power Supply,785.87,4.9,2024-03-17,Completed
+EQP-179,2024-11-22,Corrective,Corrective maintenance repair,Tom Wilson,Maintenance parts for Power Supply,2373.85,15.8,2025-05-21,Completed
+EQP-180,2018-04-02,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Industrial Robot,696.88,4.2,2018-11-23,Completed
+EQP-181,2022-07-03,Predictive,Condition-based maintenance,Sarah Davis,Maintenance parts for Material Handler,1176.27,10.0,2022-11-15,Completed
+EQP-181,2022-08-05,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Material Handler,1999.96,5.1,2022-11-05,Completed
+EQP-181,2024-12-16,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Material Handler,4675.06,13.8,2025-01-20,Completed
+EQP-181,2022-02-17,Predictive,Sensor-based maintenance,Sarah Davis,Maintenance parts for Material Handler,2884.44,6.3,2022-07-11,Completed
+EQP-181,2022-10-13,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Material Handler,1029.45,4.0,2023-05-23,Completed
+EQP-181,2025-02-18,Corrective,Repair malfunctioning component,Tom Wilson,Maintenance parts for Material Handler,1552.02,11.7,2025-07-07,Completed
+EQP-181,2024-06-23,Corrective,Emergency repair completed,John Smith,Maintenance parts for Material Handler,952.15,15.9,2024-10-26,Completed
+EQP-181,2024-12-02,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Material Handler,1927.62,7.2,2025-08-16,Completed
+EQP-182,2019-05-26,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Cooling Tower,6008.25,10.8,2019-11-14,Completed
+EQP-182,2022-03-12,Preventive,Preventive system check,Lisa Park,Maintenance parts for Cooling Tower,1723.34,2.5,2023-02-04,Completed
+EQP-182,2023-07-10,Emergency,Emergency repair service,Tom Wilson,Maintenance parts for Cooling Tower,11739.61,13.8,2023-10-18,Completed
+EQP-182,2021-04-16,Predictive,Predictive maintenance service,Mike Johnson,Maintenance parts for Cooling Tower,2056.2,3.7,2021-10-10,Completed
+EQP-182,2021-04-27,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Cooling Tower,7170.48,8.8,2021-08-10,Completed
+EQP-182,2023-03-23,Predictive,Condition-based maintenance,Mike Johnson,Maintenance parts for Cooling Tower,323.05,5.9,2023-05-30,Completed
+EQP-182,2025-10-28,Preventive,Preventive replacement of wear parts,Lisa Park,Maintenance parts for Cooling Tower,1158.26,5.9,2026-05-08,Completed
+EQP-182,2020-03-16,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for Cooling Tower,809.89,4.3,2020-07-02,Completed
+EQP-183,2018-07-18,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Filter System,6345.97,10.5,2018-09-03,Completed
+EQP-183,2021-10-14,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for Filter System,844.59,4.5,2022-01-21,Completed
+EQP-184,2025-11-14,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Mixing Tank,1779.75,7.7,2026-04-16,Completed
+EQP-184,2023-10-12,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Mixing Tank,884.75,4.7,2024-08-01,Completed
+EQP-184,2024-04-13,Corrective,Emergency repair completed,Lisa Park,Maintenance parts for Mixing Tank,6608.75,5.1,2024-06-26,Completed
+EQP-184,2025-04-30,Corrective,Repair malfunctioning component,Lisa Park,Maintenance parts for Mixing Tank,1721.62,6.5,2025-10-02,Completed
+EQP-185,2021-06-28,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Mixing Tank,1973.27,6.8,2022-03-29,Completed
+EQP-185,2020-10-19,Corrective,Corrective maintenance repair,Tom Wilson,Maintenance parts for Mixing Tank,621.09,8.6,2021-03-05,Completed
+EQP-185,2019-01-22,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Mixing Tank,1705.76,4.6,2019-09-22,Completed
+EQP-185,2025-10-20,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Mixing Tank,1776.7,2.1,2026-06-07,Completed
+EQP-185,2018-06-12,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Mixing Tank,519.25,2.1,2019-06-02,Completed
+EQP-185,2019-07-06,Corrective,Repair malfunctioning component,Mike Johnson,Maintenance parts for Mixing Tank,958.86,13.6,2019-10-19,Completed
+EQP-186,2025-07-29,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Cleaning System,514.35,5.1,2026-01-12,Completed
+EQP-186,2024-04-15,Predictive,Condition-based maintenance,Mike Johnson,Maintenance parts for Cleaning System,2423.7,3.3,2024-07-06,Completed
+EQP-186,2024-05-25,Corrective,Fix reported issue,Mike Johnson,Maintenance parts for Cleaning System,5164.35,4.3,2024-06-30,Completed
+EQP-186,2023-05-07,Predictive,Condition-based maintenance,John Smith,Maintenance parts for Cleaning System,2284.37,4.3,2023-09-18,Completed
+EQP-186,2024-10-11,Preventive,Preventive system check,John Smith,Maintenance parts for Cleaning System,1500.54,3.0,2025-03-01,Completed
+EQP-186,2024-03-30,Predictive,Condition-based maintenance,Tom Wilson,Maintenance parts for Cleaning System,1433.68,3.6,2024-08-28,Completed
+EQP-186,2026-01-08,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Cleaning System,992.75,7.1,2026-04-08,Completed
+EQP-187,2024-08-31,Predictive,Sensor-based maintenance,Lisa Park,Maintenance parts for Injection Molder,646.14,8.9,2025-01-01,Completed
+EQP-187,2025-10-12,Corrective,Corrective maintenance repair,Sarah Davis,Maintenance parts for Injection Molder,4196.01,14.0,2026-04-06,Completed
+EQP-187,2022-09-27,Preventive,Routine lubrication and adjustment,John Smith,Maintenance parts for Injection Molder,1649.81,2.9,2023-02-06,Completed
+EQP-187,2024-04-19,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Injection Molder,389.41,3.4,2024-10-20,Completed
+EQP-187,2023-11-17,Corrective,Corrective maintenance repair,Mike Johnson,Maintenance parts for Injection Molder,5512.67,10.2,2024-05-12,Completed
+EQP-187,2022-10-09,Preventive,Preventive replacement of wear parts,Tom Wilson,Maintenance parts for Injection Molder,1390.16,5.5,2023-01-24,Completed
+EQP-187,2025-07-30,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Injection Molder,1963.16,2.1,2025-11-14,Completed
+EQP-187,2022-12-10,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Injection Molder,1229.76,4.9,2023-09-02,Completed
+EQP-188,2022-10-17,Emergency,Urgent maintenance response,Mike Johnson,Maintenance parts for Generator,9698.38,15.8,2022-12-16,Completed
+EQP-188,2025-01-27,Corrective,Fix reported issue,Mike Johnson,Maintenance parts for Generator,3029.41,14.7,2025-05-02,Completed
+EQP-188,2023-03-11,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Generator,5474.36,12.0,2023-07-06,Completed
+EQP-188,2020-09-02,Preventive,Preventive replacement of wear parts,John Smith,Maintenance parts for Generator,967.73,2.2,2021-02-03,Completed
+EQP-188,2020-04-09,Emergency,Emergency repair service,Mike Johnson,Maintenance parts for Generator,2683.89,18.8,2020-06-10,Completed
+EQP-188,2021-03-02,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Generator,1971.76,2.5,2022-02-13,Completed
+EQP-188,2022-03-08,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for Generator,682.61,9.1,2022-04-11,Completed
+EQP-189,2023-09-14,Corrective,Replace failed parts,Lisa Park,Maintenance parts for CNC Machine,4721.62,10.4,2023-10-26,Completed
+EQP-189,2021-11-16,Corrective,Emergency repair completed,Lisa Park,Maintenance parts for CNC Machine,1750.65,5.9,2022-01-27,Completed
+EQP-189,2020-05-06,Predictive,Predictive maintenance service,Sarah Davis,Maintenance parts for CNC Machine,1760.22,11.6,2020-09-21,Completed
+EQP-189,2020-12-06,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for CNC Machine,733.69,7.4,2021-10-07,Completed
+EQP-189,2023-01-21,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for CNC Machine,200.64,3.5,2023-09-27,Completed
+EQP-189,2024-09-07,Corrective,Repair malfunctioning component,Tom Wilson,Maintenance parts for CNC Machine,944.17,8.9,2024-11-12,Completed
+EQP-190,2026-01-02,Emergency,Emergency repair service,Tom Wilson,Maintenance parts for Quality Control Scanner,6477.34,8.9,2026-05-19,Completed
+EQP-190,2024-01-24,Preventive,Preventive replacement of wear parts,Sarah Davis,Maintenance parts for Quality Control Scanner,326.96,7.8,2024-09-11,Completed
+EQP-190,2021-12-07,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Quality Control Scanner,1899.81,2.9,2022-10-20,Completed
+EQP-191,2025-07-24,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Testing Equipment,1137.12,5.1,2026-06-20,Completed
+EQP-191,2024-12-31,Preventive,Annual inspection and calibration,John Smith,Maintenance parts for Testing Equipment,1174.27,5.7,2025-06-17,Completed
+EQP-191,2025-07-11,Predictive,Sensor-based maintenance,Tom Wilson,Maintenance parts for Testing Equipment,2663.14,11.5,2025-08-20,Completed
+EQP-191,2025-12-30,Predictive,Condition-based maintenance,Tom Wilson,Maintenance parts for Testing Equipment,1992.63,6.8,2026-03-13,Completed
+EQP-191,2025-07-20,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Testing Equipment,385.49,8.0,2026-04-21,Completed
+EQP-192,2023-08-31,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Power Supply,1757.3,3.7,2024-04-18,Completed
+EQP-192,2025-12-29,Corrective,Corrective maintenance repair,John Smith,Maintenance parts for Power Supply,5502.34,7.0,2026-04-29,Completed
+EQP-192,2018-12-16,Preventive,Scheduled maintenance service,Mike Johnson,Maintenance parts for Power Supply,636.94,5.0,2019-10-24,Completed
+EQP-192,2019-12-24,Emergency,Critical failure repair,Tom Wilson,Maintenance parts for Power Supply,7830.07,16.9,2020-06-15,Completed
+EQP-192,2025-08-13,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Power Supply,815.76,5.3,2025-10-07,Completed
+EQP-192,2019-11-17,Preventive,Routine lubrication and adjustment,Tom Wilson,Maintenance parts for Power Supply,849.26,6.0,2020-09-17,Completed
+EQP-192,2019-04-06,Preventive,Scheduled maintenance service,John Smith,Maintenance parts for Power Supply,1734.02,5.4,2020-03-28,Completed
+EQP-192,2023-04-15,Predictive,Data-driven maintenance,Sarah Davis,Maintenance parts for Power Supply,2106.48,3.2,2023-10-07,Completed
+EQP-193,2024-05-04,Predictive,Condition-based maintenance,Tom Wilson,Maintenance parts for HVAC System,1089.15,6.7,2024-06-10,Completed
+EQP-194,2020-07-29,Predictive,Sensor-based maintenance,Tom Wilson,Maintenance parts for Control Panel,1251.42,11.7,2020-11-06,Completed
+EQP-194,2025-05-06,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Control Panel,1458.39,5.8,2025-10-25,Completed
+EQP-194,2022-10-26,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Control Panel,5362.15,12.9,2023-02-22,Completed
+EQP-194,2026-01-10,Preventive,Annual inspection and calibration,Mike Johnson,Maintenance parts for Control Panel,800.77,5.7,2026-08-04,Completed
+EQP-194,2025-11-06,Preventive,Annual inspection and calibration,Sarah Davis,Maintenance parts for Control Panel,1351.01,3.9,2026-10-16,Completed
+EQP-195,2022-04-03,Preventive,Scheduled maintenance service,Sarah Davis,Maintenance parts for Industrial Robot,831.07,6.8,2023-01-03,Completed
+EQP-195,2021-11-16,Preventive,Annual inspection and calibration,Lisa Park,Maintenance parts for Industrial Robot,541.62,3.9,2022-10-31,Completed
+EQP-195,2023-04-23,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Industrial Robot,1834.31,11.4,2023-06-11,Completed
+EQP-195,2021-01-12,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Industrial Robot,1846.46,6.0,2021-08-24,Completed
+EQP-195,2023-10-20,Corrective,Corrective maintenance repair,Lisa Park,Maintenance parts for Industrial Robot,1497.74,8.6,2024-02-02,Completed
+EQP-195,2020-11-27,Preventive,Routine lubrication and adjustment,Mike Johnson,Maintenance parts for Industrial Robot,996.56,2.2,2021-05-15,Completed
+EQP-195,2020-04-12,Preventive,Routine lubrication and adjustment,Sarah Davis,Maintenance parts for Industrial Robot,641.63,3.4,2020-10-29,Completed
+EQP-196,2023-07-28,Preventive,Annual inspection and calibration,Tom Wilson,Maintenance parts for Pump System,1743.56,4.9,2024-06-06,Completed
+EQP-197,2025-09-11,Preventive,Preventive system check,Mike Johnson,Maintenance parts for Packaging Machine,1245.61,5.8,2026-06-26,Completed
+EQP-197,2025-07-23,Predictive,Sensor-based maintenance,Mike Johnson,Maintenance parts for Packaging Machine,1464.55,6.3,2025-10-21,Completed
+EQP-197,2025-07-16,Preventive,Routine lubrication and adjustment,Lisa Park,Maintenance parts for Packaging Machine,778.99,7.0,2026-02-17,Completed
+EQP-197,2024-11-24,Preventive,Preventive system check,Lisa Park,Maintenance parts for Packaging Machine,1475.04,5.2,2025-04-16,Completed
+EQP-198,2025-09-08,Preventive,Preventive system check,Lisa Park,Maintenance parts for Injection Molder,1677.94,3.3,2026-04-23,Completed
+EQP-198,2026-01-05,Preventive,Preventive system check,Sarah Davis,Maintenance parts for Injection Molder,988.17,5.5,2026-05-08,Completed
+EQP-198,2023-09-24,Corrective,Emergency repair completed,Sarah Davis,Maintenance parts for Injection Molder,5377.08,14.8,2024-02-23,Completed
+EQP-198,2023-11-06,Corrective,Repair malfunctioning component,John Smith,Maintenance parts for Injection Molder,7660.51,7.3,2024-02-08,Completed
+EQP-199,2024-05-02,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Pump System,7896.55,6.6,2024-09-24,Completed
+EQP-199,2025-07-17,Corrective,Fix reported issue,Tom Wilson,Maintenance parts for Pump System,2979.0,10.8,2025-12-24,Completed
+EQP-199,2021-02-13,Corrective,Emergency repair completed,Mike Johnson,Maintenance parts for Pump System,2858.44,4.1,2021-03-28,Completed
+EQP-199,2020-11-05,Corrective,Repair malfunctioning component,Sarah Davis,Maintenance parts for Pump System,5103.88,10.4,2021-01-15,Completed
+EQP-199,2022-04-18,Emergency,Emergency repair service,John Smith,Maintenance parts for Pump System,12700.35,6.5,2022-09-21,Completed
+EQP-199,2023-03-24,Preventive,Scheduled maintenance service,Tom Wilson,Maintenance parts for Pump System,1233.21,7.7,2024-01-06,Completed
+EQP-199,2023-10-12,Corrective,Replace failed parts,Mike Johnson,Maintenance parts for Pump System,6854.49,6.2,2024-01-29,Completed
+EQP-199,2021-06-29,Corrective,Fix reported issue,Sarah Davis,Maintenance parts for Pump System,4247.61,6.2,2021-11-08,Completed
+EQP-200,2023-05-28,Emergency,Critical failure repair,Lisa Park,Maintenance parts for Pump System,2141.96,14.1,2023-07-21,Completed
+EQP-200,2022-11-17,Preventive,Preventive system check,John Smith,Maintenance parts for Pump System,309.62,5.3,2023-08-25,Completed
+EQP-200,2022-05-19,Preventive,Preventive system check,John Smith,Maintenance parts for Pump System,222.64,4.0,2023-01-20,Completed
+EQP-200,2025-12-02,Predictive,Sensor-based maintenance,Lisa Park,Maintenance parts for Pump System,2620.27,11.6,2026-02-18,Completed

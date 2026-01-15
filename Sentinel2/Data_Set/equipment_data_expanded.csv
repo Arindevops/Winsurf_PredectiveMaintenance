@@ -1,0 +1,201 @@
+equipment_id,equipment_type,location,manufacturer,model_name,commissioned_date,manufacture_eol,specifications,operating_hours,mounting_type,last_maintenance_date,asset_criticality,environment
+EQP-001,Valve System,Plant A - Production Line 1,Schneider,Sch-9935,2016-09-18,2026-09-16,Model C-350,61709,Floor,2025-08-12,Medium,Indoor
+EQP-002,Laser Cutter,Plant A - Production Line 1,ABB,ABB-4257,2023-12-25,2033-12-22,Model B-338,14834,Portable,2025-11-15,Critical,Indoor
+EQP-003,Assembly Line,Plant B - Assembly,Trumpf,Tru-4527,2024-12-16,2034-12-14,Model B-814,7560,Panel,2025-12-15,High,Indoor
+EQP-004,Industrial Robot,Plant A - Quality Control,Stratasys,Str-8527,2021-01-02,2030-12-31,20 kg payload,37475,Floor,2025-10-06,Medium,Indoor
+EQP-005,Industrial Robot,Plant B - Testing,Okuma,Oku-4150,2017-12-25,2027-12-23,100 kg payload,64989,Floor,2025-12-30,High,Indoor
+EQP-006,Motor System,Plant B - Testing,Fanuc,Fan-6977,2024-02-20,2034-02-17,Model B-987,12027,Fixed,2025-10-08,High,Indoor
+EQP-007,Packaging Machine,Plant B - Assembly,Yaskawa,Yas-5010,2017-02-28,2027-02-26,"5-axis, 15 HP",66253,Fixed,2025-09-14,High,Indoor
+EQP-008,Welding Robot,Outdoor - Site 2,KUKA,KUK-1916,2022-07-27,2032-07-24,200 kg payload,23694,Fixed,2026-01-02,Medium,Outdoor
+EQP-009,Filter System,Plant C - Research,Omron,Omr-6155,2022-01-11,2032-01-09,Model A-316,32549,Fixed,2025-07-27,Medium,Indoor
+EQP-010,Testing Equipment,Plant C - Prototyping,Stratasys,Str-5304,2023-06-06,2033-06-03,Model C-242,17365,Portable,2025-08-14,Medium,Indoor
+EQP-011,Welding Robot,Plant B - Fabrication,Keyence,Key-2796,2023-06-25,2033-06-22,100 kg payload,18397,Fixed,2025-08-03,Medium,Indoor
+EQP-012,Hydraulic Press,Plant C - Development,SMC,SMC-9669,2018-05-06,2028-05-03,Model A-494,53584,Panel,2025-08-22,Medium,Indoor
+EQP-013,3D Printer,Plant A - Quality Control,SMC,SMC-5808,2017-05-21,2027-05-19,500 mm build volume,67596,Portable,2025-12-01,High,Indoor
+EQP-014,Assembly Line,Plant B - Assembly,Siemens,Sie-5889,2019-06-02,2029-05-30,Model B-619,53795,Fixed,2025-12-02,Medium,Indoor
+EQP-015,Packaging Machine,Plant A - Maintenance,Baldor,Bal-2832,2018-12-25,2028-12-22,"5-axis, 15 HP",52493,Panel,2025-10-24,High,Indoor
+EQP-016,Cooling Tower,Plant B - Fabrication,ABB,ABB-2133,2018-09-02,2028-08-30,100 ton capacity,46539,Fixed,2025-12-09,High,Indoor
+EQP-017,Motor System,Outdoor - Site 2,Mazak,Maz-4470,2023-03-07,2033-03-04,Model C-640,22938,Fixed,2025-10-23,High,Outdoor
+EQP-018,Welding Robot,Plant B - Shipping,SMC,SMC-2049,2020-02-13,2030-02-10,100 kg payload,42119,Panel,2026-01-05,High,Indoor
+EQP-019,Generator,Plant B - Fabrication,Okuma,Oku-4750,2018-06-07,2028-06-04,Model B-107,47802,Floor,2026-01-02,Medium,Indoor
+EQP-020,PLC Control System,Outdoor - Site 1,Rockwell,Roc-8744,2022-05-13,2032-05-10,Model C-785,26395,Fixed,2025-09-11,Medium,Outdoor
+EQP-021,Filter System,Plant B - Manufacturing,3D Systems,3D -8651,2023-12-22,2033-12-19,Model A-774,14559,Floor,2025-07-22,High,Indoor
+EQP-022,Valve System,Plant A - Quality Control,Festo,Fes-5073,2024-05-08,2034-05-06,Model X-845,11546,Fixed,2025-11-23,Medium,Indoor
+EQP-023,Material Handler,Plant A - Packaging,Haas,Haa-2235,2020-04-19,2030-04-17,Model B-385,40972,Portable,2025-08-23,Medium,Indoor
+EQP-024,HVAC System,Outdoor - Site 2,ABB,ABB-3724,2024-11-12,2034-11-10,100 ton capacity,9502,Portable,2025-09-08,Medium,Outdoor
+EQP-025,Testing Equipment,Plant C - Research,Yaskawa,Yas-8454,2024-05-16,2034-05-14,Model B-488,10171,Panel,2025-09-24,High,Indoor
+EQP-026,Sensor Array,Outdoor - Site 2,Eaton,Eat-1958,2017-08-10,2027-08-08,Model Max-598,54533,Floor,2025-10-22,High,Outdoor
+EQP-027,CNC Machine,Plant C - Quality Lab,ABB,ABB-4044,2019-05-24,2029-05-21,"5-axis, 20 HP",41550,Floor,2025-08-11,Medium,Indoor
+EQP-028,Industrial Robot,Plant B - Fabrication,SMC,SMC-1651,2020-07-03,2030-07-01,5 kg payload,45303,Floor,2025-09-25,Medium,Indoor
+EQP-029,Motor System,Outdoor - Site 1,Trumpf,Tru-5351,2021-06-26,2031-06-24,Model C-309,34558,Portable,2025-12-08,High,Outdoor
+EQP-030,Motor System,Plant B - Testing,Festo,Fes-2638,2019-11-27,2029-11-24,Model C-869,50141,Floor,2025-08-26,Critical,Indoor
+EQP-031,Air Compressor,Plant B - Assembly,DMG Mori,DMG-3584,2023-07-19,2033-07-16,Model C-170,20022,Portable,2025-08-24,High,Indoor
+EQP-032,Sensor Array,Outdoor - Site 1,Mitsubishi,Mit-2697,2024-12-10,2034-12-08,Model Max-936,7990,Fixed,2025-11-04,Medium,Outdoor
+EQP-033,HVAC System,Outdoor - Site 2,Schneider,Sch-6617,2023-04-16,2033-04-13,500 ton capacity,18509,Fixed,2025-07-19,High,Outdoor
+EQP-034,Valve System,Outdoor - Site 1,KUKA,KUK-5533,2019-07-21,2029-07-18,Model C-966,40469,Floor,2026-01-10,Medium,Outdoor
+EQP-035,PLC Control System,Plant A - Packaging,Baldor,Bal-8007,2017-11-20,2027-11-18,Model C-265,63189,Floor,2025-12-13,Medium,Indoor
+EQP-036,Industrial Robot,Plant A - Packaging,Parker,Par-3426,2018-11-30,2028-11-27,5 kg payload,56677,Portable,2025-12-09,Medium,Indoor
+EQP-037,CNC Machine,Plant B - Shipping,Mitsubishi,Mit-2684,2016-02-08,2026-02-05,"3-axis, 30 HP",65469,Panel,2025-08-20,High,Indoor
+EQP-038,Laser Cutter,Plant A - Packaging,Amada,Ama-1406,2022-05-18,2032-05-15,Model B-919,28900,Fixed,2025-10-17,Medium,Indoor
+EQP-039,Filter System,Plant B - Fabrication,3D Systems,3D -1634,2022-01-15,2032-01-13,Model B-906,30608,Portable,2025-11-15,High,Indoor
+EQP-040,Air Compressor,Plant B - Shipping,Haas,Haa-6378,2021-08-10,2031-08-08,Model B-328,27361,Panel,2025-12-24,High,Indoor
+EQP-041,Power Supply,Plant B - Shipping,KUKA,KUK-6425,2017-11-02,2027-10-31,Model Pro-509,62464,Floor,2025-12-12,Medium,Indoor
+EQP-042,Injection Molder,Plant B - Assembly,Emerson,Eme-6139,2024-08-08,2034-08-06,Model A-710,10111,Portable,2025-08-08,Medium,Indoor
+EQP-043,Cleaning System,Plant C - Research,Schneider,Sch-9518,2018-07-26,2028-07-23,Model B-360,46522,Fixed,2025-10-09,High,Indoor
+EQP-044,Laser Cutter,Plant B - Warehouse,Rockwell,Roc-5920,2018-01-16,2028-01-14,Model C-779,63847,Panel,2025-07-24,Medium,Indoor
+EQP-045,Laser Cutter,Plant C - Research,Omron,Omr-7211,2017-03-19,2027-03-17,Model C-667,56555,Fixed,2025-08-06,High,Indoor
+EQP-046,Generator,Plant C - Research,Mitsubishi,Mit-6279,2018-11-20,2028-11-17,Model A-411,48322,Portable,2025-09-19,High,Indoor
+EQP-047,Assembly Line,Plant B - Manufacturing,SMC,SMC-3780,2019-04-20,2029-04-17,Model X-912,54585,Floor,2025-10-30,Medium,Indoor
+EQP-048,Cleaning System,Plant B - Warehouse,SMC,SMC-3414,2023-12-26,2033-12-23,Model B-788,13940,Floor,2025-12-30,Medium,Indoor
+EQP-049,Cooling Tower,Plant A - Assembly,Mazak,Maz-7291,2019-12-04,2029-12-01,1000 ton capacity,49320,Portable,2025-09-30,Medium,Indoor
+EQP-050,Cooling Tower,Plant A - Production Line 1,Honeywell,Hon-9486,2016-08-11,2026-08-09,100 ton capacity,73858,Portable,2025-12-29,High,Indoor
+EQP-051,Material Handler,Plant A - Quality Control,Fanuc,Fan-6198,2019-11-30,2029-11-27,Model B-920,43759,Portable,2025-08-07,Medium,Indoor
+EQP-052,Mixing Tank,Outdoor - Site 1,Eaton,Eat-8777,2020-03-31,2030-03-29,Model Pro-556,46851,Portable,2025-11-05,Medium,Outdoor
+EQP-053,Power Supply,Plant B - Assembly,Fanuc,Fan-2269,2016-06-11,2026-06-09,Model Pro-596,71982,Panel,2025-11-11,High,Indoor
+EQP-054,Injection Molder,Plant B - Warehouse,Omron,Omr-3503,2018-12-22,2028-12-19,Model A-241,45625,Fixed,2025-12-25,High,Indoor
+EQP-055,Laser Cutter,Plant B - Warehouse,3D Systems,3D -7381,2018-12-12,2028-12-09,Model X-525,44428,Floor,2025-08-16,Medium,Indoor
+EQP-056,Welding Robot,Plant A - Production Line 1,Mazak,Maz-7865,2021-02-01,2031-01-30,20 kg payload,38484,Fixed,2025-09-08,Medium,Indoor
+EQP-057,Cooling Tower,Plant C - Development,KUKA,KUK-7624,2019-08-02,2029-07-30,100 ton capacity,45039,Fixed,2025-09-13,Medium,Indoor
+EQP-058,Conveyor System,Outdoor - Site 2,Amada,Ama-8022,2024-09-23,2034-09-21,Model X-706,9588,Fixed,2025-09-14,Critical,Outdoor
+EQP-059,Hydraulic Press,Plant B - Assembly,ABB,ABB-7211,2020-10-12,2030-10-10,Model C-316,37435,Panel,2025-09-25,High,Indoor
+EQP-060,Injection Molder,Plant C - Quality Lab,Rockwell,Roc-4673,2024-10-24,2034-10-22,Model Max-652,7597,Floor,2025-07-28,Medium,Indoor
+EQP-061,CNC Machine,Plant A - Production Line 1,Baldor,Bal-8758,2022-04-05,2032-04-02,"3-axis, 15 HP",28267,Floor,2025-08-19,High,Indoor
+EQP-062,Air Compressor,Plant B - Assembly,Haas,Haa-2876,2016-06-06,2026-06-04,Model C-271,71646,Fixed,2025-10-23,Medium,Indoor
+EQP-063,HVAC System,Plant A - Production Line 1,Trumpf,Tru-2245,2021-07-14,2031-07-12,1000 ton capacity,31493,Fixed,2025-12-15,Medium,Indoor
+EQP-064,Sensor Array,Plant B - Testing,Baldor,Bal-1672,2017-05-11,2027-05-09,Model Pro-924,55505,Panel,2025-08-27,Medium,Indoor
+EQP-065,Laser Cutter,Plant B - Shipping,SMC,SMC-9031,2024-04-04,2034-04-02,Model Pro-763,12194,Floor,2025-09-22,Medium,Indoor
+EQP-066,Packaging Machine,Plant C - Prototyping,Festo,Fes-5425,2017-02-05,2027-02-03,"3-axis, 40 HP",58248,Portable,2025-09-13,Medium,Indoor
+EQP-067,Laser Cutter,Plant B - Assembly,Eaton,Eat-8385,2021-06-01,2031-05-30,Model B-950,37757,Fixed,2025-09-14,High,Indoor
+EQP-068,Generator,Plant C - Research,Amada,Ama-4475,2021-04-05,2031-04-03,Model A-606,38159,Panel,2025-11-05,High,Indoor
+EQP-069,PLC Control System,Plant B - Assembly,KUKA,KUK-7658,2018-10-19,2028-10-16,Model A-629,59391,Portable,2025-08-21,Critical,Indoor
+EQP-070,Power Supply,Plant C - Quality Lab,Fanuc,Fan-5820,2017-10-15,2027-10-13,Model Max-602,58662,Fixed,2025-09-29,Critical,Indoor
+EQP-071,Sensor Array,Plant B - Testing,Fanuc,Fan-7971,2017-08-02,2027-07-31,Model Pro-477,60568,Panel,2025-10-12,Medium,Indoor
+EQP-072,Sensor Array,Plant B - Assembly,Haas,Haa-2958,2021-08-05,2031-08-03,Model C-336,28388,Fixed,2025-11-22,High,Indoor
+EQP-073,Air Compressor,Plant C - Quality Lab,Eaton,Eat-5636,2021-12-06,2031-12-04,Model Max-703,33921,Floor,2025-11-22,Medium,Indoor
+EQP-074,Quality Control Scanner,Plant B - Shipping,Fanuc,Fan-1745,2023-01-08,2033-01-05,Model C-114,23131,Floor,2025-08-22,Critical,Indoor
+EQP-075,Quality Control Scanner,Plant A - Packaging,Parker,Par-8690,2017-11-17,2027-11-15,Model X-205,65602,Portable,2025-09-20,Medium,Indoor
+EQP-076,PLC Control System,Plant A - Production Line 2,Emerson,Eme-2213,2022-03-14,2032-03-11,Model X-216,30404,Floor,2025-12-03,High,Indoor
+EQP-077,Conveyor System,Plant B - Testing,Trumpf,Tru-4697,2024-01-29,2034-01-26,Model B-221,14365,Portable,2025-09-17,High,Indoor
+EQP-078,Assembly Line,Plant C - Development,Mitsubishi,Mit-2625,2021-08-10,2031-08-08,Model Pro-735,27715,Fixed,2025-08-03,Medium,Indoor
+EQP-079,Air Compressor,Plant A - Assembly,KUKA,KUK-7693,2023-04-09,2033-04-06,Model B-277,20272,Portable,2025-07-18,High,Indoor
+EQP-080,Pump System,Plant B - Testing,Mazak,Maz-8438,2024-08-31,2034-08-29,Model B-395,10478,Floor,2025-07-19,Medium,Indoor
+EQP-081,Cooling Tower,Plant B - Manufacturing,KUKA,KUK-5352,2020-04-06,2030-04-04,100 ton capacity,42261,Fixed,2025-12-23,Medium,Indoor
+EQP-082,CNC Machine,Plant B - Testing,Emerson,Eme-5982,2018-05-11,2028-05-08,"5-axis, 30 HP",54456,Portable,2025-11-02,High,Indoor
+EQP-083,Cleaning System,Plant C - Quality Lab,Okuma,Oku-6280,2020-02-14,2030-02-11,Model A-712,36770,Panel,2026-01-04,High,Indoor
+EQP-084,Industrial Robot,Plant A - Production Line 1,Fanuc,Fan-3870,2016-06-15,2026-06-13,200 kg payload,75984,Portable,2025-08-31,Medium,Indoor
+EQP-085,Valve System,Plant B - Assembly,Haas,Haa-2494,2022-12-30,2032-12-27,Model Pro-546,22834,Portable,2025-10-13,High,Indoor
+EQP-086,Laser Cutter,Plant B - Warehouse,Omron,Omr-9117,2017-07-08,2027-07-06,Model A-978,55231,Panel,2025-07-25,High,Indoor
+EQP-087,Welding Robot,Outdoor - Site 2,Baldor,Bal-2899,2024-08-14,2034-08-12,50 kg payload,8924,Portable,2025-09-01,High,Outdoor
+EQP-088,Mixing Tank,Outdoor - Site 2,Siemens,Sie-9167,2019-11-07,2029-11-04,Model X-155,40457,Portable,2025-12-28,High,Outdoor
+EQP-089,Air Compressor,Outdoor - Site 2,KUKA,KUK-1472,2023-07-25,2033-07-22,Model C-548,19898,Fixed,2025-12-01,High,Outdoor
+EQP-090,Quality Control Scanner,Plant A - Production Line 1,Okuma,Oku-2858,2018-11-02,2028-10-30,Model X-195,47675,Portable,2025-12-11,Medium,Indoor
+EQP-091,Valve System,Plant C - Quality Lab,Honeywell,Hon-8905,2016-12-29,2026-12-27,Model C-621,69407,Portable,2025-11-09,High,Indoor
+EQP-092,Assembly Line,Plant A - Packaging,Okuma,Oku-2143,2020-09-23,2030-09-21,Model B-713,38428,Panel,2025-09-26,Medium,Indoor
+EQP-093,PLC Control System,Plant B - Assembly,DMG Mori,DMG-9022,2025-01-01,2034-12-30,Model C-843,6971,Fixed,2025-09-18,Medium,Indoor
+EQP-094,Material Handler,Plant B - Shipping,Mazak,Maz-6272,2021-04-21,2031-04-19,Model Pro-881,34624,Fixed,2025-07-16,High,Indoor
+EQP-095,Cooling Tower,Plant C - Research,Trumpf,Tru-7246,2022-05-31,2032-05-28,1000 ton capacity,22538,Portable,2025-07-25,Medium,Indoor
+EQP-096,Filter System,Plant A - Packaging,Festo,Fes-2644,2019-06-24,2029-06-21,Model A-229,47414,Portable,2025-12-16,Medium,Indoor
+EQP-097,Cleaning System,Plant A - Production Line 1,Haas,Haa-2225,2016-12-05,2026-12-03,Model B-519,73213,Portable,2025-11-04,Medium,Indoor
+EQP-098,PLC Control System,Plant C - Research,Amada,Ama-9742,2017-09-29,2027-09-27,Model A-972,56802,Portable,2025-10-21,Medium,Indoor
+EQP-099,Valve System,Plant C - Quality Lab,Parker,Par-5708,2018-12-18,2028-12-15,Model A-732,44420,Fixed,2025-12-18,Medium,Indoor
+EQP-100,Laser Cutter,Plant A - Quality Control,Schneider,Sch-6314,2020-01-21,2030-01-18,Model B-810,40578,Floor,2025-10-27,Critical,Indoor
+EQP-101,Packaging Machine,Plant C - Development,Keyence,Key-3785,2023-05-26,2033-05-23,"3-axis, 40 HP",19407,Fixed,2025-12-21,Medium,Indoor
+EQP-102,Pump System,Plant B - Fabrication,Stratasys,Str-8529,2019-06-14,2029-06-11,Model Pro-246,43718,Panel,2025-07-24,Medium,Indoor
+EQP-103,3D Printer,Plant B - Testing,Haas,Haa-5901,2017-06-07,2027-06-05,300 mm build volume,54143,Portable,2025-07-18,Medium,Indoor
+EQP-104,Injection Molder,Plant B - Testing,Haas,Haa-6881,2022-10-19,2032-10-16,Model X-973,23245,Panel,2025-07-15,High,Indoor
+EQP-105,Quality Control Scanner,Plant C - Research,Siemens,Sie-1803,2021-12-14,2031-12-12,Model A-679,32743,Portable,2025-10-29,Medium,Indoor
+EQP-106,Power Supply,Plant B - Shipping,Fanuc,Fan-3240,2022-07-29,2032-07-26,Model Max-294,25902,Floor,2025-08-03,Medium,Indoor
+EQP-107,Valve System,Plant B - Testing,ABB,ABB-2476,2016-03-09,2026-03-07,Model X-134,72897,Panel,2025-10-19,Medium,Indoor
+EQP-108,Control Panel,Plant A - Maintenance,3D Systems,3D -9697,2022-10-12,2032-10-09,Model B-905,23783,Panel,2025-11-29,Medium,Indoor
+EQP-109,Injection Molder,Plant B - Testing,Mazak,Maz-3306,2016-08-29,2026-08-27,Model C-923,59854,Fixed,2025-07-21,Medium,Indoor
+EQP-110,Control Panel,Plant C - Research,SMC,SMC-9791,2018-10-13,2028-10-10,Model C-192,57027,Floor,2025-09-16,Critical,Indoor
+EQP-111,Packaging Machine,Plant B - Assembly,SMC,SMC-1410,2018-06-23,2028-06-20,"4-axis, 30 HP",48144,Panel,2025-08-07,High,Indoor
+EQP-112,Cooling Tower,Plant A - Assembly,Festo,Fes-7689,2017-11-27,2027-11-25,1000 ton capacity,66034,Floor,2025-12-06,High,Indoor
+EQP-113,CNC Machine,Plant B - Testing,ABB,ABB-7367,2019-07-05,2029-07-02,"3-axis, 15 HP",43373,Portable,2025-10-08,Medium,Indoor
+EQP-114,Motor System,Outdoor - Site 2,Eaton,Eat-2622,2020-05-01,2030-04-29,Model Pro-860,44033,Portable,2025-08-06,Medium,Outdoor
+EQP-115,Laser Cutter,Plant A - Production Line 2,KUKA,KUK-6942,2017-04-16,2027-04-14,Model C-322,62117,Floor,2025-07-19,Medium,Indoor
+EQP-116,Packaging Machine,Plant B - Shipping,Okuma,Oku-8450,2024-05-08,2034-05-06,"4-axis, 30 HP",10996,Floor,2025-07-25,Critical,Indoor
+EQP-117,Air Compressor,Plant A - Production Line 1,Festo,Fes-4362,2024-06-18,2034-06-16,Model C-349,13003,Floor,2025-08-22,Medium,Indoor
+EQP-118,Air Compressor,Plant B - Manufacturing,Trumpf,Tru-1046,2022-06-02,2032-05-30,Model C-892,23326,Panel,2025-12-04,Medium,Indoor
+EQP-119,Conveyor System,Plant B - Assembly,Okuma,Oku-1243,2016-01-29,2026-01-26,Model B-212,75485,Panel,2025-11-11,Critical,Indoor
+EQP-120,Generator,Plant A - Production Line 1,Omron,Omr-2862,2023-01-29,2033-01-26,Model C-153,18930,Floor,2025-09-11,High,Indoor
+EQP-121,Assembly Line,Plant B - Shipping,Baldor,Bal-1710,2019-04-11,2029-04-08,Model Pro-211,48136,Panel,2025-09-15,High,Indoor
+EQP-122,Valve System,Plant A - Production Line 2,Siemens,Sie-8267,2019-08-30,2029-08-27,Model X-536,48651,Floor,2025-12-21,High,Indoor
+EQP-123,PLC Control System,Plant A - Packaging,Amada,Ama-6327,2024-04-17,2034-04-15,Model B-381,13026,Portable,2025-08-11,Medium,Indoor
+EQP-124,Cleaning System,Plant C - Prototyping,Mitsubishi,Mit-4522,2019-05-13,2029-05-10,Model Pro-540,42356,Portable,2025-09-17,Medium,Indoor
+EQP-125,Cooling Tower,Plant B - Warehouse,3D Systems,3D -7992,2019-12-12,2029-12-09,1000 ton capacity,42875,Panel,2025-07-24,Critical,Indoor
+EQP-126,Injection Molder,Plant A - Packaging,Keyence,Key-8075,2017-04-30,2027-04-28,Model X-168,55129,Floor,2025-10-07,Critical,Indoor
+EQP-127,Filter System,Outdoor - Site 2,Honeywell,Hon-7730,2024-05-11,2034-05-09,Model Pro-675,12303,Panel,2025-07-24,Medium,Outdoor
+EQP-128,Power Supply,Plant A - Production Line 2,3D Systems,3D -4485,2021-10-21,2031-10-19,Model Pro-419,29177,Fixed,2025-07-26,Medium,Indoor
+EQP-129,Testing Equipment,Plant A - Quality Control,Fanuc,Fan-4705,2021-02-07,2031-02-05,Model Pro-476,31463,Portable,2025-08-20,High,Indoor
+EQP-130,Power Supply,Outdoor - Site 2,Amada,Ama-3955,2024-09-26,2034-09-24,Model Pro-773,10278,Panel,2025-07-15,High,Outdoor
+EQP-131,Power Supply,Plant B - Warehouse,Mitsubishi,Mit-7566,2021-02-04,2031-02-02,Model A-285,39678,Floor,2025-12-05,Medium,Indoor
+EQP-132,Control Panel,Plant A - Production Line 1,Festo,Fes-6585,2024-01-02,2033-12-30,Model Max-643,13387,Fixed,2025-10-08,High,Indoor
+EQP-133,Quality Control Scanner,Plant B - Warehouse,Eaton,Eat-3579,2016-04-27,2026-04-25,Model Pro-710,61380,Floor,2025-07-22,Critical,Indoor
+EQP-134,Industrial Robot,Plant C - Prototyping,KUKA,KUK-5475,2017-08-10,2027-08-08,50 kg payload,60640,Fixed,2025-09-01,High,Indoor
+EQP-135,HVAC System,Plant C - Development,Keyence,Key-9633,2023-10-15,2033-10-12,500 ton capacity,17091,Panel,2025-12-30,Medium,Indoor
+EQP-136,Cooling Tower,Plant A - Production Line 2,Stratasys,Str-3248,2024-12-11,2034-12-09,200 ton capacity,7368,Panel,2025-10-28,High,Indoor
+EQP-137,PLC Control System,Plant A - Production Line 1,Schneider,Sch-4770,2019-06-15,2029-06-12,Model Max-540,42885,Panel,2025-12-23,High,Indoor
+EQP-138,Welding Robot,Plant A - Production Line 2,Eaton,Eat-6129,2020-02-21,2030-02-18,5 kg payload,42070,Portable,2025-08-17,Critical,Indoor
+EQP-139,Welding Robot,Plant C - Development,Parker,Par-3815,2021-10-14,2031-10-12,5 kg payload,29806,Portable,2025-07-18,Medium,Indoor
+EQP-140,Packaging Machine,Plant C - Development,Rockwell,Roc-7484,2023-11-05,2033-11-02,"3-axis, 40 HP",16225,Panel,2025-10-16,Medium,Indoor
+EQP-141,Cooling Tower,Plant A - Maintenance,Omron,Omr-6724,2024-03-05,2034-03-03,100 ton capacity,13528,Panel,2025-07-29,High,Indoor
+EQP-142,Mixing Tank,Plant B - Fabrication,Honeywell,Hon-2234,2023-11-17,2033-11-14,Model B-362,14135,Fixed,2025-08-03,Medium,Indoor
+EQP-143,Testing Equipment,Plant C - Prototyping,Haas,Haa-6179,2017-05-24,2027-05-22,Model Pro-758,65009,Fixed,2025-09-20,Medium,Indoor
+EQP-144,Industrial Robot,Plant C - Prototyping,Mazak,Maz-6766,2017-12-13,2027-12-11,20 kg payload,63676,Floor,2025-10-23,Medium,Indoor
+EQP-145,Assembly Line,Plant A - Production Line 2,Haas,Haa-2479,2024-05-23,2034-05-21,Model C-951,11076,Portable,2025-09-14,Medium,Indoor
+EQP-146,Generator,Plant A - Production Line 2,Okuma,Oku-9214,2019-12-27,2029-12-24,Model Pro-767,39570,Fixed,2025-12-26,Medium,Indoor
+EQP-147,Assembly Line,Plant B - Warehouse,Schneider,Sch-8172,2017-01-08,2027-01-06,Model A-616,68026,Portable,2025-08-29,Critical,Indoor
+EQP-148,Cleaning System,Plant A - Maintenance,Amada,Ama-1857,2020-12-13,2030-12-11,Model C-389,35475,Panel,2025-12-25,Medium,Indoor
+EQP-149,PLC Control System,Outdoor - Site 2,Schneider,Sch-3463,2017-06-04,2027-06-02,Model X-390,57554,Panel,2025-12-21,Medium,Outdoor
+EQP-150,Generator,Plant A - Packaging,SMC,SMC-2388,2021-02-09,2031-02-07,Model C-771,37720,Panel,2025-08-20,High,Indoor
+EQP-151,Welding Robot,Plant B - Warehouse,Festo,Fes-9624,2023-08-07,2033-08-04,200 kg payload,18663,Floor,2025-07-29,Medium,Indoor
+EQP-152,Motor System,Outdoor - Site 1,3D Systems,3D -6598,2020-12-21,2030-12-19,Model A-471,34452,Portable,2025-11-22,Medium,Outdoor
+EQP-153,Cooling Tower,Plant A - Packaging,Honeywell,Hon-9843,2024-03-01,2034-02-27,500 ton capacity,14891,Floor,2025-07-25,Critical,Indoor
+EQP-154,PLC Control System,Plant A - Packaging,Baldor,Bal-3712,2018-05-02,2028-04-29,Model X-257,49961,Portable,2025-12-30,Medium,Indoor
+EQP-155,Laser Cutter,Plant B - Fabrication,Keyence,Key-4833,2020-01-19,2030-01-16,Model Pro-391,46550,Fixed,2025-10-23,Medium,Indoor
+EQP-156,Filter System,Plant B - Manufacturing,Mazak,Maz-5616,2020-11-27,2030-11-25,Model Max-684,42484,Portable,2025-09-04,High,Indoor
+EQP-157,Cleaning System,Plant A - Maintenance,3D Systems,3D -8873,2022-10-17,2032-10-14,Model Pro-241,26048,Panel,2025-08-22,Critical,Indoor
+EQP-158,HVAC System,Outdoor - Site 1,Parker,Par-8361,2023-08-20,2033-08-17,500 ton capacity,15140,Fixed,2025-09-21,High,Outdoor
+EQP-159,Industrial Robot,Plant C - Prototyping,Fanuc,Fan-7126,2021-02-10,2031-02-08,5 kg payload,34643,Fixed,2025-10-04,High,Indoor
+EQP-160,Industrial Robot,Plant B - Fabrication,Keyence,Key-6493,2024-09-18,2034-09-16,20 kg payload,10744,Fixed,2025-12-06,Medium,Indoor
+EQP-161,CNC Machine,Plant C - Quality Lab,Mitsubishi,Mit-2298,2017-03-23,2027-03-21,"3-axis, 40 HP",62685,Floor,2025-11-06,Critical,Indoor
+EQP-162,Air Compressor,Outdoor - Site 2,Honeywell,Hon-4893,2016-11-16,2026-11-14,Model Pro-640,64652,Panel,2025-12-10,Medium,Outdoor
+EQP-163,CNC Machine,Plant C - Development,Fanuc,Fan-9189,2017-11-12,2027-11-10,"5-axis, 40 HP",51221,Floor,2025-08-02,Medium,Indoor
+EQP-164,Cleaning System,Plant B - Fabrication,Trumpf,Tru-4941,2016-12-21,2026-12-19,Model B-398,64093,Portable,2025-11-24,Medium,Indoor
+EQP-165,Motor System,Plant A - Assembly,SMC,SMC-9316,2019-02-28,2029-02-25,Model C-169,56503,Floor,2025-10-03,Medium,Indoor
+EQP-166,Testing Equipment,Plant C - Research,ABB,ABB-6649,2020-11-04,2030-11-02,Model C-865,32003,Fixed,2025-07-26,Medium,Indoor
+EQP-167,Valve System,Plant B - Warehouse,Schneider,Sch-3868,2023-07-15,2033-07-12,Model A-460,18289,Portable,2025-07-16,Medium,Indoor
+EQP-168,Testing Equipment,Plant A - Maintenance,Festo,Fes-5807,2023-07-09,2033-07-06,Model A-833,19676,Fixed,2025-12-30,High,Indoor
+EQP-169,Filter System,Plant A - Production Line 2,Yaskawa,Yas-8756,2021-06-29,2031-06-27,Model C-627,31796,Panel,2026-01-01,Medium,Indoor
+EQP-170,Power Supply,Plant B - Manufacturing,Festo,Fes-6438,2021-10-28,2031-10-26,Model C-982,33001,Panel,2025-12-10,Medium,Indoor
+EQP-171,Filter System,Plant C - Development,Keyence,Key-4060,2020-07-18,2030-07-16,Model Max-550,44402,Portable,2025-07-17,High,Indoor
+EQP-172,Testing Equipment,Outdoor - Site 1,Keyence,Key-3956,2022-01-15,2032-01-13,Model A-844,28188,Panel,2025-10-20,High,Outdoor
+EQP-173,HVAC System,Plant B - Warehouse,Rockwell,Roc-7981,2017-08-14,2027-08-12,500 ton capacity,57258,Fixed,2025-07-18,Medium,Indoor
+EQP-174,Assembly Line,Plant C - Prototyping,Keyence,Key-8126,2024-07-22,2034-07-20,Model Max-990,11981,Panel,2025-07-31,Medium,Indoor
+EQP-175,Filter System,Plant A - Assembly,ABB,ABB-3621,2017-07-03,2027-07-01,Model Max-515,59103,Floor,2025-12-05,Medium,Indoor
+EQP-176,Pump System,Plant C - Prototyping,SMC,SMC-6933,2024-08-22,2034-08-20,Model B-168,9235,Portable,2025-08-18,Medium,Indoor
+EQP-177,CNC Machine,Plant A - Packaging,Amada,Ama-3255,2017-06-01,2027-05-30,"4-axis, 30 HP",59874,Panel,2025-10-01,Medium,Indoor
+EQP-178,PLC Control System,Plant B - Assembly,Festo,Fes-7340,2022-03-26,2032-03-23,Model A-126,29423,Floor,2025-11-04,High,Indoor
+EQP-179,Power Supply,Plant C - Prototyping,KUKA,KUK-4279,2022-08-17,2032-08-14,Model Pro-392,26058,Floor,2025-12-07,Medium,Indoor
+EQP-180,Industrial Robot,Plant A - Maintenance,Haas,Haa-6236,2017-01-12,2027-01-10,50 kg payload,74866,Panel,2025-12-25,Medium,Indoor
+EQP-181,Material Handler,Plant B - Testing,Okuma,Oku-3852,2021-09-01,2031-08-30,Model B-828,33544,Panel,2025-09-02,Medium,Indoor
+EQP-182,Cooling Tower,Plant B - Manufacturing,Schneider,Sch-6912,2016-02-24,2026-02-21,200 ton capacity,65757,Panel,2025-09-13,High,Indoor
+EQP-183,Filter System,Plant A - Packaging,Okuma,Oku-8842,2018-03-03,2028-02-29,Model A-167,53560,Portable,2025-09-28,Medium,Indoor
+EQP-184,Mixing Tank,Plant A - Assembly,Trumpf,Tru-9476,2023-08-17,2033-08-14,Model C-757,15141,Panel,2025-12-09,High,Indoor
+EQP-185,Mixing Tank,Outdoor - Site 2,Baldor,Bal-9238,2017-11-09,2027-11-07,Model Pro-286,63898,Floor,2025-12-10,Critical,Outdoor
+EQP-186,Cleaning System,Plant B - Testing,Honeywell,Hon-9501,2023-03-09,2033-03-06,Model B-430,23282,Panel,2025-12-21,High,Indoor
+EQP-187,Injection Molder,Outdoor - Site 2,Yaskawa,Yas-9234,2021-12-14,2031-12-12,Model B-740,27720,Fixed,2025-08-12,Medium,Outdoor
+EQP-188,Generator,Plant A - Maintenance,Honeywell,Hon-1674,2017-08-23,2027-08-21,Model Pro-837,68035,Floor,2025-12-21,High,Indoor
+EQP-189,CNC Machine,Plant B - Assembly,Festo,Fes-9938,2017-09-23,2027-09-21,"3-axis, 40 HP",62182,Panel,2025-07-30,Critical,Indoor
+EQP-190,Quality Control Scanner,Plant B - Fabrication,Mazak,Maz-3589,2017-05-08,2027-05-06,Model X-404,61882,Portable,2025-09-26,Medium,Indoor
+EQP-191,Testing Equipment,Plant B - Manufacturing,Haas,Haa-6658,2021-03-20,2031-03-18,Model Pro-247,32831,Portable,2025-12-08,Medium,Indoor
+EQP-192,Power Supply,Outdoor - Site 1,Keyence,Key-8366,2018-09-25,2028-09-22,Model A-426,48637,Fixed,2025-12-05,Critical,Outdoor
+EQP-193,HVAC System,Plant B - Testing,ABB,ABB-3616,2020-09-21,2030-09-19,1000 ton capacity,35445,Panel,2025-08-16,Medium,Indoor
+EQP-194,Control Panel,Plant B - Manufacturing,Omron,Omr-6055,2016-06-22,2026-06-20,Model B-610,79487,Portable,2026-01-05,High,Indoor
+EQP-195,Industrial Robot,Outdoor - Site 1,Stratasys,Str-1828,2019-11-27,2029-11-24,10 kg payload,40469,Panel,2025-09-06,High,Outdoor
+EQP-196,Pump System,Plant C - Quality Lab,Festo,Fes-5333,2021-10-29,2031-10-27,Model Pro-108,33590,Panel,2025-09-29,High,Indoor
+EQP-197,Packaging Machine,Plant C - Research,ABB,ABB-7329,2024-06-16,2034-06-14,"5-axis, 20 HP",10891,Portable,2025-08-23,High,Indoor
+EQP-198,Injection Molder,Plant A - Quality Control,Amada,Ama-6990,2023-08-03,2033-07-31,Model A-503,16982,Fixed,2025-11-21,Medium,Indoor
+EQP-199,Pump System,Plant C - Research,DMG Mori,DMG-8761,2019-06-04,2029-06-01,Model A-146,41101,Portable,2025-12-03,Medium,Indoor
+EQP-200,Pump System,Plant A - Packaging,DMG Mori,DMG-5902,2021-05-09,2031-05-07,Model Pro-426,30359,Panel,2025-09-03,Medium,Indoor

@@ -1,0 +1,20 @@
+c:\Users\Arindam\Code\CascadeProjects\windsurf-project\Sentinel\.venv\Scripts\python.exe -m pip install fastapi uvicorn
+Install
+cd "c:\Users\Arindam\Code\CascadeProjects\windsurf-project\Sentinel\Sentinel2"; python -m pip install aiohttp requests beautifulsoup4 textblob vaderSentiment python-dotenv
+ Get-Process | Where-Object {$_.ProcessName -like "*python*" -and $_.MainWindowTitle -like "*Sentinel*"} | Select-Object ProcessName, Id | Stop-Process -Id 3488 -Force
+Get-Process | Where-Object {$_.ProcessName -like "*python*" -and $_.MainWindowTitle -like "*Sentinel*"} | Select-Object ProcessName, Id | Stop-Process -Id 3548 -Force
+Run server without tensor flow
+--------------------------------------
+cd "c:\Users\Arindam\Code\CascadeProjects\windsurf-project\Sentinel\Sentinel2"; C:/Users/Arindam/AppData/Local/Microsoft/WindowsApps/python3.13.exe -m uvicorn src.main:app --reload --port 8054
+
+Run server with tensor flow
+--------------------------------------
+$env:PORT=8055; cd "c:\Users\Arindam\Code\CascadeProjects\windsurf-project\Sentinel\Sentinel2"; $env:TF_FORCE_GPU_ALLOW_GROWTH=0; c:\Users\Arindam\Code\CascadeProjects\windsurf-project\Sentinel\.venv\Scripts\python.exe src\main.py
+
+taskkill /F /IM python.exe
+
+Using traditional ML (RandomForest + GradientBoosting)
+
+
+
+

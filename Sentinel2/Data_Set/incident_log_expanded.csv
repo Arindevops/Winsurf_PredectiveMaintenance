@@ -1,0 +1,636 @@
+equipment_id,incident_date,incident_type,severity,description,root_cause,impact_level,downtime_hours,repair_cost,parts_used,technician,incident_category,failure_mode,prevention_measures
+EQP-001,2022-07-06,near-miss,Low,Pressure fluctuation,Valve sticking,Low,0.9,16.64,Various parts for Valve System,Mike Johnson,Hydraulic,Performance,Regular cleaning
+EQP-001,2018-01-09,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Valve System,Lisa Park,User,Human Error,Improve maintenance procedures
+EQP-001,2019-10-10,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Valve System,Lisa Park,User,Human Error,Improve maintenance procedures
+EQP-001,2018-09-16,near-miss,Low,Power consumption increase,Motor efficiency drop,Low,0.3,680.73,Various parts for Valve System,John Smith,Electrical,Performance,None required
+EQP-001,2024-08-26,failure,Critical,Pump failure,Impeller damage from cavitation,Critical,34.8,23583.2,Various parts for Valve System,Sarah Davis,Mechanical,Cavitation,Improve maintenance procedures
+EQP-001,2022-06-04,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Valve System,Lisa Park,User,Human Error,Increase inspection frequency
+EQP-002,2024-12-21,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Laser Cutter,Lisa Park,External,Infrastructure,Upgrade components
+EQP-002,2025-08-05,near-miss,Low,Calibration drift,Sensor aging,Low,1.4,803.65,Various parts for Laser Cutter,Mike Johnson,Sensor,Performance,None required
+EQP-002,2025-06-02,failure,High,Nozzle clogging,Material buildup in nozzle,High,10.0,14239.31,Various parts for Laser Cutter,Mike Johnson,Mechanical,Contamination,Upgrade components
+EQP-002,2024-08-23,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Laser Cutter,Mike Johnson,Mechanical,Environmental,Upgrade components
+EQP-004,2024-11-17,near-miss,Low,Power consumption increase,Motor efficiency drop,Low,1.6,954.61,Various parts for Industrial Robot,Sarah Davis,Electrical,Performance,Upgrade components
+EQP-004,2021-04-28,failure,Medium,Pump failure,Impeller damage from cavitation,Medium,7.5,3451.87,Various parts for Industrial Robot,Tom Wilson,Mechanical,Cavitation,Increase inspection frequency
+EQP-004,2022-03-21,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Industrial Robot,Lisa Park,Mechanical,Contamination,Regular cleaning
+EQP-004,2024-05-17,failure,Critical,Nozzle clogging,Material buildup in nozzle,Critical,22.4,15477.65,Various parts for Industrial Robot,John Smith,Mechanical,Contamination,Improve maintenance procedures
+EQP-005,2023-05-12,failure,Medium,Motor bearing failure,Bearing seizure due to lubrication failure,Medium,7.8,4900.6,Various parts for Industrial Robot,Sarah Davis,Mechanical,Wear,Improve maintenance procedures
+EQP-005,2025-05-21,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Industrial Robot,Mike Johnson,External,Infrastructure,Upgrade components
+EQP-006,2026-01-11,failure,Medium,Spindle failure,Bearing overheating,Medium,2.6,3824.09,Various parts for Motor System,John Smith,Mechanical,Thermal,Increase inspection frequency
+EQP-006,2025-05-22,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for Motor System,Tom Wilson,Mechanical,Wear,Increase inspection frequency
+EQP-007,2020-06-27,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Packaging Machine,Mike Johnson,Mechanical,Contamination,Upgrade components
+EQP-007,2022-05-04,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Packaging Machine,Lisa Park,External,Infrastructure,Improve maintenance procedures
+EQP-007,2020-04-20,failure,Critical,Electrical control failure,PCB malfunction due to power surge,Critical,54.8,34172.84,Various parts for Packaging Machine,Sarah Davis,Electrical,Component,Implement condition monitoring
+EQP-007,2025-07-03,near-miss,Medium,Calibration drift,Sensor aging,Medium,6.3,1289.73,Various parts for Packaging Machine,Tom Wilson,Sensor,Performance,Improve maintenance procedures
+EQP-007,2023-01-08,near-miss,Medium,Abnormal vibration detected,Early bearing wear,Medium,2.3,1132.75,Various parts for Packaging Machine,Mike Johnson,Mechanical,Wear,Increase inspection frequency
+EQP-009,2024-04-05,failure,Medium,Pump failure,Impeller damage from cavitation,Medium,3.1,3752.97,Various parts for Filter System,John Smith,Mechanical,Cavitation,Upgrade components
+EQP-009,2025-10-10,near-miss,Medium,Calibration drift,Sensor aging,Medium,1.8,1880.63,Various parts for Filter System,Tom Wilson,Sensor,Performance,Regular cleaning
+EQP-010,2026-01-07,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Testing Equipment,Mike Johnson,User,Human Error,Upgrade components
+EQP-010,2025-03-26,failure,Low,Compressor failure,Motor windings burnout,Low,0.3,747.73,Various parts for Testing Equipment,Lisa Park,Electrical,Overload,Upgrade components
+EQP-010,2024-09-03,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Testing Equipment,Sarah Davis,Mechanical,Contamination,Regular cleaning
+EQP-010,2025-08-16,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Testing Equipment,John Smith,Mechanical,Contamination,None required
+EQP-013,2023-08-11,event,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for 3D Printer,John Smith,Mechanical,Contamination,Regular cleaning
+EQP-013,2019-10-09,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for 3D Printer,Sarah Davis,Mechanical,Contamination,None required
+EQP-013,2022-02-15,near-miss,High,Power consumption increase,Motor efficiency drop,High,10.2,2283.02,Various parts for 3D Printer,Mike Johnson,Electrical,Performance,Implement condition monitoring
+EQP-013,2025-10-30,failure,Critical,Valve failure,Actuator malfunction,Critical,12.1,49735.56,Various parts for 3D Printer,John Smith,Mechanical,Component,Improve maintenance procedures
+EQP-013,2017-10-27,failure,Critical,Electrical control failure,PCB malfunction due to power surge,Critical,70.6,34064.64,Various parts for 3D Printer,Tom Wilson,Electrical,Component,Upgrade components
+EQP-013,2021-10-03,near-miss,Low,Power consumption increase,Motor efficiency drop,Low,1.4,661.79,Various parts for 3D Printer,Lisa Park,Electrical,Performance,Increase inspection frequency
+EQP-014,2023-05-26,failure,Low,Valve failure,Actuator malfunction,Low,1.1,727.86,Various parts for Assembly Line,Sarah Davis,Mechanical,Component,Implement condition monitoring
+EQP-014,2019-10-03,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Assembly Line,Sarah Davis,User,Human Error,Increase inspection frequency
+EQP-014,2024-08-30,near-miss,Medium,Calibration drift,Sensor aging,Medium,6.4,644.98,Various parts for Assembly Line,Tom Wilson,Sensor,Performance,None required
+EQP-014,2019-09-04,failure,Critical,Spindle failure,Bearing overheating,Critical,10.1,31900.32,Various parts for Assembly Line,John Smith,Mechanical,Thermal,Increase inspection frequency
+EQP-014,2019-12-30,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,6.3,3992.29,Various parts for Assembly Line,Sarah Davis,Thermal,Performance,None required
+EQP-015,2021-09-09,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Packaging Machine,Mike Johnson,Thermal,Environmental,Increase inspection frequency
+EQP-015,2022-06-13,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Packaging Machine,John Smith,Mechanical,Contamination,None required
+EQP-016,2020-09-18,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Cooling Tower,Tom Wilson,Mechanical,Environmental,None required
+EQP-016,2022-04-29,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Cooling Tower,Tom Wilson,Thermal,Environmental,Increase inspection frequency
+EQP-016,2021-04-12,near-miss,Low,Power consumption increase,Motor efficiency drop,Low,1.8,562.39,Various parts for Cooling Tower,Tom Wilson,Electrical,Performance,None required
+EQP-016,2024-09-10,failure,High,Sensor failure,Calibration drift beyond tolerance,High,10.6,3027.92,Various parts for Cooling Tower,Tom Wilson,Sensor,Aging,Upgrade components
+EQP-018,2022-05-03,failure,High,Spindle failure,Bearing overheating,High,16.1,13357.07,Various parts for Welding Robot,Sarah Davis,Mechanical,Thermal,None required
+EQP-018,2022-08-19,near-miss,Low,Pressure fluctuation,Valve sticking,Low,0.6,908.99,Various parts for Welding Robot,Sarah Davis,Hydraulic,Performance,Increase inspection frequency
+EQP-018,2021-07-07,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Welding Robot,Tom Wilson,Performance,Aging,Increase inspection frequency
+EQP-018,2023-10-22,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Welding Robot,Mike Johnson,Mechanical,Contamination,None required
+EQP-019,2023-09-27,failure,Low,Compressor failure,Motor windings burnout,Low,1.5,320.23,Various parts for Generator,Sarah Davis,Electrical,Overload,Upgrade components
+EQP-019,2022-01-08,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,6.2,572.99,Various parts for Generator,Lisa Park,Thermal,Performance,None required
+EQP-019,2025-01-03,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Generator,Sarah Davis,Performance,Aging,Improve maintenance procedures
+EQP-020,2024-05-03,failure,Low,Compressor failure,Motor windings burnout,Low,0.9,732.77,Various parts for PLC Control System,Mike Johnson,Electrical,Overload,Increase inspection frequency
+EQP-020,2023-03-25,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for PLC Control System,Lisa Park,Mechanical,Contamination,Implement condition monitoring
+EQP-020,2022-11-11,event,Low,Scheduled maintenance completed,Preventive maintenance,Low,0.0,0.0,Various parts for PLC Control System,Sarah Davis,Maintenance,Scheduled,Implement condition monitoring
+EQP-020,2023-04-17,failure,Medium,Pump failure,Impeller damage from cavitation,Medium,1.4,3369.78,Various parts for PLC Control System,Lisa Park,Mechanical,Cavitation,Improve maintenance procedures
+EQP-021,2025-06-03,failure,Medium,Valve failure,Actuator malfunction,Medium,1.1,2882.38,Various parts for Filter System,Mike Johnson,Mechanical,Component,None required
+EQP-021,2024-11-09,failure,Low,Valve failure,Actuator malfunction,Low,1.6,909.77,Various parts for Filter System,John Smith,Mechanical,Component,Implement condition monitoring
+EQP-021,2025-07-10,failure,Critical,Nozzle clogging,Material buildup in nozzle,Critical,24.2,20949.85,Various parts for Filter System,Tom Wilson,Mechanical,Contamination,Implement condition monitoring
+EQP-021,2025-02-06,event,Low,Scheduled maintenance completed,Preventive maintenance,Low,0.0,0.0,Various parts for Filter System,John Smith,Maintenance,Scheduled,Regular cleaning
+EQP-021,2025-11-16,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Filter System,John Smith,Mechanical,Environmental,Regular cleaning
+EQP-022,2024-08-30,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,5.0,4360.82,Various parts for Valve System,John Smith,Hydraulic,Performance,None required
+EQP-024,2025-03-30,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for HVAC System,John Smith,User,Human Error,Regular cleaning
+EQP-025,2025-12-23,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for Testing Equipment,Sarah Davis,Thermal,Environmental,Regular cleaning
+EQP-025,2025-07-27,event,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Testing Equipment,Tom Wilson,User,Human Error,Regular cleaning
+EQP-026,2021-05-29,near-miss,Low,Calibration drift,Sensor aging,Low,1.4,500.79,Various parts for Sensor Array,Mike Johnson,Sensor,Performance,Implement condition monitoring
+EQP-026,2018-10-14,near-miss,Low,Pressure fluctuation,Valve sticking,Low,1.2,613.87,Various parts for Sensor Array,Lisa Park,Hydraulic,Performance,Improve maintenance procedures
+EQP-026,2021-05-07,failure,High,Compressor failure,Motor windings burnout,High,13.8,6625.55,Various parts for Sensor Array,Tom Wilson,Electrical,Overload,Improve maintenance procedures
+EQP-026,2019-10-09,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Sensor Array,Sarah Davis,Mechanical,Wear,Regular cleaning
+EQP-029,2022-06-06,near-miss,Low,Temperature spike,Cooling system degradation,Low,1.5,316.68,Various parts for Motor System,John Smith,Thermal,Performance,Implement condition monitoring
+EQP-029,2021-08-05,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Motor System,Tom Wilson,External,Infrastructure,Improve maintenance procedures
+EQP-030,2025-09-24,near-miss,High,Pressure fluctuation,Valve sticking,High,15.1,9760.02,Various parts for Motor System,Mike Johnson,Hydraulic,Performance,Improve maintenance procedures
+EQP-030,2020-02-15,failure,High,Hydraulic system failure,Seal rupture causing pressure loss,High,18.5,9273.98,Various parts for Motor System,Sarah Davis,Hydraulic,Component,None required
+EQP-030,2025-10-30,failure,High,Electrical control failure,PCB malfunction due to power surge,High,9.4,5489.29,Various parts for Motor System,Sarah Davis,Electrical,Component,Implement condition monitoring
+EQP-030,2021-11-10,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,6.5,2125.06,Various parts for Motor System,Sarah Davis,Electrical,Performance,Regular cleaning
+EQP-031,2025-01-06,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for Air Compressor,Tom Wilson,Mechanical,Wear,Upgrade components
+EQP-031,2025-12-26,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Air Compressor,Lisa Park,Thermal,Environmental,Increase inspection frequency
+EQP-031,2024-06-20,near-miss,Low,Temperature spike,Cooling system degradation,Low,1.0,177.64,Various parts for Air Compressor,Tom Wilson,Thermal,Performance,Upgrade components
+EQP-031,2024-06-11,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Air Compressor,Mike Johnson,Mechanical,Contamination,Improve maintenance procedures
+EQP-031,2024-08-25,failure,Medium,Spindle failure,Bearing overheating,Medium,8.0,1309.67,Various parts for Air Compressor,Lisa Park,Mechanical,Thermal,Implement condition monitoring
+EQP-032,2025-09-02,event,Medium,Power outage,External power failure,Medium,0.0,0.0,Various parts for Sensor Array,Tom Wilson,External,Infrastructure,Regular cleaning
+EQP-032,2025-09-21,failure,High,Mechanical breakdown,Gear tooth failure due to fatigue,High,17.2,11298.07,Various parts for Sensor Array,Tom Wilson,Mechanical,Fatigue,Implement condition monitoring
+EQP-032,2025-08-26,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Sensor Array,Tom Wilson,External,Infrastructure,None required
+EQP-032,2025-01-27,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Sensor Array,John Smith,Mechanical,Contamination,Increase inspection frequency
+EQP-032,2025-12-11,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Sensor Array,Tom Wilson,Mechanical,Contamination,Upgrade components
+EQP-033,2024-07-29,failure,Critical,Sensor failure,Calibration drift beyond tolerance,Critical,40.7,28345.9,Various parts for HVAC System,Lisa Park,Sensor,Aging,Regular cleaning
+EQP-033,2024-12-25,failure,High,Compressor failure,Motor windings burnout,High,19.4,9651.67,Various parts for HVAC System,Lisa Park,Electrical,Overload,Increase inspection frequency
+EQP-033,2024-05-03,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for HVAC System,John Smith,External,Infrastructure,Regular cleaning
+EQP-033,2023-10-08,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,4.6,2067.35,Various parts for HVAC System,John Smith,Thermal,Performance,Improve maintenance procedures
+EQP-033,2025-05-24,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for HVAC System,John Smith,Thermal,Environmental,Upgrade components
+EQP-033,2025-03-09,failure,Low,Sensor failure,Calibration drift beyond tolerance,Low,1.0,551.91,Various parts for HVAC System,Mike Johnson,Sensor,Aging,None required
+EQP-034,2024-10-24,failure,High,Electrical control failure,PCB malfunction due to power surge,High,7.7,10545.0,Various parts for Valve System,Tom Wilson,Electrical,Component,Implement condition monitoring
+EQP-034,2021-11-05,near-miss,Medium,Abnormal vibration detected,Early bearing wear,Medium,5.9,1426.03,Various parts for Valve System,John Smith,Mechanical,Wear,None required
+EQP-034,2020-10-09,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Valve System,Mike Johnson,Thermal,Environmental,Regular cleaning
+EQP-035,2023-06-16,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,3.7,2266.45,Various parts for PLC Control System,John Smith,Mechanical,Wear,Upgrade components
+EQP-035,2021-11-30,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for PLC Control System,Lisa Park,User,Human Error,None required
+EQP-035,2018-12-02,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for PLC Control System,Sarah Davis,Performance,Aging,None required
+EQP-035,2022-04-29,near-miss,High,Power consumption increase,Motor efficiency drop,High,12.5,8326.71,Various parts for PLC Control System,Lisa Park,Electrical,Performance,Regular cleaning
+EQP-035,2025-03-15,event,Medium,Scheduled maintenance completed,Preventive maintenance,Medium,0.0,0.0,Various parts for PLC Control System,Mike Johnson,Maintenance,Scheduled,Improve maintenance procedures
+EQP-035,2024-11-30,failure,High,Motor bearing failure,Bearing seizure due to lubrication failure,High,13.7,4536.67,Various parts for PLC Control System,Tom Wilson,Mechanical,Wear,None required
+EQP-036,2024-07-18,near-miss,Medium,Calibration drift,Sensor aging,Medium,6.9,2699.15,Various parts for Industrial Robot,John Smith,Sensor,Performance,None required
+EQP-036,2019-05-05,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for Industrial Robot,Sarah Davis,Mechanical,Wear,Improve maintenance procedures
+EQP-036,2025-05-03,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Industrial Robot,Mike Johnson,Mechanical,Contamination,None required
+EQP-036,2023-02-09,near-miss,Low,Calibration drift,Sensor aging,Low,0.9,218.54,Various parts for Industrial Robot,Tom Wilson,Sensor,Performance,Implement condition monitoring
+EQP-037,2025-06-29,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for CNC Machine,John Smith,Mechanical,Wear,Improve maintenance procedures
+EQP-037,2025-11-21,event,Low,Scheduled maintenance completed,Preventive maintenance,Low,0.0,0.0,Various parts for CNC Machine,Mike Johnson,Maintenance,Scheduled,Regular cleaning
+EQP-037,2023-01-11,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for CNC Machine,John Smith,Performance,Aging,None required
+EQP-037,2020-02-13,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,3.3,3668.24,Various parts for CNC Machine,Mike Johnson,Thermal,Performance,None required
+EQP-037,2019-03-09,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for CNC Machine,Tom Wilson,User,Human Error,Implement condition monitoring
+EQP-038,2023-03-03,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Laser Cutter,Tom Wilson,Performance,Aging,Improve maintenance procedures
+EQP-038,2023-04-04,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Laser Cutter,John Smith,Mechanical,Environmental,Improve maintenance procedures
+EQP-039,2023-09-06,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Filter System,John Smith,Mechanical,Environmental,Regular cleaning
+EQP-039,2022-08-23,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Filter System,Lisa Park,User,Human Error,Improve maintenance procedures
+EQP-039,2023-05-06,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Filter System,Mike Johnson,External,Infrastructure,None required
+EQP-039,2025-05-12,failure,Low,Pump failure,Impeller damage from cavitation,Low,1.8,762.25,Various parts for Filter System,John Smith,Mechanical,Cavitation,Implement condition monitoring
+EQP-040,2024-04-07,failure,Low,Electrical control failure,PCB malfunction due to power surge,Low,0.9,0.68,Various parts for Air Compressor,Tom Wilson,Electrical,Component,Increase inspection frequency
+EQP-040,2025-07-20,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Air Compressor,Mike Johnson,External,Infrastructure,Implement condition monitoring
+EQP-040,2025-05-11,near-miss,High,Calibration drift,Sensor aging,High,22.1,4151.83,Various parts for Air Compressor,Tom Wilson,Sensor,Performance,Regular cleaning
+EQP-040,2023-05-27,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Air Compressor,John Smith,Mechanical,Environmental,Increase inspection frequency
+EQP-040,2024-05-12,failure,Medium,Nozzle clogging,Material buildup in nozzle,Medium,5.8,541.79,Various parts for Air Compressor,Mike Johnson,Mechanical,Contamination,Implement condition monitoring
+EQP-041,2022-08-27,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Power Supply,John Smith,Performance,Aging,Implement condition monitoring
+EQP-041,2021-06-07,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,6.4,3889.21,Various parts for Power Supply,Sarah Davis,Electrical,Performance,Regular cleaning
+EQP-041,2025-07-06,failure,Medium,Motor bearing failure,Bearing seizure due to lubrication failure,Medium,5.3,1238.52,Various parts for Power Supply,Mike Johnson,Mechanical,Wear,Regular cleaning
+EQP-041,2020-04-22,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Power Supply,Sarah Davis,Mechanical,Environmental,Implement condition monitoring
+EQP-041,2019-01-17,failure,Critical,Valve failure,Actuator malfunction,Critical,30.5,24322.49,Various parts for Power Supply,Sarah Davis,Mechanical,Component,Increase inspection frequency
+EQP-041,2021-01-09,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Power Supply,John Smith,Mechanical,Contamination,Regular cleaning
+EQP-042,2024-12-21,near-miss,Medium,Calibration drift,Sensor aging,Medium,3.7,3407.76,Various parts for Injection Molder,Sarah Davis,Sensor,Performance,Improve maintenance procedures
+EQP-042,2025-03-23,failure,High,Spindle failure,Bearing overheating,High,5.4,13553.42,Various parts for Injection Molder,John Smith,Mechanical,Thermal,Upgrade components
+EQP-043,2020-02-16,near-miss,Low,Power consumption increase,Motor efficiency drop,Low,0.7,682.94,Various parts for Cleaning System,Tom Wilson,Electrical,Performance,Implement condition monitoring
+EQP-043,2018-11-01,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Cleaning System,Tom Wilson,Performance,Aging,None required
+EQP-044,2025-03-04,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Laser Cutter,Lisa Park,Mechanical,Environmental,None required
+EQP-044,2025-01-12,failure,Critical,Hydraulic system failure,Seal rupture causing pressure loss,Critical,40.7,14143.89,Various parts for Laser Cutter,Sarah Davis,Hydraulic,Component,None required
+EQP-045,2021-09-04,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Laser Cutter,Tom Wilson,User,Human Error,Regular cleaning
+EQP-045,2019-12-21,failure,Critical,Valve failure,Actuator malfunction,Critical,15.4,32553.36,Various parts for Laser Cutter,John Smith,Mechanical,Component,Upgrade components
+EQP-046,2020-12-08,failure,Medium,Motor bearing failure,Bearing seizure due to lubrication failure,Medium,2.1,4788.57,Various parts for Generator,Lisa Park,Mechanical,Wear,None required
+EQP-046,2021-11-15,failure,Critical,Mechanical breakdown,Gear tooth failure due to fatigue,Critical,54.9,10312.55,Various parts for Generator,John Smith,Mechanical,Fatigue,Upgrade components
+EQP-046,2023-10-13,failure,Critical,Spindle failure,Bearing overheating,Critical,48.2,27326.64,Various parts for Generator,Lisa Park,Mechanical,Thermal,Upgrade components
+EQP-046,2019-08-04,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,2.1,3979.98,Various parts for Generator,Lisa Park,Hydraulic,Performance,Regular cleaning
+EQP-046,2020-04-05,failure,Medium,Motor bearing failure,Bearing seizure due to lubrication failure,Medium,7.0,555.3,Various parts for Generator,John Smith,Mechanical,Wear,Improve maintenance procedures
+EQP-047,2023-09-04,event,Medium,Scheduled maintenance completed,Preventive maintenance,Medium,0.0,0.0,Various parts for Assembly Line,Tom Wilson,Maintenance,Scheduled,Increase inspection frequency
+EQP-047,2022-12-28,failure,Low,Pump failure,Impeller damage from cavitation,Low,0.5,77.89,Various parts for Assembly Line,Mike Johnson,Mechanical,Cavitation,Implement condition monitoring
+EQP-048,2025-12-14,event,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Cleaning System,John Smith,User,Human Error,Improve maintenance procedures
+EQP-048,2024-11-09,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for Cleaning System,Sarah Davis,Mechanical,Wear,Upgrade components
+EQP-048,2025-08-24,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Cleaning System,Tom Wilson,Performance,Aging,Increase inspection frequency
+EQP-048,2025-08-06,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for Cleaning System,Lisa Park,Mechanical,Wear,Upgrade components
+EQP-049,2020-02-11,event,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Cooling Tower,Mike Johnson,User,Human Error,Implement condition monitoring
+EQP-049,2022-04-22,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,7.7,4876.52,Various parts for Cooling Tower,Sarah Davis,Electrical,Performance,Regular cleaning
+EQP-049,2023-02-22,failure,Low,Nozzle clogging,Material buildup in nozzle,Low,0.8,895.58,Various parts for Cooling Tower,Tom Wilson,Mechanical,Contamination,Regular cleaning
+EQP-049,2020-12-15,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Cooling Tower,Lisa Park,User,Human Error,Implement condition monitoring
+EQP-049,2024-11-18,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for Cooling Tower,Tom Wilson,Thermal,Environmental,Regular cleaning
+EQP-050,2024-12-09,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,1.5,1412.21,Various parts for Cooling Tower,Lisa Park,Thermal,Performance,Implement condition monitoring
+EQP-050,2018-06-08,failure,High,Pump failure,Impeller damage from cavitation,High,12.1,8967.02,Various parts for Cooling Tower,Sarah Davis,Mechanical,Cavitation,Improve maintenance procedures
+EQP-050,2020-02-24,near-miss,Low,Abnormal vibration detected,Early bearing wear,Low,0.3,686.05,Various parts for Cooling Tower,Lisa Park,Mechanical,Wear,Implement condition monitoring
+EQP-050,2019-02-07,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for Cooling Tower,Tom Wilson,Mechanical,Wear,None required
+EQP-050,2017-03-29,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Cooling Tower,Tom Wilson,Performance,Aging,None required
+EQP-050,2025-01-30,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for Cooling Tower,John Smith,Mechanical,Wear,Implement condition monitoring
+EQP-051,2022-06-27,failure,Low,Pump failure,Impeller damage from cavitation,Low,1.4,937.57,Various parts for Material Handler,John Smith,Mechanical,Cavitation,None required
+EQP-051,2022-11-24,event,Medium,Scheduled maintenance completed,Preventive maintenance,Medium,0.0,0.0,Various parts for Material Handler,Sarah Davis,Maintenance,Scheduled,Implement condition monitoring
+EQP-051,2023-09-18,failure,Low,Motor bearing failure,Bearing seizure due to lubrication failure,Low,0.3,573.88,Various parts for Material Handler,Tom Wilson,Mechanical,Wear,Improve maintenance procedures
+EQP-051,2020-04-28,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,2.5,1342.18,Various parts for Material Handler,Mike Johnson,Hydraulic,Performance,Improve maintenance procedures
+EQP-051,2021-08-29,failure,Medium,Sensor failure,Calibration drift beyond tolerance,Medium,5.5,2745.01,Various parts for Material Handler,Lisa Park,Sensor,Aging,Improve maintenance procedures
+EQP-051,2020-09-04,failure,High,Valve failure,Actuator malfunction,High,8.0,13500.48,Various parts for Material Handler,Lisa Park,Mechanical,Component,Increase inspection frequency
+EQP-052,2020-07-18,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Mixing Tank,Mike Johnson,External,Infrastructure,None required
+EQP-052,2025-12-17,near-miss,Medium,Abnormal vibration detected,Early bearing wear,Medium,3.2,1485.59,Various parts for Mixing Tank,Mike Johnson,Mechanical,Wear,Implement condition monitoring
+EQP-052,2025-08-14,near-miss,Low,Temperature spike,Cooling system degradation,Low,1.9,100.13,Various parts for Mixing Tank,Sarah Davis,Thermal,Performance,Upgrade components
+EQP-052,2020-12-15,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Mixing Tank,Mike Johnson,Mechanical,Contamination,Increase inspection frequency
+EQP-052,2022-04-21,failure,High,Pump failure,Impeller damage from cavitation,High,22.3,2366.69,Various parts for Mixing Tank,Mike Johnson,Mechanical,Cavitation,None required
+EQP-053,2018-02-13,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Power Supply,John Smith,Mechanical,Environmental,Implement condition monitoring
+EQP-053,2017-02-26,failure,High,Nozzle clogging,Material buildup in nozzle,High,13.6,6312.54,Various parts for Power Supply,Lisa Park,Mechanical,Contamination,Increase inspection frequency
+EQP-053,2025-07-27,failure,Medium,Pump failure,Impeller damage from cavitation,Medium,1.4,1164.7,Various parts for Power Supply,Sarah Davis,Mechanical,Cavitation,Implement condition monitoring
+EQP-053,2026-01-07,near-miss,Medium,Abnormal vibration detected,Early bearing wear,Medium,3.6,4738.65,Various parts for Power Supply,Tom Wilson,Mechanical,Wear,None required
+EQP-055,2022-05-31,near-miss,Low,Calibration drift,Sensor aging,Low,1.9,791.84,Various parts for Laser Cutter,Tom Wilson,Sensor,Performance,Regular cleaning
+EQP-055,2022-08-02,failure,Low,Spindle failure,Bearing overheating,Low,1.6,223.24,Various parts for Laser Cutter,Lisa Park,Mechanical,Thermal,Increase inspection frequency
+EQP-056,2022-11-21,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Welding Robot,Lisa Park,Performance,Aging,Improve maintenance procedures
+EQP-056,2025-12-09,event,Low,Scheduled maintenance completed,Preventive maintenance,Low,0.0,0.0,Various parts for Welding Robot,Lisa Park,Maintenance,Scheduled,Increase inspection frequency
+EQP-056,2024-10-02,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Welding Robot,Mike Johnson,Performance,Aging,Upgrade components
+EQP-057,2020-08-29,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Cooling Tower,Mike Johnson,User,Human Error,Increase inspection frequency
+EQP-058,2025-10-12,failure,High,Hydraulic system failure,Seal rupture causing pressure loss,High,18.4,2625.92,Various parts for Conveyor System,Tom Wilson,Hydraulic,Component,Regular cleaning
+EQP-059,2021-10-17,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Hydraulic Press,Tom Wilson,Mechanical,Environmental,None required
+EQP-059,2024-07-06,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Hydraulic Press,Mike Johnson,Mechanical,Environmental,Implement condition monitoring
+EQP-059,2022-08-25,failure,Critical,Pump failure,Impeller damage from cavitation,Critical,18.9,21895.6,Various parts for Hydraulic Press,John Smith,Mechanical,Cavitation,None required
+EQP-061,2025-09-02,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for CNC Machine,Sarah Davis,User,Human Error,None required
+EQP-061,2024-10-10,failure,Critical,Sensor failure,Calibration drift beyond tolerance,Critical,70.4,23417.59,Various parts for CNC Machine,Lisa Park,Sensor,Aging,Regular cleaning
+EQP-062,2022-07-27,failure,High,Sensor failure,Calibration drift beyond tolerance,High,5.9,7107.73,Various parts for Air Compressor,Lisa Park,Sensor,Aging,Improve maintenance procedures
+EQP-062,2018-03-27,failure,Critical,Hydraulic system failure,Seal rupture causing pressure loss,Critical,26.9,34790.91,Various parts for Air Compressor,Lisa Park,Hydraulic,Component,Improve maintenance procedures
+EQP-062,2018-10-01,failure,High,Mechanical breakdown,Gear tooth failure due to fatigue,High,23.5,8156.42,Various parts for Air Compressor,John Smith,Mechanical,Fatigue,Upgrade components
+EQP-062,2025-04-24,near-miss,Medium,Calibration drift,Sensor aging,Medium,2.9,3388.4,Various parts for Air Compressor,Tom Wilson,Sensor,Performance,Increase inspection frequency
+EQP-062,2020-09-02,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Air Compressor,Mike Johnson,Mechanical,Environmental,Increase inspection frequency
+EQP-063,2023-02-14,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for HVAC System,Mike Johnson,User,Human Error,None required
+EQP-063,2023-12-08,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for HVAC System,Lisa Park,User,Human Error,Improve maintenance procedures
+EQP-063,2024-08-13,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for HVAC System,John Smith,Mechanical,Contamination,Improve maintenance procedures
+EQP-063,2025-08-14,failure,Medium,Nozzle clogging,Material buildup in nozzle,Medium,6.6,3548.91,Various parts for HVAC System,Lisa Park,Mechanical,Contamination,Increase inspection frequency
+EQP-063,2022-04-16,event,Low,Scheduled maintenance completed,Preventive maintenance,Low,0.0,0.0,Various parts for HVAC System,Sarah Davis,Maintenance,Scheduled,Implement condition monitoring
+EQP-063,2023-12-28,failure,Medium,Sensor failure,Calibration drift beyond tolerance,Medium,8.0,3322.52,Various parts for HVAC System,Lisa Park,Sensor,Aging,Upgrade components
+EQP-064,2025-08-05,event,Medium,Power outage,External power failure,Medium,0.0,0.0,Various parts for Sensor Array,Mike Johnson,External,Infrastructure,None required
+EQP-064,2022-07-30,event,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Sensor Array,Tom Wilson,User,Human Error,Implement condition monitoring
+EQP-065,2024-10-04,failure,Medium,Hydraulic system failure,Seal rupture causing pressure loss,Medium,7.5,3032.08,Various parts for Laser Cutter,John Smith,Hydraulic,Component,Upgrade components
+EQP-065,2025-11-03,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Laser Cutter,Lisa Park,Thermal,Environmental,Improve maintenance procedures
+EQP-065,2024-06-11,failure,High,Spindle failure,Bearing overheating,High,16.2,11017.6,Various parts for Laser Cutter,John Smith,Mechanical,Thermal,Improve maintenance procedures
+EQP-066,2024-12-03,failure,Medium,Mechanical breakdown,Gear tooth failure due to fatigue,Medium,7.3,591.05,Various parts for Packaging Machine,Mike Johnson,Mechanical,Fatigue,Upgrade components
+EQP-066,2020-04-28,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Packaging Machine,Sarah Davis,User,Human Error,Upgrade components
+EQP-067,2023-12-25,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Laser Cutter,Sarah Davis,User,Human Error,Improve maintenance procedures
+EQP-067,2022-09-06,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Laser Cutter,John Smith,External,Infrastructure,None required
+EQP-067,2025-12-07,failure,High,Nozzle clogging,Material buildup in nozzle,High,12.1,12146.71,Various parts for Laser Cutter,Lisa Park,Mechanical,Contamination,None required
+EQP-067,2021-08-29,failure,Low,Sensor failure,Calibration drift beyond tolerance,Low,1.7,249.49,Various parts for Laser Cutter,Tom Wilson,Sensor,Aging,Implement condition monitoring
+EQP-067,2023-07-09,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Laser Cutter,John Smith,Mechanical,Environmental,Regular cleaning
+EQP-069,2023-01-21,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,5.1,2073.92,Various parts for PLC Control System,Sarah Davis,Electrical,Performance,Upgrade components
+EQP-070,2025-08-05,failure,Critical,Motor bearing failure,Bearing seizure due to lubrication failure,Critical,18.4,30751.61,Various parts for Power Supply,Sarah Davis,Mechanical,Wear,Increase inspection frequency
+EQP-070,2025-02-16,failure,High,Valve failure,Actuator malfunction,High,14.3,13240.19,Various parts for Power Supply,John Smith,Mechanical,Component,Improve maintenance procedures
+EQP-070,2019-05-09,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Power Supply,Mike Johnson,Mechanical,Wear,Regular cleaning
+EQP-070,2025-10-28,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Power Supply,Sarah Davis,Mechanical,Environmental,Improve maintenance procedures
+EQP-070,2021-04-04,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Power Supply,Mike Johnson,Mechanical,Environmental,None required
+EQP-071,2024-04-29,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for Sensor Array,Mike Johnson,Mechanical,Wear,Regular cleaning
+EQP-071,2021-04-24,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Sensor Array,Sarah Davis,User,Human Error,Increase inspection frequency
+EQP-071,2023-06-20,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Sensor Array,Sarah Davis,Mechanical,Contamination,Regular cleaning
+EQP-071,2017-12-14,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Sensor Array,John Smith,Thermal,Environmental,None required
+EQP-071,2025-08-10,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Sensor Array,Lisa Park,External,Infrastructure,Regular cleaning
+EQP-072,2024-05-05,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Sensor Array,Lisa Park,User,Human Error,Increase inspection frequency
+EQP-072,2023-04-28,failure,Critical,Mechanical breakdown,Gear tooth failure due to fatigue,Critical,54.4,30156.42,Various parts for Sensor Array,Sarah Davis,Mechanical,Fatigue,Regular cleaning
+EQP-072,2023-07-23,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Sensor Array,Mike Johnson,Performance,Aging,Upgrade components
+EQP-072,2023-02-19,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Sensor Array,Lisa Park,Mechanical,Wear,None required
+EQP-072,2025-02-26,failure,Low,Nozzle clogging,Material buildup in nozzle,Low,0.2,680.7,Various parts for Sensor Array,Lisa Park,Mechanical,Contamination,Upgrade components
+EQP-072,2023-12-29,failure,Low,Electrical control failure,PCB malfunction due to power surge,Low,2.0,342.67,Various parts for Sensor Array,Lisa Park,Electrical,Component,Improve maintenance procedures
+EQP-073,2023-10-14,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for Air Compressor,Sarah Davis,Mechanical,Wear,Upgrade components
+EQP-074,2023-06-05,failure,High,Electrical control failure,PCB malfunction due to power surge,High,15.5,4059.66,Various parts for Quality Control Scanner,John Smith,Electrical,Component,Increase inspection frequency
+EQP-074,2025-07-14,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Quality Control Scanner,Sarah Davis,Mechanical,Environmental,Regular cleaning
+EQP-074,2025-03-12,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Quality Control Scanner,Sarah Davis,User,Human Error,Increase inspection frequency
+EQP-074,2025-01-12,near-miss,High,Noise level increase,Gear meshing issues,High,15.8,4171.26,Various parts for Quality Control Scanner,John Smith,Mechanical,Wear,Upgrade components
+EQP-074,2024-09-24,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,3.4,4495.88,Various parts for Quality Control Scanner,Sarah Davis,Mechanical,Wear,Upgrade components
+EQP-075,2021-12-27,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Quality Control Scanner,Sarah Davis,Mechanical,Environmental,Increase inspection frequency
+EQP-075,2018-03-16,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for Quality Control Scanner,Tom Wilson,Thermal,Environmental,Regular cleaning
+EQP-075,2020-10-29,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Quality Control Scanner,John Smith,Mechanical,Contamination,Implement condition monitoring
+EQP-076,2022-12-06,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,2.8,3658.41,Various parts for PLC Control System,Sarah Davis,Mechanical,Wear,Regular cleaning
+EQP-076,2025-10-24,failure,High,Hydraulic system failure,Seal rupture causing pressure loss,High,17.2,5509.7,Various parts for PLC Control System,Lisa Park,Hydraulic,Component,Regular cleaning
+EQP-076,2023-01-18,near-miss,Low,Noise level increase,Gear meshing issues,Low,1.4,117.73,Various parts for PLC Control System,John Smith,Mechanical,Wear,Implement condition monitoring
+EQP-076,2025-01-26,failure,Critical,Mechanical breakdown,Gear tooth failure due to fatigue,Critical,61.2,48790.39,Various parts for PLC Control System,Mike Johnson,Mechanical,Fatigue,Regular cleaning
+EQP-076,2024-07-30,failure,Critical,Compressor failure,Motor windings burnout,Critical,66.3,35969.18,Various parts for PLC Control System,Tom Wilson,Electrical,Overload,Upgrade components
+EQP-077,2024-03-01,failure,Critical,Hydraulic system failure,Seal rupture causing pressure loss,Critical,61.5,35105.99,Various parts for Conveyor System,Sarah Davis,Hydraulic,Component,Implement condition monitoring
+EQP-078,2024-07-22,failure,Medium,Mechanical breakdown,Gear tooth failure due to fatigue,Medium,5.5,2555.38,Various parts for Assembly Line,Mike Johnson,Mechanical,Fatigue,Upgrade components
+EQP-078,2024-04-16,failure,Low,Motor bearing failure,Bearing seizure due to lubrication failure,Low,1.7,360.21,Various parts for Assembly Line,Mike Johnson,Mechanical,Wear,Improve maintenance procedures
+EQP-078,2025-10-30,failure,Low,Motor bearing failure,Bearing seizure due to lubrication failure,Low,0.0,138.39,Various parts for Assembly Line,Sarah Davis,Mechanical,Wear,Upgrade components
+EQP-078,2023-09-11,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Assembly Line,Mike Johnson,Thermal,Environmental,Increase inspection frequency
+EQP-078,2022-04-30,near-miss,Low,Pressure fluctuation,Valve sticking,Low,1.7,689.9,Various parts for Assembly Line,Tom Wilson,Hydraulic,Performance,Improve maintenance procedures
+EQP-078,2025-04-29,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Assembly Line,Sarah Davis,Performance,Aging,Implement condition monitoring
+EQP-079,2025-11-27,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Air Compressor,Mike Johnson,User,Human Error,None required
+EQP-079,2023-06-07,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Air Compressor,Tom Wilson,User,Human Error,Implement condition monitoring
+EQP-079,2025-11-02,near-miss,High,Pressure fluctuation,Valve sticking,High,17.1,2160.68,Various parts for Air Compressor,Lisa Park,Hydraulic,Performance,Regular cleaning
+EQP-080,2025-10-05,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Pump System,Lisa Park,User,Human Error,Implement condition monitoring
+EQP-080,2025-05-09,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for Pump System,Sarah Davis,Thermal,Environmental,None required
+EQP-080,2025-12-30,event,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Pump System,Tom Wilson,User,Human Error,Improve maintenance procedures
+EQP-080,2025-12-19,failure,Medium,Pump failure,Impeller damage from cavitation,Medium,2.7,4865.65,Various parts for Pump System,John Smith,Mechanical,Cavitation,None required
+EQP-081,2024-08-03,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,4.1,3078.66,Various parts for Cooling Tower,John Smith,Electrical,Performance,Improve maintenance procedures
+EQP-082,2021-12-25,failure,High,Motor bearing failure,Bearing seizure due to lubrication failure,High,6.1,7360.4,Various parts for CNC Machine,Lisa Park,Mechanical,Wear,None required
+EQP-082,2018-06-10,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for CNC Machine,Lisa Park,Mechanical,Contamination,Increase inspection frequency
+EQP-082,2025-10-12,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for CNC Machine,Tom Wilson,Thermal,Environmental,Upgrade components
+EQP-083,2025-07-04,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Cleaning System,Sarah Davis,Mechanical,Environmental,Implement condition monitoring
+EQP-083,2024-01-12,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,4.8,2182.51,Various parts for Cleaning System,John Smith,Hydraulic,Performance,Implement condition monitoring
+EQP-083,2022-01-16,near-miss,Low,Calibration drift,Sensor aging,Low,1.4,106.96,Various parts for Cleaning System,Lisa Park,Sensor,Performance,Increase inspection frequency
+EQP-083,2022-04-22,failure,Low,Sensor failure,Calibration drift beyond tolerance,Low,0.9,781.42,Various parts for Cleaning System,Mike Johnson,Sensor,Aging,Implement condition monitoring
+EQP-084,2021-03-08,failure,Medium,Spindle failure,Bearing overheating,Medium,1.9,4512.89,Various parts for Industrial Robot,Tom Wilson,Mechanical,Thermal,Regular cleaning
+EQP-084,2023-02-22,event,Medium,Power outage,External power failure,Medium,0.0,0.0,Various parts for Industrial Robot,Lisa Park,External,Infrastructure,Improve maintenance procedures
+EQP-084,2025-12-10,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Industrial Robot,Sarah Davis,Performance,Aging,Implement condition monitoring
+EQP-084,2020-11-17,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Industrial Robot,Lisa Park,Thermal,Environmental,Regular cleaning
+EQP-084,2025-01-31,failure,High,Pump failure,Impeller damage from cavitation,High,23.4,7886.99,Various parts for Industrial Robot,Sarah Davis,Mechanical,Cavitation,Increase inspection frequency
+EQP-084,2021-03-01,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Industrial Robot,Mike Johnson,Mechanical,Contamination,Regular cleaning
+EQP-085,2024-04-18,failure,Medium,Mechanical breakdown,Gear tooth failure due to fatigue,Medium,5.8,4645.36,Various parts for Valve System,Sarah Davis,Mechanical,Fatigue,Regular cleaning
+EQP-085,2024-01-28,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,6.0,3923.49,Various parts for Valve System,Lisa Park,Hydraulic,Performance,Improve maintenance procedures
+EQP-085,2025-06-01,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Valve System,John Smith,Mechanical,Contamination,None required
+EQP-085,2023-09-04,failure,Critical,Motor bearing failure,Bearing seizure due to lubrication failure,Critical,20.8,38758.33,Various parts for Valve System,Sarah Davis,Mechanical,Wear,Upgrade components
+EQP-085,2024-06-25,failure,Critical,Mechanical breakdown,Gear tooth failure due to fatigue,Critical,21.1,29352.74,Various parts for Valve System,Mike Johnson,Mechanical,Fatigue,Improve maintenance procedures
+EQP-087,2025-12-01,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Welding Robot,Sarah Davis,Performance,Aging,None required
+EQP-087,2025-10-19,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Welding Robot,Tom Wilson,User,Human Error,Improve maintenance procedures
+EQP-087,2025-10-21,event,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Welding Robot,Sarah Davis,User,Human Error,None required
+EQP-087,2025-12-01,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Welding Robot,Mike Johnson,Performance,Aging,None required
+EQP-088,2022-02-18,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Mixing Tank,John Smith,Thermal,Environmental,Increase inspection frequency
+EQP-088,2021-11-17,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for Mixing Tank,Sarah Davis,Mechanical,Wear,Increase inspection frequency
+EQP-088,2022-10-16,failure,High,Electrical control failure,PCB malfunction due to power surge,High,4.8,14072.17,Various parts for Mixing Tank,Lisa Park,Electrical,Component,Implement condition monitoring
+EQP-088,2023-04-23,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,1.5,3684.57,Various parts for Mixing Tank,Lisa Park,Hydraulic,Performance,Increase inspection frequency
+EQP-089,2025-02-07,failure,Medium,Valve failure,Actuator malfunction,Medium,4.8,2315.38,Various parts for Air Compressor,Mike Johnson,Mechanical,Component,Increase inspection frequency
+EQP-090,2022-08-22,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,4.7,4984.84,Various parts for Quality Control Scanner,John Smith,Mechanical,Wear,Implement condition monitoring
+EQP-091,2020-12-15,near-miss,Low,Noise level increase,Gear meshing issues,Low,1.8,243.83,Various parts for Valve System,John Smith,Mechanical,Wear,Regular cleaning
+EQP-091,2020-09-03,near-miss,Low,Abnormal vibration detected,Early bearing wear,Low,0.8,540.24,Various parts for Valve System,Mike Johnson,Mechanical,Wear,Implement condition monitoring
+EQP-091,2022-11-15,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Valve System,Sarah Davis,Mechanical,Contamination,Upgrade components
+EQP-091,2022-11-02,failure,Critical,Nozzle clogging,Material buildup in nozzle,Critical,42.1,33211.99,Various parts for Valve System,Sarah Davis,Mechanical,Contamination,Regular cleaning
+EQP-091,2024-02-19,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Valve System,Tom Wilson,Mechanical,Environmental,Regular cleaning
+EQP-092,2021-03-19,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Assembly Line,John Smith,Mechanical,Environmental,Implement condition monitoring
+EQP-092,2021-10-22,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Assembly Line,Tom Wilson,Mechanical,Contamination,Improve maintenance procedures
+EQP-092,2023-05-04,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Assembly Line,John Smith,Mechanical,Wear,Regular cleaning
+EQP-092,2024-11-06,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Assembly Line,Mike Johnson,Mechanical,Contamination,None required
+EQP-092,2021-05-28,failure,Medium,Spindle failure,Bearing overheating,Medium,1.6,3943.73,Various parts for Assembly Line,Tom Wilson,Mechanical,Thermal,Improve maintenance procedures
+EQP-092,2023-01-10,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Assembly Line,Tom Wilson,Performance,Aging,None required
+EQP-093,2025-12-21,failure,Medium,Pump failure,Impeller damage from cavitation,Medium,7.7,550.18,Various parts for PLC Control System,Lisa Park,Mechanical,Cavitation,Increase inspection frequency
+EQP-093,2025-04-04,failure,Medium,Valve failure,Actuator malfunction,Medium,4.8,4761.41,Various parts for PLC Control System,Mike Johnson,Mechanical,Component,Increase inspection frequency
+EQP-094,2025-07-17,event,Medium,Power outage,External power failure,Medium,0.0,0.0,Various parts for Material Handler,Sarah Davis,External,Infrastructure,Increase inspection frequency
+EQP-094,2022-06-01,failure,Low,Sensor failure,Calibration drift beyond tolerance,Low,0.2,670.98,Various parts for Material Handler,Lisa Park,Sensor,Aging,Implement condition monitoring
+EQP-094,2025-08-06,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Material Handler,John Smith,External,Infrastructure,Upgrade components
+EQP-094,2021-12-08,failure,Medium,Pump failure,Impeller damage from cavitation,Medium,3.5,3520.83,Various parts for Material Handler,Sarah Davis,Mechanical,Cavitation,Implement condition monitoring
+EQP-094,2022-12-25,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Material Handler,Mike Johnson,Thermal,Environmental,Regular cleaning
+EQP-095,2023-05-08,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for Cooling Tower,Mike Johnson,Thermal,Environmental,Increase inspection frequency
+EQP-095,2023-09-26,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Cooling Tower,Mike Johnson,Thermal,Environmental,Improve maintenance procedures
+EQP-095,2025-02-01,near-miss,Low,Power consumption increase,Motor efficiency drop,Low,1.1,175.77,Various parts for Cooling Tower,Lisa Park,Electrical,Performance,Implement condition monitoring
+EQP-095,2024-01-25,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Cooling Tower,John Smith,Mechanical,Contamination,Regular cleaning
+EQP-098,2023-07-07,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for PLC Control System,John Smith,Mechanical,Contamination,None required
+EQP-098,2020-09-30,near-miss,Low,Power consumption increase,Motor efficiency drop,Low,1.3,148.63,Various parts for PLC Control System,Tom Wilson,Electrical,Performance,Increase inspection frequency
+EQP-098,2024-06-09,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for PLC Control System,Mike Johnson,Mechanical,Environmental,None required
+EQP-098,2017-12-11,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for PLC Control System,Sarah Davis,Mechanical,Contamination,Improve maintenance procedures
+EQP-098,2019-08-12,failure,Low,Electrical control failure,PCB malfunction due to power surge,Low,1.5,483.5,Various parts for PLC Control System,Mike Johnson,Electrical,Component,Implement condition monitoring
+EQP-098,2020-04-12,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for PLC Control System,Sarah Davis,Thermal,Environmental,None required
+EQP-099,2023-02-04,near-miss,Low,Abnormal vibration detected,Early bearing wear,Low,0.1,648.52,Various parts for Valve System,John Smith,Mechanical,Wear,Regular cleaning
+EQP-099,2024-11-21,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Valve System,Sarah Davis,User,Human Error,Improve maintenance procedures
+EQP-099,2023-04-16,near-miss,Medium,Abnormal vibration detected,Early bearing wear,Medium,4.6,2193.48,Various parts for Valve System,Sarah Davis,Mechanical,Wear,None required
+EQP-099,2023-08-06,near-miss,Low,Power consumption increase,Motor efficiency drop,Low,1.6,887.17,Various parts for Valve System,John Smith,Electrical,Performance,None required
+EQP-099,2020-08-08,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,5.5,1451.83,Various parts for Valve System,Sarah Davis,Mechanical,Wear,Increase inspection frequency
+EQP-099,2023-02-08,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Valve System,John Smith,User,Human Error,Improve maintenance procedures
+EQP-100,2025-07-04,near-miss,Medium,Calibration drift,Sensor aging,Medium,6.8,601.01,Various parts for Laser Cutter,John Smith,Sensor,Performance,Increase inspection frequency
+EQP-100,2021-12-10,failure,Medium,Spindle failure,Bearing overheating,Medium,2.0,1248.54,Various parts for Laser Cutter,Sarah Davis,Mechanical,Thermal,None required
+EQP-100,2024-09-06,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Laser Cutter,Mike Johnson,Mechanical,Wear,Implement condition monitoring
+EQP-100,2022-07-26,near-miss,Low,Power consumption increase,Motor efficiency drop,Low,0.3,830.36,Various parts for Laser Cutter,Lisa Park,Electrical,Performance,Increase inspection frequency
+EQP-100,2022-03-05,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Laser Cutter,Tom Wilson,Performance,Aging,None required
+EQP-101,2023-09-03,failure,High,Hydraulic system failure,Seal rupture causing pressure loss,High,4.3,8795.25,Various parts for Packaging Machine,Lisa Park,Hydraulic,Component,Regular cleaning
+EQP-101,2024-08-27,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Packaging Machine,John Smith,Performance,Aging,None required
+EQP-101,2024-11-21,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Packaging Machine,John Smith,User,Human Error,Regular cleaning
+EQP-101,2025-04-19,near-miss,Medium,Abnormal vibration detected,Early bearing wear,Medium,5.9,2430.3,Various parts for Packaging Machine,Tom Wilson,Mechanical,Wear,Improve maintenance procedures
+EQP-102,2025-12-28,failure,Critical,Compressor failure,Motor windings burnout,Critical,57.0,45953.84,Various parts for Pump System,John Smith,Electrical,Overload,Upgrade components
+EQP-102,2025-08-18,near-miss,High,Calibration drift,Sensor aging,High,18.9,2092.48,Various parts for Pump System,Lisa Park,Sensor,Performance,Implement condition monitoring
+EQP-103,2017-08-05,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,1.7,2417.32,Various parts for 3D Printer,Lisa Park,Hydraulic,Performance,Upgrade components
+EQP-103,2020-06-11,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for 3D Printer,Sarah Davis,Thermal,Environmental,Improve maintenance procedures
+EQP-103,2023-09-15,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for 3D Printer,Lisa Park,Thermal,Environmental,Upgrade components
+EQP-103,2025-06-04,near-miss,High,Printer got stuck,nozzle_clogging_incidents,High,8.6,12180.42,Various parts for 3D Printer,Sarah Davis,Mechanical,Contamination,Implement condition monitoring
+EQP-104,2025-09-24,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,5.3,3580.54,Various parts for Injection Molder,John Smith,Mechanical,Wear,Increase inspection frequency
+EQP-105,2025-08-07,failure,Critical,Electrical control failure,PCB malfunction due to power surge,Critical,38.2,32011.04,Various parts for Quality Control Scanner,John Smith,Electrical,Component,Implement condition monitoring
+EQP-105,2023-07-05,failure,Critical,Motor bearing failure,Bearing seizure due to lubrication failure,Critical,54.4,46880.82,Various parts for Quality Control Scanner,Tom Wilson,Mechanical,Wear,None required
+EQP-105,2025-09-17,near-miss,Low,Noise level increase,Gear meshing issues,Low,0.1,773.61,Various parts for Quality Control Scanner,Sarah Davis,Mechanical,Wear,Regular cleaning
+EQP-106,2025-02-12,failure,Low,Nozzle clogging,Material buildup in nozzle,Low,0.6,33.61,Various parts for Power Supply,Lisa Park,Mechanical,Contamination,None required
+EQP-106,2025-07-19,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Power Supply,John Smith,User,Human Error,Increase inspection frequency
+EQP-106,2023-02-21,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Power Supply,Sarah Davis,External,Infrastructure,None required
+EQP-108,2023-03-31,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Control Panel,Mike Johnson,User,Human Error,Upgrade components
+EQP-108,2024-05-30,failure,Low,Compressor failure,Motor windings burnout,Low,1.9,574.91,Various parts for Control Panel,Mike Johnson,Electrical,Overload,Increase inspection frequency
+EQP-108,2025-02-21,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,3.1,4761.57,Various parts for Control Panel,Lisa Park,Mechanical,Wear,Upgrade components
+EQP-108,2025-11-16,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Control Panel,Tom Wilson,User,Human Error,Increase inspection frequency
+EQP-108,2024-10-06,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Control Panel,Tom Wilson,External,Infrastructure,Implement condition monitoring
+EQP-109,2017-07-01,near-miss,Low,Temperature spike,Cooling system degradation,Low,1.4,229.93,Various parts for Injection Molder,Mike Johnson,Thermal,Performance,Improve maintenance procedures
+EQP-109,2020-09-13,near-miss,High,Pressure fluctuation,Valve sticking,High,9.0,3209.12,Various parts for Injection Molder,Mike Johnson,Hydraulic,Performance,Implement condition monitoring
+EQP-110,2020-11-12,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,2.9,4762.03,Various parts for Control Panel,Sarah Davis,Mechanical,Wear,Improve maintenance procedures
+EQP-110,2021-02-06,failure,High,Mechanical breakdown,Gear tooth failure due to fatigue,High,8.1,4635.97,Various parts for Control Panel,Sarah Davis,Mechanical,Fatigue,None required
+EQP-110,2022-11-09,failure,Critical,Hydraulic system failure,Seal rupture causing pressure loss,Critical,51.3,34854.08,Various parts for Control Panel,Lisa Park,Hydraulic,Component,Implement condition monitoring
+EQP-110,2024-12-07,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Control Panel,Lisa Park,External,Infrastructure,Upgrade components
+EQP-111,2020-08-10,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Packaging Machine,Sarah Davis,External,Infrastructure,Implement condition monitoring
+EQP-111,2024-06-14,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Packaging Machine,Sarah Davis,Mechanical,Contamination,Improve maintenance procedures
+EQP-111,2019-11-28,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Packaging Machine,Tom Wilson,User,Human Error,None required
+EQP-113,2023-08-24,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for CNC Machine,Lisa Park,Mechanical,Contamination,Upgrade components
+EQP-113,2023-09-10,failure,High,Valve failure,Actuator malfunction,High,18.0,6840.03,Various parts for CNC Machine,Tom Wilson,Mechanical,Component,Upgrade components
+EQP-114,2022-06-06,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Motor System,Mike Johnson,User,Human Error,Increase inspection frequency
+EQP-114,2025-04-05,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Motor System,Sarah Davis,User,Human Error,Improve maintenance procedures
+EQP-114,2026-01-06,failure,Low,Nozzle clogging,Material buildup in nozzle,Low,1.1,315.73,Various parts for Motor System,Tom Wilson,Mechanical,Contamination,Upgrade components
+EQP-115,2023-09-04,observation,Medium,Unusual noise detected,Normal operational wear,Medium,0.0,0.0,Various parts for Laser Cutter,Mike Johnson,Mechanical,Wear,Improve maintenance procedures
+EQP-115,2024-06-07,failure,Medium,Mechanical breakdown,Gear tooth failure due to fatigue,Medium,3.5,3021.58,Various parts for Laser Cutter,Mike Johnson,Mechanical,Fatigue,Upgrade components
+EQP-117,2024-11-19,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,2.4,3091.53,Various parts for Air Compressor,Lisa Park,Mechanical,Wear,Increase inspection frequency
+EQP-117,2025-05-05,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,6.4,2511.19,Various parts for Air Compressor,John Smith,Electrical,Performance,Improve maintenance procedures
+EQP-117,2025-05-07,near-miss,Low,Temperature spike,Cooling system degradation,Low,1.3,928.57,Various parts for Air Compressor,Tom Wilson,Thermal,Performance,Regular cleaning
+EQP-118,2025-09-14,near-miss,Low,Abnormal vibration detected,Early bearing wear,Low,0.3,228.22,Various parts for Air Compressor,Mike Johnson,Mechanical,Wear,Regular cleaning
+EQP-118,2024-02-18,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Air Compressor,Mike Johnson,Mechanical,Environmental,Regular cleaning
+EQP-118,2025-10-16,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,2.3,603.95,Various parts for Air Compressor,Sarah Davis,Thermal,Performance,Regular cleaning
+EQP-118,2023-11-29,event,Low,Scheduled maintenance completed,Preventive maintenance,Low,0.0,0.0,Various parts for Air Compressor,John Smith,Maintenance,Scheduled,Implement condition monitoring
+EQP-119,2022-04-23,failure,Medium,Nozzle clogging,Material buildup in nozzle,Medium,6.4,874.63,Various parts for Conveyor System,Mike Johnson,Mechanical,Contamination,None required
+EQP-119,2017-11-25,failure,Low,Valve failure,Actuator malfunction,Low,0.6,247.4,Various parts for Conveyor System,Mike Johnson,Mechanical,Component,Improve maintenance procedures
+EQP-119,2023-03-09,failure,Medium,Electrical control failure,PCB malfunction due to power surge,Medium,1.2,3485.97,Various parts for Conveyor System,Mike Johnson,Electrical,Component,Improve maintenance procedures
+EQP-120,2024-09-07,near-miss,High,Calibration drift,Sensor aging,High,14.8,9680.8,Various parts for Generator,Tom Wilson,Sensor,Performance,Regular cleaning
+EQP-120,2025-08-06,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,7.4,2667.43,Various parts for Generator,Sarah Davis,Hydraulic,Performance,Implement condition monitoring
+EQP-120,2025-08-20,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,3.1,500.42,Various parts for Generator,Sarah Davis,Thermal,Performance,Upgrade components
+EQP-121,2024-08-13,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,7.6,2646.8,Various parts for Assembly Line,John Smith,Electrical,Performance,Improve maintenance procedures
+EQP-121,2022-08-22,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Assembly Line,Lisa Park,Mechanical,Contamination,Improve maintenance procedures
+EQP-122,2022-07-18,failure,Medium,Valve failure,Actuator malfunction,Medium,6.8,1492.67,Various parts for Valve System,John Smith,Mechanical,Component,Improve maintenance procedures
+EQP-122,2022-06-06,near-miss,Low,Noise level increase,Gear meshing issues,Low,1.6,684.64,Various parts for Valve System,Mike Johnson,Mechanical,Wear,Regular cleaning
+EQP-122,2025-09-15,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Valve System,Tom Wilson,Mechanical,Wear,None required
+EQP-123,2025-02-19,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for PLC Control System,Lisa Park,Thermal,Environmental,Implement condition monitoring
+EQP-123,2024-11-23,event,Medium,Scheduled maintenance completed,Preventive maintenance,Medium,0.0,0.0,Various parts for PLC Control System,Sarah Davis,Maintenance,Scheduled,Implement condition monitoring
+EQP-123,2024-10-18,failure,High,Valve failure,Actuator malfunction,High,10.2,12393.01,Various parts for PLC Control System,Mike Johnson,Mechanical,Component,Improve maintenance procedures
+EQP-124,2019-10-19,near-miss,Low,Temperature spike,Cooling system degradation,Low,0.1,775.65,Various parts for Cleaning System,John Smith,Thermal,Performance,None required
+EQP-124,2024-09-18,failure,Low,Mechanical breakdown,Gear tooth failure due to fatigue,Low,1.6,828.25,Various parts for Cleaning System,John Smith,Mechanical,Fatigue,Regular cleaning
+EQP-124,2022-03-27,near-miss,Low,Temperature spike,Cooling system degradation,Low,1.5,33.51,Various parts for Cleaning System,Tom Wilson,Thermal,Performance,Regular cleaning
+EQP-124,2020-06-30,near-miss,Low,Power consumption increase,Motor efficiency drop,Low,0.8,961.21,Various parts for Cleaning System,Mike Johnson,Electrical,Performance,Increase inspection frequency
+EQP-124,2019-12-01,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Cleaning System,Sarah Davis,Mechanical,Wear,Upgrade components
+EQP-126,2024-11-19,failure,Critical,Valve failure,Actuator malfunction,Critical,28.8,12531.22,Various parts for Injection Molder,Mike Johnson,Mechanical,Component,None required
+EQP-126,2018-10-02,near-miss,Medium,Abnormal vibration detected,Early bearing wear,Medium,5.1,3608.38,Various parts for Injection Molder,Lisa Park,Mechanical,Wear,Increase inspection frequency
+EQP-126,2021-07-29,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Injection Molder,John Smith,Mechanical,Environmental,Implement condition monitoring
+EQP-126,2021-05-25,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Injection Molder,Lisa Park,Mechanical,Wear,Regular cleaning
+EQP-126,2025-11-23,near-miss,Low,Calibration drift,Sensor aging,Low,0.4,689.25,Various parts for Injection Molder,Mike Johnson,Sensor,Performance,Regular cleaning
+EQP-126,2018-12-02,failure,Critical,Compressor failure,Motor windings burnout,Critical,43.8,29423.03,Various parts for Injection Molder,Tom Wilson,Electrical,Overload,Increase inspection frequency
+EQP-127,2024-12-18,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,2.9,4241.07,Various parts for Filter System,Lisa Park,Electrical,Performance,Increase inspection frequency
+EQP-127,2024-08-19,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,4.8,2543.36,Various parts for Filter System,Lisa Park,Hydraulic,Performance,Improve maintenance procedures
+EQP-127,2024-12-16,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Filter System,John Smith,Thermal,Environmental,Regular cleaning
+EQP-127,2025-12-13,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Filter System,Lisa Park,User,Human Error,Upgrade components
+EQP-128,2024-03-08,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Power Supply,Sarah Davis,Mechanical,Contamination,Increase inspection frequency
+EQP-128,2022-01-23,failure,High,Hydraulic system failure,Seal rupture causing pressure loss,High,4.6,10342.77,Various parts for Power Supply,Tom Wilson,Hydraulic,Component,Regular cleaning
+EQP-129,2024-02-18,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Testing Equipment,John Smith,Mechanical,Wear,Implement condition monitoring
+EQP-129,2022-05-10,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Testing Equipment,Mike Johnson,Mechanical,Wear,None required
+EQP-129,2025-05-09,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Testing Equipment,Lisa Park,External,Infrastructure,Upgrade components
+EQP-130,2024-11-15,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Power Supply,John Smith,Mechanical,Wear,Implement condition monitoring
+EQP-130,2025-11-01,failure,High,Sensor failure,Calibration drift beyond tolerance,High,14.5,5233.92,Various parts for Power Supply,Sarah Davis,Sensor,Aging,None required
+EQP-130,2025-11-13,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Power Supply,Tom Wilson,User,Human Error,Implement condition monitoring
+EQP-130,2025-01-19,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Power Supply,Lisa Park,Mechanical,Contamination,Improve maintenance procedures
+EQP-131,2022-12-11,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Power Supply,Mike Johnson,Thermal,Environmental,None required
+EQP-131,2022-07-11,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Power Supply,Tom Wilson,Mechanical,Contamination,Improve maintenance procedures
+EQP-132,2024-02-01,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Control Panel,Mike Johnson,Mechanical,Contamination,Implement condition monitoring
+EQP-132,2024-12-04,event,Medium,Power outage,External power failure,Medium,0.0,0.0,Various parts for Control Panel,Mike Johnson,External,Infrastructure,None required
+EQP-132,2025-07-08,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Control Panel,Sarah Davis,Performance,Aging,Increase inspection frequency
+EQP-133,2020-07-08,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for Quality Control Scanner,Tom Wilson,Thermal,Environmental,None required
+EQP-133,2018-11-03,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Quality Control Scanner,Lisa Park,Mechanical,Environmental,Implement condition monitoring
+EQP-134,2024-11-21,near-miss,Low,Noise level increase,Gear meshing issues,Low,0.8,780.12,Various parts for Industrial Robot,Mike Johnson,Mechanical,Wear,Upgrade components
+EQP-134,2022-07-23,near-miss,Low,Temperature spike,Cooling system degradation,Low,1.5,849.48,Various parts for Industrial Robot,John Smith,Thermal,Performance,Regular cleaning
+EQP-134,2024-10-11,near-miss,Medium,Abnormal vibration detected,Early bearing wear,Medium,3.2,3042.11,Various parts for Industrial Robot,Mike Johnson,Mechanical,Wear,None required
+EQP-134,2025-07-07,failure,Critical,Valve failure,Actuator malfunction,Critical,70.1,38877.81,Various parts for Industrial Robot,Lisa Park,Mechanical,Component,None required
+EQP-136,2025-08-19,failure,High,Electrical control failure,PCB malfunction due to power surge,High,10.7,8186.11,Various parts for Cooling Tower,John Smith,Electrical,Component,None required
+EQP-137,2022-06-24,failure,Medium,Electrical control failure,PCB malfunction due to power surge,Medium,6.3,2664.15,Various parts for PLC Control System,Sarah Davis,Electrical,Component,Improve maintenance procedures
+EQP-137,2023-12-20,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for PLC Control System,Sarah Davis,Mechanical,Contamination,Implement condition monitoring
+EQP-137,2022-07-09,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for PLC Control System,Tom Wilson,Mechanical,Contamination,Upgrade components
+EQP-138,2022-05-11,near-miss,Medium,Abnormal vibration detected,Early bearing wear,Medium,6.4,1261.65,Various parts for Welding Robot,Mike Johnson,Mechanical,Wear,None required
+EQP-138,2025-03-07,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Welding Robot,John Smith,Performance,Aging,Implement condition monitoring
+EQP-139,2022-03-04,failure,Medium,Electrical control failure,PCB malfunction due to power surge,Medium,7.1,4190.6,Various parts for Welding Robot,John Smith,Electrical,Component,Upgrade components
+EQP-139,2025-10-03,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Welding Robot,Lisa Park,Mechanical,Environmental,Increase inspection frequency
+EQP-139,2023-01-04,near-miss,Low,Noise level increase,Gear meshing issues,Low,1.0,729.92,Various parts for Welding Robot,Sarah Davis,Mechanical,Wear,Regular cleaning
+EQP-139,2025-10-14,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Welding Robot,John Smith,User,Human Error,Upgrade components
+EQP-139,2022-12-29,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Welding Robot,John Smith,Mechanical,Wear,Improve maintenance procedures
+EQP-140,2024-09-07,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Packaging Machine,Tom Wilson,Thermal,Environmental,Increase inspection frequency
+EQP-140,2024-12-28,near-miss,Low,Pressure fluctuation,Valve sticking,Low,1.0,597.11,Various parts for Packaging Machine,John Smith,Hydraulic,Performance,Increase inspection frequency
+EQP-140,2024-06-25,near-miss,Medium,Calibration drift,Sensor aging,Medium,1.2,1613.26,Various parts for Packaging Machine,Lisa Park,Sensor,Performance,Upgrade components
+EQP-140,2024-11-10,near-miss,Low,Abnormal vibration detected,Early bearing wear,Low,0.7,351.91,Various parts for Packaging Machine,Mike Johnson,Mechanical,Wear,Increase inspection frequency
+EQP-140,2025-05-01,failure,Critical,Mechanical breakdown,Gear tooth failure due to fatigue,Critical,64.2,45068.09,Various parts for Packaging Machine,John Smith,Mechanical,Fatigue,None required
+EQP-141,2024-11-20,failure,Low,Electrical control failure,PCB malfunction due to power surge,Low,0.2,382.21,Various parts for Cooling Tower,Lisa Park,Electrical,Component,Regular cleaning
+EQP-141,2024-11-22,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,7.8,4593.81,Various parts for Cooling Tower,Mike Johnson,Electrical,Performance,Improve maintenance procedures
+EQP-142,2024-04-29,failure,Critical,Nozzle clogging,Material buildup in nozzle,Critical,51.8,14103.96,Various parts for Mixing Tank,Sarah Davis,Mechanical,Contamination,Upgrade components
+EQP-142,2025-11-21,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Mixing Tank,Sarah Davis,Performance,Aging,Regular cleaning
+EQP-142,2025-07-17,event,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Mixing Tank,Sarah Davis,User,Human Error,Upgrade components
+EQP-142,2024-05-14,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Mixing Tank,Mike Johnson,Mechanical,Environmental,Increase inspection frequency
+EQP-143,2019-08-01,failure,Critical,Spindle failure,Bearing overheating,Critical,47.5,32252.2,Various parts for Testing Equipment,Lisa Park,Mechanical,Thermal,Increase inspection frequency
+EQP-143,2024-02-29,failure,Medium,Pump failure,Impeller damage from cavitation,Medium,1.6,4009.22,Various parts for Testing Equipment,Sarah Davis,Mechanical,Cavitation,None required
+EQP-143,2024-04-03,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,7.0,2711.51,Various parts for Testing Equipment,Sarah Davis,Thermal,Performance,Increase inspection frequency
+EQP-143,2019-08-23,failure,High,Motor bearing failure,Bearing seizure due to lubrication failure,High,22.5,14352.57,Various parts for Testing Equipment,Sarah Davis,Mechanical,Wear,Regular cleaning
+EQP-143,2025-01-01,event,Low,Scheduled maintenance completed,Preventive maintenance,Low,0.0,0.0,Various parts for Testing Equipment,Tom Wilson,Maintenance,Scheduled,None required
+EQP-143,2022-12-20,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Testing Equipment,Lisa Park,Performance,Aging,Regular cleaning
+EQP-144,2022-04-19,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Industrial Robot,John Smith,User,Human Error,None required
+EQP-144,2019-04-04,near-miss,Low,Abnormal vibration detected,Early bearing wear,Low,1.8,245.72,Various parts for Industrial Robot,Lisa Park,Mechanical,Wear,Improve maintenance procedures
+EQP-144,2018-06-21,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Industrial Robot,Tom Wilson,User,Human Error,Improve maintenance procedures
+EQP-144,2021-06-12,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Industrial Robot,John Smith,Performance,Aging,Regular cleaning
+EQP-144,2023-10-30,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Industrial Robot,John Smith,User,Human Error,Increase inspection frequency
+EQP-144,2024-08-05,event,Low,Scheduled maintenance completed,Preventive maintenance,Low,0.0,0.0,Various parts for Industrial Robot,John Smith,Maintenance,Scheduled,Increase inspection frequency
+EQP-145,2025-01-14,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for Assembly Line,Sarah Davis,Thermal,Environmental,Regular cleaning
+EQP-145,2024-10-26,failure,Medium,Pump failure,Impeller damage from cavitation,Medium,1.6,3682.76,Various parts for Assembly Line,Lisa Park,Mechanical,Cavitation,None required
+EQP-145,2024-12-02,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,7.4,3044.71,Various parts for Assembly Line,Sarah Davis,Thermal,Performance,Increase inspection frequency
+EQP-146,2021-09-09,failure,Medium,Valve failure,Actuator malfunction,Medium,3.2,3785.73,Various parts for Generator,Tom Wilson,Mechanical,Component,Upgrade components
+EQP-146,2022-02-04,failure,Critical,Sensor failure,Calibration drift beyond tolerance,Critical,8.2,39442.81,Various parts for Generator,John Smith,Sensor,Aging,Improve maintenance procedures
+EQP-146,2025-08-25,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Generator,Sarah Davis,Mechanical,Wear,None required
+EQP-146,2025-05-27,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,5.2,1601.21,Various parts for Generator,Lisa Park,Mechanical,Wear,Upgrade components
+EQP-146,2022-05-25,failure,Critical,Pump failure,Impeller damage from cavitation,Critical,10.4,43422.32,Various parts for Generator,Lisa Park,Mechanical,Cavitation,None required
+EQP-146,2023-06-01,near-miss,High,Abnormal vibration detected,Early bearing wear,High,12.3,4317.23,Various parts for Generator,Mike Johnson,Mechanical,Wear,None required
+EQP-147,2024-11-09,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Assembly Line,Lisa Park,Mechanical,Contamination,Upgrade components
+EQP-147,2017-07-03,failure,High,Pump failure,Impeller damage from cavitation,High,22.0,12663.44,Various parts for Assembly Line,Tom Wilson,Mechanical,Cavitation,None required
+EQP-147,2017-10-30,failure,Critical,Mechanical breakdown,Gear tooth failure due to fatigue,Critical,29.1,23619.11,Various parts for Assembly Line,Sarah Davis,Mechanical,Fatigue,Regular cleaning
+EQP-147,2019-06-13,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Assembly Line,John Smith,User,Human Error,Improve maintenance procedures
+EQP-147,2025-03-22,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Assembly Line,Mike Johnson,User,Human Error,Upgrade components
+EQP-148,2024-04-03,event,Medium,Scheduled maintenance completed,Preventive maintenance,Medium,0.0,0.0,Various parts for Cleaning System,Tom Wilson,Maintenance,Scheduled,Improve maintenance procedures
+EQP-148,2025-07-24,failure,Medium,Mechanical breakdown,Gear tooth failure due to fatigue,Medium,7.9,507.11,Various parts for Cleaning System,John Smith,Mechanical,Fatigue,Improve maintenance procedures
+EQP-148,2024-07-15,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Cleaning System,Tom Wilson,Performance,Aging,Implement condition monitoring
+EQP-148,2022-11-26,near-miss,Low,Temperature spike,Cooling system degradation,Low,0.0,201.19,Various parts for Cleaning System,Mike Johnson,Thermal,Performance,Upgrade components
+EQP-149,2018-04-07,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,6.4,1012.27,Various parts for PLC Control System,Mike Johnson,Hydraulic,Performance,Upgrade components
+EQP-149,2021-12-12,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for PLC Control System,Mike Johnson,Mechanical,Wear,Regular cleaning
+EQP-149,2022-11-17,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for PLC Control System,Tom Wilson,User,Human Error,None required
+EQP-149,2021-04-06,near-miss,Low,Calibration drift,Sensor aging,Low,0.1,521.07,Various parts for PLC Control System,Lisa Park,Sensor,Performance,Regular cleaning
+EQP-149,2025-02-09,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,5.0,1992.74,Various parts for PLC Control System,Mike Johnson,Thermal,Performance,Implement condition monitoring
+EQP-149,2019-03-07,failure,Critical,Valve failure,Actuator malfunction,Critical,48.1,42908.26,Various parts for PLC Control System,Lisa Park,Mechanical,Component,None required
+EQP-150,2022-03-29,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Generator,John Smith,Thermal,Environmental,Upgrade components
+EQP-150,2023-07-06,failure,Low,Pump failure,Impeller damage from cavitation,Low,0.9,950.73,Various parts for Generator,Sarah Davis,Mechanical,Cavitation,None required
+EQP-150,2022-11-20,failure,High,Motor bearing failure,Bearing seizure due to lubrication failure,High,19.6,13873.6,Various parts for Generator,Tom Wilson,Mechanical,Wear,None required
+EQP-152,2023-10-05,event,Medium,Power outage,External power failure,Medium,0.0,0.0,Various parts for Motor System,Lisa Park,External,Infrastructure,Upgrade components
+EQP-152,2025-05-27,near-miss,Low,Abnormal vibration detected,Early bearing wear,Low,1.6,938.02,Various parts for Motor System,Sarah Davis,Mechanical,Wear,Increase inspection frequency
+EQP-152,2025-02-11,failure,High,Nozzle clogging,Material buildup in nozzle,High,6.3,6042.76,Various parts for Motor System,John Smith,Mechanical,Contamination,Regular cleaning
+EQP-152,2025-10-22,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Motor System,Mike Johnson,Mechanical,Environmental,Implement condition monitoring
+EQP-152,2024-04-16,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Motor System,Mike Johnson,Performance,Aging,None required
+EQP-152,2022-11-04,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Motor System,John Smith,Thermal,Environmental,None required
+EQP-153,2025-09-08,failure,Medium,Nozzle clogging,Material buildup in nozzle,Medium,3.2,1137.01,Various parts for Cooling Tower,Mike Johnson,Mechanical,Contamination,None required
+EQP-153,2024-12-06,failure,High,Pump failure,Impeller damage from cavitation,High,14.8,2659.44,Various parts for Cooling Tower,John Smith,Mechanical,Cavitation,Improve maintenance procedures
+EQP-153,2024-05-21,failure,Critical,Valve failure,Actuator malfunction,Critical,33.1,36710.49,Various parts for Cooling Tower,Lisa Park,Mechanical,Component,Regular cleaning
+EQP-153,2025-06-30,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Cooling Tower,Lisa Park,Performance,Aging,Implement condition monitoring
+EQP-154,2023-08-21,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for PLC Control System,Tom Wilson,User,Human Error,Improve maintenance procedures
+EQP-154,2021-01-05,event,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for PLC Control System,Sarah Davis,User,Human Error,Regular cleaning
+EQP-154,2025-11-15,near-miss,Low,Pressure fluctuation,Valve sticking,Low,0.9,30.26,Various parts for PLC Control System,Tom Wilson,Hydraulic,Performance,Implement condition monitoring
+EQP-154,2022-05-10,near-miss,Low,Pressure fluctuation,Valve sticking,Low,1.5,604.44,Various parts for PLC Control System,Sarah Davis,Hydraulic,Performance,None required
+EQP-154,2019-07-27,near-miss,Low,Abnormal vibration detected,Early bearing wear,Low,0.7,649.45,Various parts for PLC Control System,Mike Johnson,Mechanical,Wear,None required
+EQP-154,2023-08-02,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,2.7,1215.59,Various parts for PLC Control System,Tom Wilson,Mechanical,Wear,Improve maintenance procedures
+EQP-156,2022-02-26,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Filter System,Sarah Davis,Mechanical,Environmental,Increase inspection frequency
+EQP-156,2024-09-14,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Filter System,Lisa Park,User,Human Error,None required
+EQP-157,2024-09-12,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Cleaning System,Lisa Park,Performance,Aging,Implement condition monitoring
+EQP-157,2024-12-31,near-miss,Medium,Abnormal vibration detected,Early bearing wear,Medium,1.6,4176.65,Various parts for Cleaning System,Lisa Park,Mechanical,Wear,Regular cleaning
+EQP-157,2022-11-16,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Cleaning System,Lisa Park,Mechanical,Environmental,Improve maintenance procedures
+EQP-158,2024-04-16,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for HVAC System,Tom Wilson,Mechanical,Contamination,Regular cleaning
+EQP-159,2021-09-10,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Industrial Robot,Mike Johnson,Mechanical,Contamination,Implement condition monitoring
+EQP-159,2023-04-07,event,Low,Scheduled maintenance completed,Preventive maintenance,Low,0.0,0.0,Various parts for Industrial Robot,Mike Johnson,Maintenance,Scheduled,Implement condition monitoring
+EQP-160,2025-03-11,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Industrial Robot,Tom Wilson,User,Human Error,Improve maintenance procedures
+EQP-160,2025-05-01,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,4.3,1347.02,Various parts for Industrial Robot,Tom Wilson,Thermal,Performance,Upgrade components
+EQP-160,2025-12-22,near-miss,Medium,Calibration drift,Sensor aging,Medium,1.9,552.21,Various parts for Industrial Robot,John Smith,Sensor,Performance,Increase inspection frequency
+EQP-160,2025-10-22,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Industrial Robot,Tom Wilson,Performance,Aging,Improve maintenance procedures
+EQP-160,2025-11-25,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Industrial Robot,Lisa Park,Mechanical,Contamination,Improve maintenance procedures
+EQP-160,2025-05-02,near-miss,High,Noise level increase,Gear meshing issues,High,4.1,8476.04,Various parts for Industrial Robot,Sarah Davis,Mechanical,Wear,Regular cleaning
+EQP-161,2020-04-28,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,1.2,670.39,Various parts for CNC Machine,Tom Wilson,Hydraulic,Performance,Regular cleaning
+EQP-161,2021-06-09,failure,High,Hydraulic system failure,Seal rupture causing pressure loss,High,6.8,11506.81,Various parts for CNC Machine,Mike Johnson,Hydraulic,Component,Improve maintenance procedures
+EQP-161,2023-02-07,failure,Low,Hydraulic system failure,Seal rupture causing pressure loss,Low,0.5,630.66,Various parts for CNC Machine,John Smith,Hydraulic,Component,Regular cleaning
+EQP-161,2024-05-30,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,1.4,2045.96,Various parts for CNC Machine,John Smith,Mechanical,Wear,Improve maintenance procedures
+EQP-162,2022-09-15,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Air Compressor,Mike Johnson,External,Infrastructure,Upgrade components
+EQP-162,2018-11-02,failure,Low,Mechanical breakdown,Gear tooth failure due to fatigue,Low,1.5,563.71,Various parts for Air Compressor,John Smith,Mechanical,Fatigue,Regular cleaning
+EQP-162,2022-04-07,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Air Compressor,Lisa Park,User,Human Error,Implement condition monitoring
+EQP-163,2023-05-20,failure,Medium,Mechanical breakdown,Gear tooth failure due to fatigue,Medium,2.8,3271.09,Various parts for CNC Machine,Mike Johnson,Mechanical,Fatigue,Upgrade components
+EQP-163,2018-02-08,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for CNC Machine,Mike Johnson,Mechanical,Contamination,Increase inspection frequency
+EQP-164,2025-10-30,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for Cleaning System,John Smith,Mechanical,Contamination,Increase inspection frequency
+EQP-164,2023-09-25,event,Medium,Power outage,External power failure,Medium,0.0,0.0,Various parts for Cleaning System,Tom Wilson,External,Infrastructure,Increase inspection frequency
+EQP-165,2024-03-05,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Motor System,Mike Johnson,Mechanical,Contamination,Implement condition monitoring
+EQP-165,2019-10-31,failure,High,Mechanical breakdown,Gear tooth failure due to fatigue,High,13.5,14327.27,Various parts for Motor System,Lisa Park,Mechanical,Fatigue,Increase inspection frequency
+EQP-165,2023-07-02,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for Motor System,John Smith,Thermal,Environmental,Upgrade components
+EQP-165,2024-04-10,near-miss,Medium,Noise level increase,Gear meshing issues,Medium,5.8,684.58,Various parts for Motor System,Lisa Park,Mechanical,Wear,Regular cleaning
+EQP-165,2023-03-18,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Motor System,Mike Johnson,User,Human Error,Implement condition monitoring
+EQP-166,2024-08-05,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Testing Equipment,Lisa Park,User,Human Error,Increase inspection frequency
+EQP-166,2023-11-03,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,3.2,547.6,Various parts for Testing Equipment,John Smith,Thermal,Performance,Implement condition monitoring
+EQP-168,2023-11-16,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,2.5,1774.84,Various parts for Testing Equipment,Sarah Davis,Hydraulic,Performance,Implement condition monitoring
+EQP-168,2023-09-01,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Testing Equipment,Lisa Park,Mechanical,Contamination,Regular cleaning
+EQP-168,2023-12-10,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Testing Equipment,Lisa Park,Mechanical,Contamination,Increase inspection frequency
+EQP-170,2022-12-09,failure,High,Hydraulic system failure,Seal rupture causing pressure loss,High,16.8,13995.04,Various parts for Power Supply,Mike Johnson,Hydraulic,Component,Improve maintenance procedures
+EQP-170,2025-10-14,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Power Supply,Mike Johnson,External,Infrastructure,Implement condition monitoring
+EQP-170,2024-01-19,near-miss,Low,Pressure fluctuation,Valve sticking,Low,1.9,264.66,Various parts for Power Supply,Tom Wilson,Hydraulic,Performance,Implement condition monitoring
+EQP-170,2024-08-30,event,Medium,Power outage,External power failure,Medium,0.0,0.0,Various parts for Power Supply,Sarah Davis,External,Infrastructure,None required
+EQP-170,2024-04-28,failure,Medium,Compressor failure,Motor windings burnout,Medium,6.0,964.79,Various parts for Power Supply,John Smith,Electrical,Overload,Implement condition monitoring
+EQP-171,2024-09-15,failure,High,Compressor failure,Motor windings burnout,High,7.0,10324.36,Various parts for Filter System,John Smith,Electrical,Overload,Regular cleaning
+EQP-171,2022-10-25,failure,Medium,Valve failure,Actuator malfunction,Medium,5.0,2819.22,Various parts for Filter System,Tom Wilson,Mechanical,Component,Improve maintenance procedures
+EQP-171,2023-01-27,near-miss,Low,Abnormal vibration detected,Early bearing wear,Low,1.1,3.31,Various parts for Filter System,Tom Wilson,Mechanical,Wear,Implement condition monitoring
+EQP-171,2023-10-22,near-miss,Low,Pressure fluctuation,Valve sticking,Low,1.4,400.61,Various parts for Filter System,John Smith,Hydraulic,Performance,Upgrade components
+EQP-172,2024-01-11,failure,High,Mechanical breakdown,Gear tooth failure due to fatigue,High,17.0,4296.04,Various parts for Testing Equipment,John Smith,Mechanical,Fatigue,Improve maintenance procedures
+EQP-172,2025-10-29,failure,Medium,Hydraulic system failure,Seal rupture causing pressure loss,Medium,5.4,2116.68,Various parts for Testing Equipment,John Smith,Hydraulic,Component,Regular cleaning
+EQP-172,2024-07-29,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Testing Equipment,Sarah Davis,Performance,Aging,Improve maintenance procedures
+EQP-172,2024-04-20,failure,Medium,Mechanical breakdown,Gear tooth failure due to fatigue,Medium,4.5,4842.29,Various parts for Testing Equipment,Tom Wilson,Mechanical,Fatigue,Implement condition monitoring
+EQP-174,2024-09-18,near-miss,Low,Power consumption increase,Motor efficiency drop,Low,0.2,807.1,Various parts for Assembly Line,Lisa Park,Electrical,Performance,Improve maintenance procedures
+EQP-174,2025-12-15,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Assembly Line,John Smith,Performance,Aging,Implement condition monitoring
+EQP-175,2019-03-04,near-miss,High,Noise level increase,Gear meshing issues,High,4.9,11116.86,Various parts for Filter System,Sarah Davis,Mechanical,Wear,Implement condition monitoring
+EQP-175,2019-07-08,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Filter System,Lisa Park,Mechanical,Wear,Implement condition monitoring
+EQP-175,2018-10-11,failure,Medium,Spindle failure,Bearing overheating,Medium,2.5,4120.04,Various parts for Filter System,Tom Wilson,Mechanical,Thermal,Upgrade components
+EQP-175,2025-11-10,observation,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Filter System,Sarah Davis,User,Human Error,Implement condition monitoring
+EQP-175,2024-03-27,failure,Critical,Mechanical breakdown,Gear tooth failure due to fatigue,Critical,17.0,23681.94,Various parts for Filter System,Mike Johnson,Mechanical,Fatigue,None required
+EQP-176,2025-05-03,failure,Medium,Electrical control failure,PCB malfunction due to power surge,Medium,1.7,4313.15,Various parts for Pump System,Lisa Park,Electrical,Component,Improve maintenance procedures
+EQP-177,2019-04-08,failure,High,Motor bearing failure,Bearing seizure due to lubrication failure,High,4.1,14039.78,Various parts for CNC Machine,Lisa Park,Mechanical,Wear,Upgrade components
+EQP-177,2022-03-01,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for CNC Machine,Mike Johnson,Mechanical,Environmental,None required
+EQP-177,2022-07-19,near-miss,Low,Noise level increase,Gear meshing issues,Low,1.4,596.27,Various parts for CNC Machine,Tom Wilson,Mechanical,Wear,None required
+EQP-177,2018-06-26,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for CNC Machine,Sarah Davis,Thermal,Environmental,Implement condition monitoring
+EQP-177,2023-06-11,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for CNC Machine,Sarah Davis,User,Human Error,Upgrade components
+EQP-177,2018-02-03,failure,Medium,Compressor failure,Motor windings burnout,Medium,4.5,1218.92,Various parts for CNC Machine,John Smith,Electrical,Overload,Implement condition monitoring
+EQP-178,2024-05-09,failure,High,Pump failure,Impeller damage from cavitation,High,16.3,13571.03,Various parts for PLC Control System,Tom Wilson,Mechanical,Cavitation,Implement condition monitoring
+EQP-178,2022-11-24,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for PLC Control System,Lisa Park,Performance,Aging,Implement condition monitoring
+EQP-178,2022-09-17,observation,Low,Printer got stuck,nozzle_clogging_incidents,Low,0.0,0.0,Various parts for PLC Control System,Mike Johnson,Mechanical,Contamination,Increase inspection frequency
+EQP-178,2022-12-06,near-miss,High,Calibration drift,Sensor aging,High,12.3,4599.43,Various parts for PLC Control System,Sarah Davis,Sensor,Performance,Implement condition monitoring
+EQP-178,2024-12-14,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for PLC Control System,Tom Wilson,Mechanical,Environmental,Increase inspection frequency
+EQP-179,2024-10-19,failure,Medium,Pump failure,Impeller damage from cavitation,Medium,7.8,1409.95,Various parts for Power Supply,Sarah Davis,Mechanical,Cavitation,Implement condition monitoring
+EQP-179,2025-11-23,failure,Critical,Compressor failure,Motor windings burnout,Critical,37.3,12704.06,Various parts for Power Supply,Mike Johnson,Electrical,Overload,Increase inspection frequency
+EQP-179,2024-05-12,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Power Supply,Lisa Park,User,Human Error,None required
+EQP-180,2019-09-09,failure,Low,Compressor failure,Motor windings burnout,Low,1.7,216.44,Various parts for Industrial Robot,Tom Wilson,Electrical,Overload,Improve maintenance procedures
+EQP-180,2020-03-30,failure,High,Sensor failure,Calibration drift beyond tolerance,High,9.0,7645.23,Various parts for Industrial Robot,Sarah Davis,Sensor,Aging,None required
+EQP-180,2018-10-14,event,Low,Power outage,External power failure,Low,0.0,0.0,Various parts for Industrial Robot,Tom Wilson,External,Infrastructure,Regular cleaning
+EQP-180,2025-09-25,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,4.4,4091.08,Various parts for Industrial Robot,John Smith,Electrical,Performance,Improve maintenance procedures
+EQP-180,2022-09-01,failure,Medium,Motor bearing failure,Bearing seizure due to lubrication failure,Medium,5.9,2329.78,Various parts for Industrial Robot,Sarah Davis,Mechanical,Wear,Increase inspection frequency
+EQP-180,2021-02-18,failure,Medium,Hydraulic system failure,Seal rupture causing pressure loss,Medium,1.1,3510.66,Various parts for Industrial Robot,Sarah Davis,Hydraulic,Component,Regular cleaning
+EQP-181,2024-12-12,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Material Handler,Tom Wilson,Mechanical,Environmental,Increase inspection frequency
+EQP-181,2023-10-29,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Material Handler,Mike Johnson,Mechanical,Wear,None required
+EQP-181,2021-12-06,failure,Medium,Spindle failure,Bearing overheating,Medium,4.8,4075.15,Various parts for Material Handler,John Smith,Mechanical,Thermal,None required
+EQP-182,2024-06-24,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Cooling Tower,Tom Wilson,User,Human Error,Upgrade components
+EQP-182,2021-06-13,observation,Medium,Minor performance drop,Efficiency degradation,Medium,0.0,0.0,Various parts for Cooling Tower,Lisa Park,Performance,Aging,Regular cleaning
+EQP-183,2020-07-18,failure,High,Nozzle clogging,Material buildup in nozzle,High,6.3,8220.42,Various parts for Filter System,Lisa Park,Mechanical,Contamination,Regular cleaning
+EQP-183,2020-08-08,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Filter System,Tom Wilson,Thermal,Environmental,Upgrade components
+EQP-183,2018-11-11,failure,High,Compressor failure,Motor windings burnout,High,14.0,12784.28,Various parts for Filter System,Tom Wilson,Electrical,Overload,Regular cleaning
+EQP-183,2024-03-19,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Filter System,John Smith,Thermal,Environmental,Increase inspection frequency
+EQP-183,2023-05-21,failure,High,Electrical control failure,PCB malfunction due to power surge,High,9.8,14436.15,Various parts for Filter System,John Smith,Electrical,Component,Increase inspection frequency
+EQP-183,2021-05-06,failure,Critical,Electrical control failure,PCB malfunction due to power surge,Critical,64.0,28430.94,Various parts for Filter System,John Smith,Electrical,Component,Upgrade components
+EQP-184,2025-08-14,near-miss,High,Pressure fluctuation,Valve sticking,High,12.4,11590.22,Various parts for Mixing Tank,John Smith,Hydraulic,Performance,Upgrade components
+EQP-184,2024-03-27,failure,Low,Sensor failure,Calibration drift beyond tolerance,Low,1.7,519.62,Various parts for Mixing Tank,Mike Johnson,Sensor,Aging,Improve maintenance procedures
+EQP-184,2025-04-30,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,4.4,3496.35,Various parts for Mixing Tank,Lisa Park,Hydraulic,Performance,None required
+EQP-185,2023-01-27,near-miss,High,Pressure fluctuation,Valve sticking,High,7.4,5380.1,Various parts for Mixing Tank,Tom Wilson,Hydraulic,Performance,Upgrade components
+EQP-185,2021-03-03,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for Mixing Tank,Lisa Park,Thermal,Environmental,Increase inspection frequency
+EQP-185,2025-12-02,near-miss,High,Temperature spike,Cooling system degradation,High,20.8,11007.17,Various parts for Mixing Tank,Sarah Davis,Thermal,Performance,Increase inspection frequency
+EQP-186,2023-08-05,failure,High,Electrical control failure,PCB malfunction due to power surge,High,12.8,6805.74,Various parts for Cleaning System,Sarah Davis,Electrical,Component,None required
+EQP-187,2022-03-25,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Injection Molder,Sarah Davis,Performance,Aging,None required
+EQP-187,2023-09-22,failure,Critical,Compressor failure,Motor windings burnout,Critical,57.2,47650.51,Various parts for Injection Molder,Mike Johnson,Electrical,Overload,Increase inspection frequency
+EQP-187,2022-01-21,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Injection Molder,Tom Wilson,User,Human Error,Upgrade components
+EQP-187,2025-04-01,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Injection Molder,John Smith,User,Human Error,Regular cleaning
+EQP-187,2024-09-19,event,Medium,Printer Not working,Printer Switch Off,Medium,0.0,0.0,Various parts for Injection Molder,Lisa Park,User,Human Error,Increase inspection frequency
+EQP-188,2021-09-24,failure,Critical,Sensor failure,Calibration drift beyond tolerance,Critical,45.3,14996.47,Various parts for Generator,Mike Johnson,Sensor,Aging,Increase inspection frequency
+EQP-188,2017-12-23,failure,Low,Hydraulic system failure,Seal rupture causing pressure loss,Low,2.0,394.42,Various parts for Generator,Tom Wilson,Hydraulic,Component,Upgrade components
+EQP-188,2024-06-27,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Generator,Tom Wilson,User,Human Error,Upgrade components
+EQP-189,2021-12-28,failure,High,Mechanical breakdown,Gear tooth failure due to fatigue,High,23.6,13365.92,Various parts for CNC Machine,John Smith,Mechanical,Fatigue,Increase inspection frequency
+EQP-189,2025-12-21,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for CNC Machine,Tom Wilson,Mechanical,Environmental,Regular cleaning
+EQP-189,2022-06-15,failure,Medium,Hydraulic system failure,Seal rupture causing pressure loss,Medium,2.0,1864.54,Various parts for CNC Machine,Lisa Park,Hydraulic,Component,Upgrade components
+EQP-191,2025-07-15,near-miss,High,Calibration drift,Sensor aging,High,22.3,7388.68,Various parts for Testing Equipment,Lisa Park,Sensor,Performance,Improve maintenance procedures
+EQP-191,2025-04-12,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Testing Equipment,Lisa Park,Performance,Aging,Improve maintenance procedures
+EQP-191,2021-07-14,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Testing Equipment,Tom Wilson,Mechanical,Contamination,Increase inspection frequency
+EQP-191,2021-06-12,observation,Medium,Slight temperature increase,Environmental factors,Medium,0.0,0.0,Various parts for Testing Equipment,Tom Wilson,Thermal,Environmental,Implement condition monitoring
+EQP-192,2022-01-15,near-miss,Medium,Calibration drift,Sensor aging,Medium,5.5,627.99,Various parts for Power Supply,Mike Johnson,Sensor,Performance,Improve maintenance procedures
+EQP-192,2019-07-25,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Power Supply,Tom Wilson,Mechanical,Environmental,Regular cleaning
+EQP-192,2020-02-26,near-miss,Low,Abnormal vibration detected,Early bearing wear,Low,1.7,162.85,Various parts for Power Supply,John Smith,Mechanical,Wear,Increase inspection frequency
+EQP-192,2022-05-26,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,2.1,1727.02,Various parts for Power Supply,Tom Wilson,Hydraulic,Performance,Regular cleaning
+EQP-192,2022-10-22,failure,High,Hydraulic system failure,Seal rupture causing pressure loss,High,14.3,11963.75,Various parts for Power Supply,Sarah Davis,Hydraulic,Component,Implement condition monitoring
+EQP-193,2025-01-09,failure,High,Pump failure,Impeller damage from cavitation,High,20.5,10904.57,Various parts for HVAC System,Mike Johnson,Mechanical,Cavitation,Upgrade components
+EQP-193,2024-08-24,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for HVAC System,John Smith,Mechanical,Contamination,Increase inspection frequency
+EQP-193,2023-09-17,failure,Medium,Valve failure,Actuator malfunction,Medium,3.4,4598.55,Various parts for HVAC System,John Smith,Mechanical,Component,Increase inspection frequency
+EQP-193,2021-09-02,near-miss,Low,Noise level increase,Gear meshing issues,Low,1.2,831.42,Various parts for HVAC System,Lisa Park,Mechanical,Wear,None required
+EQP-194,2022-09-26,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Control Panel,Sarah Davis,Mechanical,Environmental,Implement condition monitoring
+EQP-194,2021-12-07,near-miss,Medium,Temperature spike,Cooling system degradation,Medium,6.7,4503.77,Various parts for Control Panel,Lisa Park,Thermal,Performance,None required
+EQP-194,2025-02-12,event,Medium,Power outage,External power failure,Medium,0.0,0.0,Various parts for Control Panel,Sarah Davis,External,Infrastructure,Increase inspection frequency
+EQP-194,2024-05-04,failure,High,Electrical control failure,PCB malfunction due to power surge,High,8.2,14754.42,Various parts for Control Panel,Tom Wilson,Electrical,Component,Regular cleaning
+EQP-194,2025-02-10,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Control Panel,John Smith,Mechanical,Environmental,Implement condition monitoring
+EQP-195,2025-09-29,observation,Low,Slight temperature increase,Environmental factors,Low,0.0,0.0,Various parts for Industrial Robot,John Smith,Thermal,Environmental,Implement condition monitoring
+EQP-195,2021-05-17,event,Medium,Scheduled maintenance completed,Preventive maintenance,Medium,0.0,0.0,Various parts for Industrial Robot,John Smith,Maintenance,Scheduled,Increase inspection frequency
+EQP-195,2023-02-05,event,Medium,Scheduled maintenance completed,Preventive maintenance,Medium,0.0,0.0,Various parts for Industrial Robot,Lisa Park,Maintenance,Scheduled,Increase inspection frequency
+EQP-195,2025-08-25,observation,Medium,Printer got stuck,nozzle_clogging_incidents,Medium,0.0,0.0,Various parts for Industrial Robot,Sarah Davis,Mechanical,Contamination,Upgrade components
+EQP-195,2021-11-29,event,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Industrial Robot,Lisa Park,User,Human Error,Regular cleaning
+EQP-195,2025-04-23,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,5.7,982.96,Various parts for Industrial Robot,Mike Johnson,Electrical,Performance,Improve maintenance procedures
+EQP-196,2023-02-09,near-miss,Medium,Pressure fluctuation,Valve sticking,Medium,1.9,996.42,Various parts for Pump System,Sarah Davis,Hydraulic,Performance,Improve maintenance procedures
+EQP-196,2023-12-07,observation,Low,Unusual noise detected,Normal operational wear,Low,0.0,0.0,Various parts for Pump System,Tom Wilson,Mechanical,Wear,Upgrade components
+EQP-196,2024-06-20,observation,Medium,Minor vibration,Foundation settling,Medium,0.0,0.0,Various parts for Pump System,Tom Wilson,Mechanical,Environmental,Increase inspection frequency
+EQP-197,2024-09-25,observation,Low,Printer Not working,Printer Switch Off,Low,0.0,0.0,Various parts for Packaging Machine,Tom Wilson,User,Human Error,Regular cleaning
+EQP-197,2024-10-31,near-miss,Medium,Calibration drift,Sensor aging,Medium,1.6,1145.15,Various parts for Packaging Machine,Tom Wilson,Sensor,Performance,Regular cleaning
+EQP-197,2024-10-28,observation,Low,Minor performance drop,Efficiency degradation,Low,0.0,0.0,Various parts for Packaging Machine,Mike Johnson,Performance,Aging,Increase inspection frequency
+EQP-197,2025-09-02,failure,Low,Compressor failure,Motor windings burnout,Low,0.6,713.49,Various parts for Packaging Machine,Lisa Park,Electrical,Overload,None required
+EQP-197,2025-04-21,observation,Low,Minor vibration,Foundation settling,Low,0.0,0.0,Various parts for Packaging Machine,Tom Wilson,Mechanical,Environmental,Improve maintenance procedures
+EQP-197,2025-12-21,failure,Medium,Hydraulic system failure,Seal rupture causing pressure loss,Medium,1.9,2702.04,Various parts for Packaging Machine,Sarah Davis,Hydraulic,Component,Regular cleaning
+EQP-198,2023-10-02,failure,Critical,Hydraulic system failure,Seal rupture causing pressure loss,Critical,39.9,6203.7,Various parts for Injection Molder,Sarah Davis,Hydraulic,Component,Improve maintenance procedures
+EQP-199,2023-03-04,failure,Medium,Hydraulic system failure,Seal rupture causing pressure loss,Medium,6.3,3474.86,Various parts for Pump System,Lisa Park,Hydraulic,Component,Improve maintenance procedures
+EQP-199,2024-09-23,failure,Medium,Compressor failure,Motor windings burnout,Medium,4.5,2940.97,Various parts for Pump System,Lisa Park,Electrical,Overload,None required
+EQP-199,2019-09-14,event,Medium,Power outage,External power failure,Medium,0.0,0.0,Various parts for Pump System,Tom Wilson,External,Infrastructure,Upgrade components
+EQP-199,2023-09-22,near-miss,High,Temperature spike,Cooling system degradation,High,15.1,13184.69,Various parts for Pump System,Mike Johnson,Thermal,Performance,Regular cleaning
+EQP-200,2024-03-10,near-miss,Medium,Power consumption increase,Motor efficiency drop,Medium,4.4,992.22,Various parts for Pump System,Tom Wilson,Electrical,Performance,Regular cleaning

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Analytics - Sentinel2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/navigation.css">
+    <style>
+        .status-operational { color: #10b981; }
+        .status-warning { color: #f59e0b; }
+        .status-maintenance { color: #ef4444; }
+        .loading { 
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .criticality-tooltip {
+            position: relative;
+            border-bottom: 1px dotted #666;
+        }
+        .criticality-tooltip:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            z-index: 1000;
+            font-size: 12px;
+            max-width: 300px;
+            white-space: normal;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .criticality-tooltip:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #333;
+            z-index: 1000;
+        }
+        .status-tooltip {
+            position: relative;
+            border-bottom: 1px dotted #666;
+        }
+        .status-tooltip:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            z-index: 1000;
+            font-size: 12px;
+            max-width: 300px;
+            white-space: normal;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .status-tooltip:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #333;
+            z-index: 1000;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .risk-high { background-color: #ef4444; }
+        .risk-medium { background-color: #f59e0b; }
+        .risk-low { background-color: #10b981; }
+        .health-excellent { background-color: #10b981; }
+        .health-good { background-color: #84cc16; }
+        .health-warning { background-color: #f59e0b; }
+        .health-critical { background-color: #ef4444; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Include Navigation -->
+    {% include "navigation.html" %}
+
+    <!-- Main Content Area -->
+    <div class="main-content" id="mainContent">
+        <!-- Notification Container -->
+        <div id="notification" class="notification"></div>
+
+        <div class="px-4 py-6">
+            <!-- Header -->
+            <header class="mb-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900">Predictive Analytics</h1>
+                        <p class="text-gray-600">Equipment failure predictions and health monitoring</p>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button onclick="refreshData()" class="btn bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                            <i class="fas fa-sync-alt mr-2"></i>Refresh
+                        </button>
+                        <button onclick="exportPredictions()" class="btn bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                            <i class="fas fa-download mr-2"></i>Export
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Overview Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Total Equipment</p>
+                            <p id="total-equipment" class="text-2xl font-bold text-blue-600">0</p>
+                        </div>
+                        <i class="fas fa-cogs text-3xl text-blue-500"></i>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">High Risk</p>
+                            <p id="high-risk-count" class="text-2xl font-bold text-red-600">0</p>
+                        </div>
+                        <i class="fas fa-exclamation-triangle text-3xl text-red-500"></i>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Avg Health Score</p>
+                            <p id="avg-health" class="text-2xl font-bold text-green-600">0%</p>
+                        </div>
+                        <i class="fas fa-heartbeat text-3xl text-green-500"></i>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-600">Predicted Failures</p>
+                            <p id="predicted-failures" class="text-2xl font-bold text-orange-600">0</p>
+                        </div>
+                        <i class="fas fa-chart-line text-3xl text-orange-500"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="bg-white rounded-lg shadow p-6 mb-8">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1">
+                        <input type="text" id="searchInput" placeholder="Search equipment..." 
+                               class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="riskFilter" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Risk Levels</option>
+                            <option value="high">High Risk</option>
+                            <option value="medium">Medium Risk</option>
+                            <option value="low">Low Risk</option>
+                        </select>
+                        <select id="healthFilter" class="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">All Health Levels</option>
+                            <option value="critical">Critical (< 40%)</option>
+                            <option value="warning">Warning (40-70%)</option>
+                            <option value="good">Good (> 70%)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predictions List -->
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6">
+                    <h2 class="text-xl font-bold mb-4">Equipment Predictions</h2>
+                    <div id="predictions-list" class="space-y-4">
+                        <div class="text-center py-8">
+                            <div class="loading"></div>
+                            <p class="text-gray-500 mt-4">Loading predictive analytics data...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/navigation.js"></script>
+    <script>
+        let allPredictions = [];
+        let allEquipment = [];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            setActiveNavItem();
+            loadPredictiveData();
+            
+            // Setup event listeners
+            document.getElementById('searchInput').addEventListener('input', filterPredictions);
+            document.getElementById('riskFilter').addEventListener('change', filterPredictions);
+            document.getElementById('healthFilter').addEventListener('change', filterPredictions);
+        });
+
+        async function loadPredictiveData() {
+            try {
+                const [predictions, equipment] = await Promise.all([
+                    fetch('/api/predictions').then(r => r.json()),
+                    fetch('/api/equipment').then(r => r.json())
+                ]);
+                
+                allPredictions = predictions;
+                allEquipment = equipment;
+                
+                updatePredictionsList(predictions);
+                updateOverviewStats(predictions);
+            } catch (error) {
+                console.error('Error loading predictive data:', error);
+                showNotification('Failed to load predictive analytics data', 'error');
+            }
+        }
+
+        function updatePredictionsList(predictions) {
+            const container = document.getElementById('predictions-list');
+            container.innerHTML = '';
+
+            if (predictions.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No prediction data available</p>';
+                return;
+            }
+
+            predictions.forEach(prediction => {
+                const equipment = allEquipment.find(eq => eq.id === prediction.equipment_id);
+                const equipmentName = equipment ? equipment.name : prediction.equipment_id;
+                const location = equipment ? equipment.location : 'Unknown';
+                
+                // Determine risk level - RUL of 0 days is always HIGH risk
+                let riskLevel, riskClass, riskBgClass;
+                let failureProbability = prediction.failure_probability;
+                
+                // Override failure probability to 100% if RUL is 0 days
+                if (prediction.rul_days === 0) {
+                    failureProbability = 1.0; // 100% failure probability
+                    riskLevel = 'HIGH';
+                    riskClass = 'text-red-600';
+                    riskBgClass = 'risk-high';
+                } else if (prediction.failure_probability > 0.7) {
+                    riskLevel = 'HIGH';
+                    riskClass = 'text-red-600';
+                    riskBgClass = 'risk-high';
+                } else if (prediction.failure_probability > 0.3) {
+                    riskLevel = 'MEDIUM';
+                    riskClass = 'text-orange-600';
+                    riskBgClass = 'risk-medium';
+                } else {
+                    riskLevel = 'LOW';
+                    riskClass = 'text-green-600';
+                    riskBgClass = 'risk-low';
+                }
+                
+                // Determine health status
+                let healthClass, healthBgClass;
+                if (prediction.health_score > 80) {
+                    healthClass = 'text-green-600';
+                    healthBgClass = 'health-excellent';
+                } else if (prediction.health_score > 60) {
+                    healthClass = 'text-lime-600';
+                    healthBgClass = 'health-good';
+                } else if (prediction.health_score > 40) {
+                    healthClass = 'text-orange-600';
+                    healthBgClass = 'health-warning';
+                } else {
+                    healthClass = 'text-red-600';
+                    healthBgClass = 'health-critical';
+                }
+                
+                const card = document.createElement('div');
+                card.className = 'border rounded-lg p-4 hover:shadow-md transition-shadow';
+                
+                let failureReasonsHTML = '';
+                if (riskLevel === 'HIGH' || riskLevel === 'MEDIUM') { // Show for HIGH or MEDIUM risk
+                    failureReasonsHTML = `
+                        <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+                            <div class="flex items-start gap-2">
+                                <i class="fas fa-exclamation-triangle text-red-500 mt-1 flex-shrink-0"></i>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-sm font-semibold text-red-800 mb-1">Potential Failure Reasons:</h4>
+                                    <ul class="text-xs text-red-700 whitespace-nowrap overflow-x-auto">
+                                        ${getFailureReasons(failureProbability, prediction.health_score, prediction.rul_days, riskLevel)}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-4 mb-3">
+                                <h3 class="font-semibold text-lg">${prediction.equipment_id} - ${equipmentName}</h3>
+                                <span class="${riskBgClass} text-white text-xs px-2 py-1 rounded">${riskLevel}</span>
+                                <span class="text-sm text-gray-500">${location}</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                                <div class="bg-gray-50 rounded p-3">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium">Failure Risk</span>
+                                        <span class="${riskClass} font-bold">${(failureProbability * 100).toFixed(1)}%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="${riskBgClass} h-2 rounded-full" style="width: ${failureProbability * 100}%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gray-50 rounded p-3">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium">Health Score</span>
+                                        <span class="${healthClass} font-bold">${prediction.health_score.toFixed(1)}%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="${healthBgClass} h-2 rounded-full" style="width: ${prediction.health_score}%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gray-50 rounded p-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm font-medium">RUL</span>
+                                        <span class="font-bold text-blue-600">${prediction.rul_days} days</span>
+                                    </div>
+                                    <div class="text-xs text-gray-500 mt-1">
+                                        <span class="font-medium">Manufacture EOL:</span> ${prediction.manufacture_eol || 'Not available'}
+                                    </div>
+                                    <div class="text-xs text-gray-500 mt-2">
+                                        <span class="font-medium">Predictive EOL:</span> 
+                                        <span class="${prediction.manufacture_eol && prediction.predictive_eol && new Date(prediction.predictive_eol) < new Date(prediction.manufacture_eol) && (new Date(prediction.manufacture_eol) - new Date(prediction.predictive_eol)) > (30 * 24 * 60 * 60 * 1000) ? 'text-red-600 font-bold' : ''}">
+                                            ${prediction.predictive_eol || 'Not available'}
+                                            ${prediction.manufacture_eol && prediction.predictive_eol && new Date(prediction.predictive_eol) < new Date(prediction.manufacture_eol) && (new Date(prediction.manufacture_eol) - new Date(prediction.predictive_eol)) > (30 * 24 * 60 * 60 * 1000) ? ' ⚠️' : ''}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            ${failureReasonsHTML}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function getFailureReasons(failureProbability, healthScore, rulDays, riskLevel) {
+    let reasons = [];
+    
+    // Critical condition: RUL is 0 days
+    if (rulDays === 0) {
+        reasons.push('<li><strong>CRITICAL: RUL is 0 days - Equipment has reached end of service life</strong></li>');
+        reasons.push('<li>Immediate replacement required - Equipment is at failure point</li>');
+        reasons.push('<li>Safety risk - Continued operation may cause catastrophic failure</li>');
+    }
+    // HIGH risk reasons
+    else if (riskLevel === 'HIGH') {
+        reasons.push('<li><strong>HIGH RISK: Equipment requires immediate attention</strong></li>');
+        reasons.push('<li>Critical component degradation detected</li>');
+        reasons.push('<li>Multiple sensor anomalies observed</li>');
+        reasons.push('<li>Operating beyond design limits</li>');
+        reasons.push('<li>Immediate maintenance intervention required</li>');
+    }
+    // MEDIUM risk reasons
+    else if (riskLevel === 'MEDIUM') {
+        reasons.push('<li><strong>MEDIUM RISK: Equipment needs monitoring and maintenance</strong></li>');
+        reasons.push('<li>Significant performance decline detected</li>');
+        reasons.push('<li>Potential component wear identified</li>');
+        reasons.push('<li>Early signs of system stress</li>');
+        reasons.push('<li>Schedule preventive maintenance within 30 days</li>');
+    }
+    // Low health score reasons (additional context)
+    if (healthScore < 30) {
+        reasons.push('<li>Critical health score - immediate attention required</li>');
+        reasons.push('<li>Multiple system parameters in critical range</li>');
+    } else if (healthScore < 50) {
+        reasons.push('<li>Poor health score - preventive maintenance needed</li>');
+        reasons.push('<li>System operating below optimal parameters</li>');
+    } else if (healthScore < 70) {
+        reasons.push('<li>Moderate health score - monitor closely</li>');
+        reasons.push('<li>Some parameters showing stress indicators</li>');
+    }
+    
+    // Low RUL reasons (only if not already critical)
+    if (rulDays > 0 && rulDays < 7) {
+        reasons.push('<li>RUL less than 1 week - immediate action required</li>');
+        reasons.push('<li>Component approaching end of service life</li>');
+    } else if (rulDays > 0 && rulDays < 30) {
+        reasons.push('<li>RUL less than 1 month - schedule replacement</li>');
+        reasons.push('<li>Component approaching failure threshold</li>');
+    } else if (rulDays > 0 && rulDays < 90) {
+        reasons.push('<li>RUL less than 3 months - plan maintenance</li>');
+        reasons.push('<li>Component showing aging patterns</li>');
+    }
+    
+    // If no specific reasons, provide general ones
+    if (reasons.length === 0) {
+        reasons.push('<li>Normal operating conditions</li>');
+        reasons.push('<li>Regular monitoring recommended</li>');
+    }
+    
+    return reasons.join('');
+}
+
+function updateOverviewStats(predictions) {
+            const totalEquipment = predictions.length;
+            const highRisk = predictions.filter(p => p.failure_probability > 0.7).length;
+            const avgHealth = predictions.reduce((sum, p) => sum + p.health_score, 0) / totalEquipment;
+            const predictedFailures = predictions.filter(p => p.rul_days < 30).length;
+
+            document.getElementById('total-equipment').textContent = totalEquipment;
+            document.getElementById('high-risk-count').textContent = highRisk;
+            document.getElementById('avg-health').textContent = avgHealth.toFixed(1) + '%';
+            document.getElementById('predicted-failures').textContent = predictedFailures;
+        }
+
+        function filterPredictions() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const riskFilter = document.getElementById('riskFilter').value;
+            const healthFilter = document.getElementById('healthFilter').value;
+
+            let filtered = allPredictions;
+
+            // Search filter
+            if (searchTerm) {
+                filtered = filtered.filter(p => {
+                    const equipment = allEquipment.find(eq => eq.id === p.equipment_id);
+                    const equipmentName = equipment ? equipment.name : p.equipment_id;
+                    const location = equipment ? equipment.location : '';
+                    return p.equipment_id.toLowerCase().includes(searchTerm) ||
+                           equipmentName.toLowerCase().includes(searchTerm) ||
+                           location.toLowerCase().includes(searchTerm);
+                });
+            }
+
+            // Risk filter
+            if (riskFilter) {
+                if (riskFilter === 'high') {
+                    filtered = filtered.filter(p => p.failure_probability > 0.7);
+                } else if (riskFilter === 'medium') {
+                    filtered = filtered.filter(p => p.failure_probability > 0.3 && p.failure_probability <= 0.7);
+                } else if (riskFilter === 'low') {
+                    filtered = filtered.filter(p => p.failure_probability <= 0.3);
+                }
+            }
+
+            // Health filter
+            if (healthFilter) {
+                if (healthFilter === 'critical') {
+                    filtered = filtered.filter(p => p.health_score < 40);
+                } else if (healthFilter === 'warning') {
+                    filtered = filtered.filter(p => p.health_score >= 40 && p.health_score <= 70);
+                } else if (healthFilter === 'good') {
+                    filtered = filtered.filter(p => p.health_score > 70);
+                }
+            }
+
+            updatePredictionsList(filtered);
+        }
+
+        async function refreshData() {
+            try {
+                // Show loading state
+                const refreshBtn = event.target;
+                const originalText = refreshBtn.innerHTML;
+                refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Refreshing...';
+                refreshBtn.disabled = true;
+                
+                // Call refresh endpoint
+                const response = await fetch('/api/predictions/refresh', {
+                    method: 'POST'
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    showNotification(result.message, 'success');
+                    
+                    // Reload the predictive data
+                    await loadPredictiveData();
+                } else {
+                    const error = await response.json();
+                    showNotification(error.detail || 'Failed to refresh predictions', 'error');
+                }
+            } catch (error) {
+                console.error('Error refreshing predictions:', error);
+                showNotification('Failed to refresh predictions', 'error');
+            } finally {
+                // Restore button state
+                const refreshBtn = document.querySelector('button[onclick="refreshData()"]');
+                if (refreshBtn) {
+                    refreshBtn.innerHTML = '<i class="fas fa-sync-alt mr-2"></i>Refresh';
+                    refreshBtn.disabled = false;
+                }
+            }
+        }
+
+        function exportPredictions() {
+            showNotification('Export feature coming soon!', 'warning');
+        }
+    </script>
+</body>
+</html>

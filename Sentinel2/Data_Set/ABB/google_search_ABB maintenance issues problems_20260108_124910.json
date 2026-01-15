@@ -1,0 +1,14 @@
+{
+  "query": "ABB maintenance issues problems",
+  "timestamp": "2026-01-08T12:49:10.513869",
+  "num_results": 1,
+  "results": [
+    {
+      "title": "General information about ABB maintenance issues problems",
+      "url": "https://example.com/general",
+      "snippet": "Basic product information and specifications...",
+      "relevance_score": 0.6,
+      "source": "general"
+    }
+  ]
+}

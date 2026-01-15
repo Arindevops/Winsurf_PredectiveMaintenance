@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Sentinel - Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/navigation.css">
+    <style>
+        :root {
+            --primary-color: #3F51B5;
+            --background-color: #E8EAF6;
+            --accent-color: #FF9800;
+        }
+        
+        body {
+            background-color: var(--background-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary-color), #5C6BC0);
+            color: white;
+        }
+        
+        .status-operational { color: #4CAF50; }
+        .status-warning { color: #FF9800; }
+        .status-failed { color: #F44336; }
+        
+        .severity-high { color: #F44336; }
+        .severity-medium { color: #FF9800; }
+        .severity-low { color: #2196F3; }
+        
+        .priority-high { background-color: #F44336; }
+        .priority-medium { background-color: #FF9800; }
+        .priority-low { background-color: #2196F3; }
+        
+        .btn {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .loading { 
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .criticality-tooltip {
+            position: relative;
+            border-bottom: 1px dotted #666;
+        }
+        .criticality-tooltip:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            z-index: 1000;
+            font-size: 12px;
+            max-width: 300px;
+            white-space: normal;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .criticality-tooltip:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #333;
+            z-index: 1000;
+        }
+        .status-tooltip {
+            position: relative;
+            border-bottom: 1px dotted #666;
+        }
+        .status-tooltip:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            white-space: nowrap;
+            z-index: 1000;
+            font-size: 12px;
+            max-width: 300px;
+            white-space: normal;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .status-tooltip:hover::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: #333;
+            z-index: 1000;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            z-index: 1001;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .notification.success { background-color: #4CAF50; }
+        .notification.error { background-color: #F44336; }
+        .notification.warning { background-color: #FF9800; }
+        
+        /* Force equal height cards with stronger CSS */
+        .equal-height-grid {
+            display: grid;
+            grid-auto-rows: 1fr;
+            align-items: stretch;
+        }
+        
+        .card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            min-height: 400px; /* Force minimum height */
+        }
+        
+        .card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0; /* Allow flex shrinking */
+        }
+        
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0; /* Allow flex shrinking */
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Include Navigation -->
+    <!-- Navigation Sidebar -->
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h1>
+            <i class="fas fa-shield-alt"></i>
+            Sentinel2
+        </h1>
+        <div class="subtitle">Predictive Maintenance System</div>
+    </div>
+    
+    <div class="nav-menu">
+        <!-- Main Navigation -->
+        <div class="nav-section">
+            <div class="nav-section-title">Main</div>
+            <a href="/" class="nav-item">
+                <i class="fas fa-tachometer-alt"></i>
+                Dashboard
+            </a>
+            <a href="/equipment-list" class="nav-item">
+                <i class="fas fa-list"></i>
+                Equipment List
+            </a>
+        </div>
+        
+        <!-- Analytics Section -->
+        <div class="nav-section">
+            <div class="nav-section-title">Analytics</div>
+            <a href="/predictive-analytics" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                Predictive Analytics
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Risk Assessment module coming soon!', 'warning')">
+                <i class="fas fa-exclamation-triangle"></i>
+                Risk Assessment
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Performance Metrics module coming soon!', 'warning')">
+                <i class="fas fa-chart-bar"></i>
+                Performance Metrics
+            </a>
+        </div>
+        
+        <!-- Management Section -->
+        <div class="nav-section">
+            <div class="nav-section-title">Management</div>
+            <a href="#" class="nav-item" onclick="showNotification('Maintenance Planning module coming soon!', 'warning')">
+                <i class="fas fa-wrench"></i>
+                Maintenance Planning
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Asset Management module coming soon!', 'warning')">
+                <i class="fas fa-cogs"></i>
+                Asset Management
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Inventory module coming soon!', 'warning')">
+                <i class="fas fa-boxes"></i>
+                Inventory
+            </a>
+        </div>
+        
+        <!-- Reports Section -->
+        <div class="nav-section">
+            <div class="nav-section-title">Reports</div>
+            <a href="#" class="nav-item" onclick="showNotification('Incident Reports module coming soon!', 'warning')">
+                <i class="fas fa-file-alt"></i>
+                Incident Reports
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Maintenance Reports module coming soon!', 'warning')">
+                <i class="fas fa-clipboard-list"></i>
+                Maintenance Reports
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('Compliance module coming soon!', 'warning')">
+                <i class="fas fa-shield-alt"></i>
+                Compliance
+            </a>
+        </div>
+        
+        <!-- Settings Section -->
+        <div class="nav-section">
+            <div class="nav-section-title">Settings</div>
+            <a href="#" class="nav-item" onclick="showNotification('System Settings module coming soon!', 'warning')">
+                <i class="fas fa-cog"></i>
+                System Settings
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('User Management module coming soon!', 'warning')">
+                <i class="fas fa-users"></i>
+                User Management
+            </a>
+            <a href="#" class="nav-item" onclick="showNotification('API Configuration module coming soon!', 'warning')">
+                <i class="fas fa-plug"></i>
+                API Configuration
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Toggle Sidebar Button -->
+<button class="toggle-sidebar" id="toggleSidebar" onclick="toggleSidebar()">
+    <i class="fas fa-arrow-left"></i>
+</button>
+
+
+    <!-- Main Content Area -->
+    <div class="main-content" id="mainContent">
+        <!-- Notification Container -->
+        <div id="notification" class="notification"></div>
+
+        <!-- Upload Modal -->
+        <div id="uploadModal" class="modal">
+            <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+                <h3 class="text-xl font-bold mb-4">Upload Sensor Data</h3>
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-600 mb-4">Drop Excel file here or click to browse</p>
+                    <input type="file" id="fileInput" accept=".xlsx,.xls" class="hidden">
+                    <button onclick="document.getElementById('fileInput').click()" 
+                            class="btn bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                        <i class="fas fa-folder-open mr-2"></i>Choose File
+                    </button>
+                </div>
+                <div id="uploadStatus" class="mt-4"></div>
+                <div class="flex justify-end space-x-4 mt-6">
+                    <button onclick="closeUploadModal()" 
+                            class="btn bg-gray-300 text-gray-700 px-4 py-2 rounded hover:bg-gray-400">
+                        Cancel
+                    </button>
+                    <button onclick="uploadFile()" 
+                            class="btn bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                        <i class="fas fa-upload mr-2"></i>Upload
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Predictive Analytics Modal -->
+        <div id="predictiveModal" class="modal">
+            <div class="bg-white rounded-lg p-8 max-w-6xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Predictive Analytics</h2>
+                    <button onclick="closePredictiveModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Overview Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Total Equipment</p>
+                                <p id="modal-total-equipment" class="text-xl font-bold text-blue-600">0</p>
+                            </div>
+                            <i class="fas fa-cogs text-2xl text-blue-500"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">High Risk</p>
+                                <p id="modal-high-risk" class="text-xl font-bold text-red-600">0</p>
+                            </div>
+                            <i class="fas fa-exclamation-triangle text-2xl text-red-500"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Avg Health</p>
+                                <p id="modal-avg-health" class="text-xl font-bold text-green-600">0%</p>
+                            </div>
+                            <i class="fas fa-heartbeat text-2xl text-green-500"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Predicted Failures</p>
+                                <p id="modal-predicted-failures" class="text-xl font-bold text-orange-600">0</p>
+                            </div>
+                            <i class="fas fa-chart-line text-2xl text-orange-500"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter Controls -->
+                <div class="bg-gray-50 rounded-lg p-4 mb-6">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="flex-1">
+                            <input type="text" id="modal-search" placeholder="Search equipment..." 
+                                   class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="flex gap-2">
+                            <select id="modal-risk-filter" class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">All Risk Levels</option>
+                                <option value="high">High Risk</option>
+                                <option value="medium">Medium Risk</option>
+                                <option value="low">Low Risk</option>
+                            </select>
+                            <select id="modal-health-filter" class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">All Health Levels</option>
+                                <option value="critical">Critical (< 40%)</option>
+                                <option value="warning">Warning (40-70%)</option>
+                                <option value="good">Good (> 70%)</option>
+                            </select>
+                            <button onclick="refreshModalPredictions()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <i class="fas fa-sync-alt mr-2"></i>Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Predictions List -->
+                <div id="modal-predictions-list" class="space-y-4">
+                    <div class="text-center py-8">
+                        <div class="loading"></div>
+                        <p class="text-gray-500 mt-4">Loading predictive analytics data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <div class="py-6">
+        <!-- Header -->
+        <header class="mb-8">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Industrial Sentinel</h1>
+                    <p class="text-gray-600">Equipment Monitoring & Anomaly Detection</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="showUploadModal()" class="btn bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                        <i class="fas fa-upload mr-2"></i>Upload Data
+                    </button>
+                    <button onclick="refreshData()" class="btn bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                        <i class="fas fa-sync-alt mr-2"></i>Refresh
+                    </button>
+                    <button onclick="detectAnomalies()" class="btn bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>Detect Anomalies
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Overview Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="metric-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm opacity-90">Active Equipment</p>
+                        <p class="text-2xl font-bold" id="active-equipment">-</p>
+                    </div>
+                    <i class="fas fa-cogs text-3xl opacity-50"></i>
+                </div>
+            </div>
+            <div class="metric-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm opacity-90">Anomalies Detected</p>
+                        <p class="text-2xl font-bold" id="anomalies-count">-</p>
+                    </div>
+                    <i class="fas fa-exclamation-triangle text-3xl opacity-50"></i>
+                </div>
+            </div>
+            <div class="metric-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm opacity-90">Pending Maintenance</p>
+                        <p class="text-2xl font-bold" id="pending-maintenance">-</p>
+                    </div>
+                    <i class="fas fa-wrench text-3xl opacity-50"></i>
+                </div>
+            </div>
+            <div class="metric-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm opacity-90">Predicted Failures</p>
+                        <p class="text-2xl font-bold" id="predicted-failures">-</p>
+                    </div>
+                    <i class="fas fa-chart-line text-3xl opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 equal-height-grid">
+            <!-- Equipment Status -->
+            <div class="card">
+                <div class="p-6 card-content">
+                    <div class="flex items-center justify-between mb-4">
+                        
+                        <div>
+                            <h3 class="text-xl font-semibold"></h3>
+                            <p class="text-gray-600">Current status: </p>
+                            <p class="text-gray-600">RUL:  days</p>
+                            <p class="text-gray-600">Risk: %</p>
+                            <p class="text-gray-600">Health: </p>
+                            <p class="text-gray-600">Last Updated: </p>
+                            <p class="text-gray-600">Manufacture EOL: </p>
+                            <p class="text-gray-600">Predictive EOL: </p>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-xl font-semibold">No equipment selected</h3>
+                            <p class="text-gray-600">Select an equipment item to view details</p>
+                        </div>
+                        
+                    </div>
+                    <div id="equipment-status" class="space-y-3 content-area">
+                        <!-- Equipment cards will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predictive Analytics -->
+            <div class="card">
+                <div class="p-6 card-content">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-xl font-semibold">Predictive Analytics</h2>
+                            <p class="text-gray-600">AI-powered predictions and risk assessments</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">5 of 20</span>
+                            <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded">High Risk</span>
+                        </div>
+                    </div>
+                    <div id="predictions-status" class="space-y-3 content-area">
+                        <!-- Predictions will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Anomalies and Maintenance -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 equal-height-grid">
+            <!-- Recent Anomalies -->
+            <div class="card">
+                <div class="p-6 card-content">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-xl font-semibold">Recent Anomalies</h2>
+                            <p class="text-gray-600">Latest detected anomalies</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">5 of 19</span>
+                            <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded">Critical</span>
+                        </div>
+                    </div>
+                    <div id="anomalies-list" class="space-y-3 content-area">
+                        <!-- Anomaly items will be inserted here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maintenance Schedule -->
+            <div class="card">
+                <div class="p-6 card-content">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-xl font-semibold">Maintenance Schedule</h2>
+                            <p class="text-gray-600">Upcoming maintenance tasks</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">5 of 20</span>
+                            <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Scheduled</span>
+                        </div>
+                    </div>
+                    <div id="maintenance-list" class="space-y-3 content-area">
+                        <!-- Maintenance items will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    <script src="/static/navigation.js"></script>
+    <script>
+        let equipmentData = [];
+        let sensorData = [];
+        let anomalies = [];
+        let maintenanceTasks = [];
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            setActiveNavItem();
+            loadDashboardData();
+            // setInterval(loadDashboardData, 30000); // Refresh every 30 seconds - DISABLED TEMPORARILY
+            
+            // Setup file input
+            document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+            
+            // Setup modal filters
+            document.getElementById('modal-search').addEventListener('input', filterModalPredictions);
+            document.getElementById('modal-risk-filter').addEventListener('change', filterModalPredictions);
+            document.getElementById('modal-health-filter').addEventListener('change', filterModalPredictions);
+        });
+
+        // Upload modal functions
+        function showUploadModal() {
+            document.getElementById('uploadModal').classList.add('show');
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('show');
+            document.getElementById('uploadStatus').innerHTML = '';
+            document.getElementById('fileInput').value = '';
+        }
+
+        // Predictive Analytics Modal functions
+        let allPredictions = [];
+        let allEquipment = [];
+
+        function showPredictiveModal() {
+            document.getElementById('predictiveModal').classList.add('show');
+            loadPredictiveData();
+        }
+
+        function closePredictiveModal() {
+            document.getElementById('predictiveModal').classList.remove('show');
+        }
+
+        async function loadPredictiveData() {
+            try {
+                const [predictions, equipment] = await Promise.all([
+                    fetch('/api/predictions').then(r => r.json()),
+                    fetch('/api/equipment').then(r => r.json())
+                ]);
+                
+                allPredictions = predictions;
+                allEquipment = equipment;
+                
+                updateModalPredictionsList(predictions);
+                updateModalOverviewStats(predictions);
+            } catch (error) {
+                console.error('Error loading predictive data:', error);
+                showNotification('Failed to load predictive analytics data', 'error');
+            }
+        }
+
+        async function refreshModalPredictions() {
+            try {
+                // Show loading state
+                const refreshBtn = event.target;
+                const originalText = refreshBtn.innerHTML;
+                refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Refreshing...';
+                refreshBtn.disabled = true;
+                
+                // Call refresh endpoint
+                const response = await fetch('/api/predictions/refresh', {
+                    method: 'POST'
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    showNotification(result.message, 'success');
+                    
+                    // Reload the predictive data
+                    await loadPredictiveData();
+                } else {
+                    const error = await response.json();
+                    showNotification(error.detail || 'Failed to refresh predictions', 'error');
+                }
+            } catch (error) {
+                console.error('Error refreshing predictions:', error);
+                showNotification('Failed to refresh predictions', 'error');
+            } finally {
+                // Restore button state
+                const refreshBtn = document.querySelector('button[onclick="refreshModalPredictions()"]');
+                if (refreshBtn) {
+                    refreshBtn.innerHTML = '<i class="fas fa-sync-alt mr-2"></i>Refresh';
+                    refreshBtn.disabled = false;
+                }
+            }
+        }
+
+        function updateModalPredictionsList(predictions) {
+            const container = document.getElementById('modal-predictions-list');
+            container.innerHTML = '';
+
+            if (predictions.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No prediction data available</p>';
+                return;
+            }
+
+            predictions.forEach(prediction => {
+                const equipment = allEquipment.find(eq => eq.id === prediction.equipment_id);
+                const equipmentName = equipment ? equipment.name : prediction.equipment_id;
+                const location = equipment ? equipment.location : 'Unknown';
+                
+                // Determine risk level - RUL of 0 days is always HIGH risk
+                let riskLevel, riskClass, riskBgClass;
+                let failureProbability = prediction.failure_probability;
+                
+                // Override failure probability to 100% if RUL is 0 days
+                if (prediction.rul_days === 0) {
+                    failureProbability = 1.0; // 100% failure probability
+                    riskLevel = 'HIGH';
+                    riskClass = 'text-red-600';
+                    riskBgClass = 'bg-red-500';
+                } else if (prediction.failure_probability > 0.7) {
+                    riskLevel = 'HIGH';
+                    riskClass = 'text-red-600';
+                    riskBgClass = 'bg-red-500';
+                } else if (prediction.failure_probability > 0.3) {
+                    riskLevel = 'MEDIUM';
+                    riskClass = 'text-orange-600';
+                    riskBgClass = 'bg-orange-500';
+                } else {
+                    riskLevel = 'LOW';
+                    riskClass = 'text-green-600';
+                    riskBgClass = 'bg-green-500';
+                }
+                
+                // Determine health status
+                let healthClass, healthBgClass;
+                if (prediction.health_score > 80) {
+                    healthClass = 'text-green-600';
+                    healthBgClass = 'bg-green-500';
+                } else if (prediction.health_score > 60) {
+                    healthClass = 'text-lime-600';
+                    healthBgClass = 'bg-lime-500';
+                } else if (prediction.health_score > 40) {
+                    healthClass = 'text-orange-600';
+                    healthBgClass = 'bg-orange-500';
+                } else {
+                    healthClass = 'text-red-600';
+                    healthBgClass = 'bg-red-500';
+                }
+                
+                const card = document.createElement('div');
+                card.className = 'border rounded-lg p-4 hover:shadow-md transition-shadow';
+                
+                let failureReasonsHTML = '';
+                if (riskLevel === 'HIGH' || riskLevel === 'MEDIUM') { // Show for HIGH or MEDIUM risk
+                    failureReasonsHTML = `
+                        <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+                            <div class="flex items-start gap-2">
+                                <i class="fas fa-exclamation-triangle text-red-500 mt-1 flex-shrink-0"></i>
+                                <div class="flex-1 min-w-0">
+                                    <h4 class="text-sm font-semibold text-red-800 mb-1">Potential Failure Reasons:</h4>
+                                    <ul class="text-xs text-red-700">
+                                            ${getModalFailureReasons(failureProbability, prediction.health_score, prediction.rul_days, riskLevel)}
+                                        </ul>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-4 mb-3">
+                                <h3 class="font-semibold text-lg">${prediction.equipment_id} - ${equipmentName}</h3>
+                                <span class="${riskBgClass} text-white text-xs px-2 py-1 rounded">${riskLevel}</span>
+                                <span class="text-sm text-gray-500">${location}</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                                <div class="bg-gray-50 rounded p-3">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium">Failure Risk</span>
+                                        <span class="${riskClass} font-bold">${(failureProbability * 100).toFixed(1)}%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="${riskBgClass} h-2 rounded-full" style="width: ${failureProbability * 100}%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gray-50 rounded p-3">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-sm font-medium">Health Score</span>
+                                        <span class="${healthClass} font-bold">${prediction.health_score.toFixed(1)}%</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="${healthBgClass} h-2 rounded-full" style="width: ${prediction.health_score}%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gray-50 rounded p-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-sm font-medium">RUL</span>
+                                        <span class="font-bold text-blue-600">${prediction.rul_days} days</span>
+                                    </div>
+                                    <div class="text-xs text-gray-500 mt-1">
+                                        ${new Date(prediction.last_updated).toLocaleDateString()}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            ${failureReasonsHTML}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function getModalFailureReasons(failureProbability, healthScore, rulDays, riskLevel) {
+    let reasons = [];
+    
+    // Critical condition: RUL is 0 days
+    if (rulDays === 0) {
+        reasons.push('<li><strong>CRITICAL: RUL is 0 days - Equipment has reached end of service life</strong></li>');
+        reasons.push('<li>Immediate replacement required - Equipment is at failure point</li>');
+        reasons.push('<li>Safety risk - Continued operation may cause catastrophic failure</li>');
+    }
+    // HIGH risk reasons
+    else if (riskLevel === 'HIGH') {
+        reasons.push('<li><strong>HIGH RISK: Equipment requires immediate attention</strong></li>');
+        reasons.push('<li>Critical component degradation detected</li>');
+        reasons.push('<li>Multiple sensor anomalies observed</li>');
+        reasons.push('<li>Operating beyond design limits</li>');
+        reasons.push('<li>Immediate maintenance intervention required</li>');
+    }
+    // MEDIUM risk reasons
+    else if (riskLevel === 'MEDIUM') {
+        reasons.push('<li><strong>MEDIUM RISK: Equipment needs monitoring and maintenance</strong></li>');
+        reasons.push('<li>Significant performance decline detected</li>');
+        reasons.push('<li>Potential component wear identified</li>');
+        reasons.push('<li>Early signs of system stress</li>');
+        reasons.push('<li>Schedule preventive maintenance within 30 days</li>');
+    }
+    // Low health score reasons (additional context)
+    if (healthScore < 30) {
+        reasons.push('<li>Critical health score - immediate attention required</li>');
+        reasons.push('<li>Multiple system parameters in critical range</li>');
+    } else if (healthScore < 50) {
+        reasons.push('<li>Poor health score - preventive maintenance needed</li>');
+        reasons.push('<li>System operating below optimal parameters</li>');
+    } else if (healthScore < 70) {
+        reasons.push('<li>Moderate health score - monitor closely</li>');
+        reasons.push('<li>Some parameters showing stress indicators</li>');
+    }
+    
+    // Low RUL reasons (only if not already critical)
+    if (rulDays > 0 && rulDays < 7) {
+        reasons.push('<li>RUL less than 1 week - immediate action required</li>');
+        reasons.push('<li>Component approaching end of service life</li>');
+    } else if (rulDays > 0 && rulDays < 30) {
+        reasons.push('<li>RUL less than 1 month - schedule replacement</li>');
+        reasons.push('<li>Component approaching failure threshold</li>');
+    } else if (rulDays > 0 && rulDays < 90) {
+        reasons.push('<li>RUL less than 3 months - plan maintenance</li>');
+        reasons.push('<li>Component showing aging patterns</li>');
+    }
+    
+    // If no specific reasons, provide general ones
+    if (reasons.length === 0) {
+        reasons.push('<li>Normal operating conditions</li>');
+        reasons.push('<li>Regular monitoring recommended</li>');
+    }
+    
+    return reasons.join('');
+}
+
+function updateModalOverviewStats(predictions) {
+            const totalEquipment = predictions.length;
+            const highRisk = predictions.filter(p => p.failure_probability > 0.7).length;
+            const avgHealth = predictions.reduce((sum, p) => sum + p.health_score, 0) / totalEquipment;
+            const predictedFailures = predictions.filter(p => p.rul_days < 30).length;
+
+            document.getElementById('modal-total-equipment').textContent = totalEquipment;
+            document.getElementById('modal-high-risk').textContent = highRisk;
+            document.getElementById('modal-avg-health').textContent = avgHealth.toFixed(1) + '%';
+            document.getElementById('modal-predicted-failures').textContent = predictedFailures;
+        }
+
+        // Modal filter functions
+        function filterModalPredictions() {
+            const searchTerm = document.getElementById('modal-search').value.toLowerCase();
+            const riskFilter = document.getElementById('modal-risk-filter').value;
+            const healthFilter = document.getElementById('modal-health-filter').value;
+
+            let filtered = allPredictions;
+
+            // Search filter
+            if (searchTerm) {
+                filtered = filtered.filter(p => {
+                    const equipment = allEquipment.find(eq => eq.id === p.equipment_id);
+                    const equipmentName = equipment ? equipment.name : p.equipment_id;
+                    const location = equipment ? equipment.location : '';
+                    return p.equipment_id.toLowerCase().includes(searchTerm) ||
+                           equipmentName.toLowerCase().includes(searchTerm) ||
+                           location.toLowerCase().includes(searchTerm);
+                });
+            }
+
+            // Risk filter
+            if (riskFilter) {
+                if (riskFilter === 'high') {
+                    filtered = filtered.filter(p => p.failure_probability > 0.7);
+                } else if (riskFilter === 'medium') {
+                    filtered = filtered.filter(p => p.failure_probability > 0.3 && p.failure_probability <= 0.7);
+                } else if (riskFilter === 'low') {
+                    filtered = filtered.filter(p => p.failure_probability <= 0.3);
+                }
+            }
+
+            // Health filter
+            if (healthFilter) {
+                if (healthFilter === 'critical') {
+                    filtered = filtered.filter(p => p.health_score < 40);
+                } else if (healthFilter === 'warning') {
+                    filtered = filtered.filter(p => p.health_score >= 40 && p.health_score <= 70);
+                } else if (healthFilter === 'good') {
+                    filtered = filtered.filter(p => p.health_score > 70);
+                }
+            }
+
+            updateModalPredictionsList(filtered);
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const uploadStatus = document.getElementById('uploadStatus');
+                uploadStatus.innerHTML = `
+                    <div class="text-sm text-gray-600">
+                        <i class="fas fa-file mr-2"></i>${file.name}
+                        <span class="text-gray-500">(${(file.size / 1024).toFixed(2)} KB)</span>
+                    </div>
+                `;
+            }
+        }
+
+        async function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showNotification('Please select a file first', 'error');
+                return;
+            }
+
+            const uploadStatus = document.getElementById('uploadStatus');
+            uploadStatus.innerHTML = '<div class="loading"></div> Uploading...';
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showNotification(result.message || 'File uploaded successfully!', 'success');
+                    closeUploadModal();
+                    setTimeout(() => loadDashboardData(), 1000);
+                } else {
+                    showNotification(result.detail || 'Upload failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Upload failed: ' + error.message, 'error');
+            } finally {
+                uploadStatus.innerHTML = '';
+            }
+        }
+
+        async function loadDashboardData() {
+            try {
+                console.log('Starting to load dashboard data...');
+                
+                // Show loading state
+                document.querySelectorAll('.metric-card p:last-child').forEach(el => {
+                    el.innerHTML = '<div class="loading"></div>';
+                });
+
+                console.log('Fetching data from endpoints...');
+                
+                // Load all data with error handling
+                const [overview, equipment, predictions, incidents, maintenance] = await Promise.all([
+                    fetch('/api/overview').then(r => {
+                        if (!r.ok) throw new Error(`Overview fetch failed: ${r.status}`);
+                        return r.json();
+                    }).then(data => {
+                        console.log('Overview data loaded:', data);
+                        return data;
+                    }).catch(err => {
+                        console.error('Overview error:', err);
+                        throw err;
+                    }),
+                    fetch('/api/equipment').then(r => {
+                        if (!r.ok) throw new Error(`Equipment fetch failed: ${r.status}`);
+                        return r.json();
+                    }).then(data => {
+                        console.log('Equipment data loaded:', data);
+                        console.log('First equipment item:', data[0]);
+                        console.log('First equipment status_reason:', data[0]?.status_reason);
+                        return data;
+                    }).catch(err => {
+                        console.error('Equipment error:', err);
+                        throw err;
+                    }),
+                    fetch('/api/predictions').then(r => {
+                        if (!r.ok) throw new Error(`Predictions fetch failed: ${r.status}`);
+                        return r.json();
+                    }).then(data => {
+                        console.log('Predictions data loaded:', data);
+                        return data;
+                    }).catch(err => {
+                        console.error('Predictions error:', err);
+                        throw err;
+                    }),
+                    fetch('/api/incidents').then(r => {
+                        if (!r.ok) throw new Error(`Incidents fetch failed: ${r.status}`);
+                        return r.json();
+                    }).then(data => {
+                        console.log('Incidents data loaded:', data);
+                        return data;
+                    }).catch(err => {
+                        console.error('Incidents error:', err);
+                        throw err;
+                    }),
+                    fetch('/api/maintenance').then(r => {
+                        if (!r.ok) throw new Error(`Maintenance fetch failed: ${r.status}`);
+                        return r.json();
+                    }).then(data => {
+                        console.log('Maintenance data loaded:', data);
+                        return data;
+                    }).catch(err => {
+                        console.error('Maintenance error:', err);
+                        throw err;
+                    })
+                ]);
+
+                console.log('All data loaded successfully');
+                console.log('Data summary:', {
+                    overview: overview ? 'loaded' : 'failed',
+                    equipment: equipment ? `${equipment.length} items` : 'failed',
+                    predictions: predictions ? `${predictions.length} items` : 'failed',
+                    incidents: incidents ? `${incidents.length} items` : 'failed',
+                    maintenance: maintenance ? `${maintenance.length} items` : 'failed'
+                });
+
+                equipmentData = equipment;
+                sensorData = predictions; // Use predictions for sensor chart
+                anomalies = incidents; // Use incidents as anomalies
+                maintenanceTasks = maintenance;
+
+                console.log('Updating UI components...');
+
+                // Update UI with individual error handling
+                try {
+                    updateOverviewCards(overview);
+                    console.log('Overview cards updated');
+                } catch (err) {
+                    console.error('Error updating overview cards:', err);
+                }
+
+                try {
+                    updateEquipmentStatus(equipment);
+                    console.log('Equipment status updated');
+                } catch (err) {
+                    console.error('Error updating equipment status:', err);
+                }
+
+                try {
+                    updatePredictionsStatus(predictions);
+                    console.log('Predictions status updated');
+                } catch (err) {
+                    console.error('Error updating predictions status:', err);
+                }
+
+                try {
+                    updateAnomaliesList(incidents);
+                    console.log('Anomalies list updated');
+                } catch (err) {
+                    console.error('Error updating anomalies list:', err);
+                }
+
+                try {
+                    updateMaintenanceList(maintenance);
+                    console.log('Maintenance list updated');
+                } catch (err) {
+                    console.error('Error updating maintenance list:', err);
+                }
+
+                showNotification('Dashboard updated successfully', 'success');
+
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                console.error('Error details:', error.message);
+                console.error('Error stack:', error.stack);
+                showNotification('Failed to load dashboard data: ' + error.message, 'error');
+            }
+        }
+
+        function updateOverviewCards(overview) {
+            document.getElementById('active-equipment').textContent = overview.total_equipment;
+            document.getElementById('anomalies-count').textContent = overview.anomalies_detected;
+            document.getElementById('pending-maintenance').textContent = overview.high_risk_equipment + overview.medium_risk_equipment;
+            document.getElementById('predicted-failures').textContent = overview.predicted_failures;
+        }
+
+        function updatePredictionsStatus(predictions) {
+            const container = document.getElementById('predictions-status');
+            container.innerHTML = '';
+
+            // Show only latest 5 prediction records
+            const latestPredictions = predictions.slice(-5).reverse();
+
+            if (latestPredictions.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No predictions available</p>';
+                return;
+            }
+
+            latestPredictions.forEach(pred => {
+                const riskLevel = pred.failure_probability > 0.7 ? 'HIGH' : pred.failure_probability > 0.3 ? 'MEDIUM' : 'LOW';
+                let riskColorClass, riskBgClass;
+                
+                if (pred.failure_probability > 0.7) {
+                    riskColorClass = 'text-red-600';
+                    riskBgClass = 'bg-red-500';
+                } else if (pred.failure_probability > 0.3) {
+                    riskColorClass = 'text-orange-600';
+                    riskBgClass = 'bg-orange-500';
+                } else {
+                    riskColorClass = 'text-green-600';
+                    riskBgClass = 'bg-green-500';
+                }
+                
+                let healthColorClass;
+                if (pred.health_score > 70) {
+                    healthColorClass = 'bg-green-500';
+                } else if (pred.health_score > 40) {
+                    healthColorClass = 'bg-orange-500';
+                } else {
+                    healthColorClass = 'bg-red-500';
+                }
+                
+                // Get equipment name from equipmentData
+                const equipment = equipmentData.find(eq => eq.id === pred.equipment_id);
+                const equipmentName = equipment ? equipment.name : pred.equipment_id;
+                
+                const card = document.createElement('div');
+                card.className = 'border rounded-lg p-3 hover:shadow-md transition-shadow cursor-pointer';
+                card.setAttribute('data-equipment-id', pred.equipment_id);
+                card.onclick = () => showPredictionDetails(pred);
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="font-semibold text-sm">${pred.equipment_id} - ${equipmentName}</h3>
+                            <p class="text-xs text-gray-500">Risk Assessment</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="${riskBgClass} text-white text-xs px-2 py-1 rounded">${riskLevel}</span>
+                            <div class="mt-1">
+                                <div class="text-xs">Health: ${pred.health_score.toFixed(1)}%</div>
+                                <div class="w-12 bg-gray-200 rounded-full h-1 mt-1">
+                                    <div class="${healthColorClass} h-1 rounded-full" style="width: ${pred.health_score}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Add "More" button if there are more than 5 predictions
+            if (predictions.length > 5) {
+                const moreButton = document.createElement('div');
+                moreButton.className = 'text-center mt-4';
+                moreButton.innerHTML = `
+                    <button onclick="window.location.href='/predictive-analytics'" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">
+                        <i class="fas fa-chart-line mr-2"></i>View All Predictions (${predictions.length} total)
+                    </button>
+                `;
+                container.appendChild(moreButton);
+            }
+        }
+
+        function showPredictionDetails(prediction) {
+            showNotification(`Prediction details for ${prediction.equipment_id}: Health ${prediction.health_score.toFixed(1)}%, Risk ${(prediction.failure_probability * 100).toFixed(1)}%`, 'success');
+        }
+
+        function getStatusExplanation(status) {
+            // Debug logging
+            console.log('getStatusExplanation called with:', status);
+            console.log('Type of status:', typeof status);
+            console.log('status.status_reason:', status?.status_reason);
+            console.log('status.status:', status?.status);
+            
+            // Handle different data formats
+            if (typeof status === 'object' && status !== null) {
+                // Full equipment object
+                if (status.status_reason) {
+                    console.log('Using status_reason:', status.status_reason);
+                    return status.status_reason;
+                } else if (status.status) {
+                    console.log('Using default for status:', status.status);
+                    return getDefaultStatusExplanation(status.status);
+                }
+            } else if (typeof status === 'string') {
+                // Just the status string
+                console.log('Using default for string status:', status);
+                return getDefaultStatusExplanation(status);
+            }
+            
+            console.log('Returning unknown status');
+            return 'Unknown equipment status';
+        }
+        
+        function getDefaultStatusExplanation(status) {
+            switch(status) {
+                case 'operational':
+                    return 'Operational: Equipment is functioning normally within expected parameters';
+                case 'warning':
+                    return 'Warning: Equipment showing signs of potential issues, requires monitoring and possible maintenance';
+                case 'maintenance':
+                    return 'Maintenance: Equipment is scheduled for or currently undergoing maintenance';
+                default:
+                    return 'Unknown equipment status';
+            }
+        }
+
+        function getCriticalityClass(criticality) {
+            switch(criticality) {
+                case 'Critical': return 'text-red-600';
+                case 'High': return 'text-orange-600';
+                case 'Medium': return 'text-yellow-600';
+                case 'Low': return 'text-green-600';
+                default: return 'text-gray-600';
+            }
+        }
+
+        function getCriticalityExplanation(criticality) {
+            switch(criticality) {
+                case 'Critical':
+                    return 'Critical: Essential for production, failure causes complete plant shutdown';
+                case 'High':
+                    return 'High: Important for operations, failure causes significant production impact';
+                case 'Medium':
+                    return 'Medium: Supports production, failure causes moderate operational impact';
+                case 'Low':
+                    return 'Low: Non-essential equipment, failure causes minimal operational impact';
+                default:
+                    return 'Unknown criticality level';
+            }
+        }
+
+        function updateEquipmentStatus(equipment) {
+            const container = document.getElementById('equipment-status');
+            container.innerHTML = '';
+
+            // Show only latest 5 equipment records
+            const latestEquipment = equipment.slice(-5).reverse();
+
+            if (latestEquipment.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No equipment data available</p>';
+                return;
+            }
+
+            latestEquipment.forEach(eq => {
+                const statusClass = eq.status === 'operational' ? 'status-operational' : 
+                                  eq.status === 'warning' ? 'status-warning' : 
+                                  'status-maintenance';
+                
+                const card = document.createElement('div');
+                card.className = 'border rounded-lg p-3 hover:shadow-md transition-shadow cursor-pointer';
+                card.onclick = () => showEquipmentDetails(eq);
+                card.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="font-semibold text-sm">${eq.id} - ${eq.name}</h3>
+                            <p class="text-xs text-gray-500">${eq.location}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="${statusClass} font-semibold text-xs cursor-help status-tooltip" 
+                                  title="${eq.status_reason || getDefaultStatusExplanation(eq.status)}">
+                                ${eq.status.toUpperCase()}
+                            </span>
+                            <div class="mt-1">
+                                <span class="criticality-tooltip ${getCriticalityClass(eq.asset_criticality)} font-semibold text-xs cursor-help" 
+                                      title="${getCriticalityExplanation(eq.asset_criticality)}">
+                                    ${eq.asset_criticality}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Add "More" button if there are more than 5 equipment
+            if (equipment.length > 5) {
+                const moreButton = document.createElement('div');
+                moreButton.className = 'text-center mt-4';
+                moreButton.innerHTML = `
+                    <button onclick="window.open('/equipment-list', '_blank')" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                        <i class="fas fa-list mr-2"></i>View All Equipment (${equipment.length} total)
+                    </button>
+                `;
+                container.appendChild(moreButton);
+            }
+        }
+
+        function updateSensorChart(predictions) {
+            const container = document.getElementById('sensor-chart');
+            
+            if (predictions.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No prediction data available. Upload data to see charts.</p>';
+                return;
+            }
+
+            // Create predictive metrics visualization from predictions
+            const timestamps = predictions.map(p => p.last_updated);
+            const healthScores = predictions.map(p => p.health_score);
+            const failureRisks = predictions.map(p => p.failure_probability * 100); // Convert to percentage
+
+            const trace1 = {
+                x: timestamps,
+                y: healthScores,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Health Score (0-100)',
+                line: {color: '#10b981'},
+                marker: {color: '#10b981', size: 8}
+            };
+
+            const trace2 = {
+                x: timestamps,
+                y: failureRisks,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Failure Risk (%)',
+                yaxis: 'y2',
+                line: {color: '#ef4444'},
+                marker: {color: '#ef4444', size: 8}
+            };
+
+            const trace3 = {
+                x: timestamps,
+                y: predictions.map(p => p.rul_days),
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'RUL (Days)',
+                yaxis: 'y3',
+                line: {color: '#3b82f6'},
+                marker: {color: '#3b82f6', size: 8}
+            };
+
+            const layout = {
+                title: 'Predictive Maintenance Metrics',
+                xaxis: {title: 'Time'},
+                yaxis: {title: 'Health Score (0-100)', side: 'left'},
+                yaxis2: {title: 'Failure Risk (%)', side: 'right', overlaying: 'y'},
+                yaxis3: {title: 'RUL (Days)', side: 'right', overlaying: 'y', position: 0.85},
+                hovermode: 'x unified',
+                margin: {l: 50, r: 50, t: 50, b: 50}
+            };
+
+            Plotly.newPlot('sensor-chart', [trace1, trace2, trace3], layout);
+        }
+
+        function updateAnomaliesList(incidents) {
+            const container = document.getElementById('anomalies-list');
+            container.innerHTML = '';
+
+            if (incidents.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No incidents detected</p>';
+                return;
+            }
+
+            // Filter for failure incidents only and show only latest 5
+            const failureIncidents = incidents.filter(i => i.incident_type === 'failure');
+            const recentIncidents = failureIncidents.slice(-5).reverse();
+
+            if (recentIncidents.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No failure incidents detected</p>';
+                return;
+            }
+
+            recentIncidents.forEach(incident => {
+                const severityClass = `severity-${incident.severity}`;
+                const timeAgo = getTimeAgo(new Date(incident.incident_date));
+                
+                // Get equipment name from equipmentData
+                const equipment = equipmentData.find(eq => eq.id === incident.equipment_id);
+                const equipmentName = equipment ? equipment.name : incident.equipment_id;
+                
+                const item = document.createElement('div');
+                item.className = 'border rounded-lg p-3 hover:shadow-md transition-shadow cursor-pointer';
+                item.onclick = () => showIncidentDetails(incident);
+                item.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold text-sm">${incident.equipment_id} - ${equipmentName}</h4>
+                            <p class="text-xs text-gray-500">${timeAgo}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="${severityClass} font-semibold text-xs">${incident.severity.toUpperCase()}</span>
+                            <div class="text-xs mt-1">$${incident.repair_cost.toLocaleString()}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+
+            // Add "More" button if there are more than 5 incidents
+            if (failureIncidents.length > 5) {
+                const moreButton = document.createElement('div');
+                moreButton.className = 'text-center mt-4';
+                moreButton.innerHTML = `
+                    <button onclick="window.open('/equipment-list', '_blank')" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>View All Incidents (${failureIncidents.length} total)
+                    </button>
+                `;
+                container.appendChild(moreButton);
+            }
+        }
+
+        function showIncidentDetails(incident) {
+            showNotification(`Incident details: ${incident.description}`, 'warning');
+        }
+
+        function showMaintenanceDetails(task) {
+            showNotification(`Maintenance task: ${task.task}`, 'success');
+        }
+
+        function updateMaintenanceList(maintenance) {
+            const container = document.getElementById('maintenance-list');
+            container.innerHTML = '';
+
+            // Show only latest 5 maintenance tasks (no status filter since new data doesn't have status)
+            const recentTasks = maintenance.slice(-5).reverse();
+
+            if (recentTasks.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No maintenance records</p>';
+                return;
+            }
+
+            recentTasks.forEach(task => {
+                let serviceTypeClass;
+                if (task.service_type === 'unscheduled') {
+                    serviceTypeClass = 'bg-red-500';
+                } else if (task.service_type === 'scheduled') {
+                    serviceTypeClass = 'bg-green-500';
+                } else {
+                    serviceTypeClass = 'bg-blue-500';
+                }
+                
+                // Get equipment name from equipmentData
+                const equipment = equipmentData.find(eq => eq.id === task.equipment_id);
+                const equipmentName = equipment ? equipment.name : task.equipment_id;
+                
+                const item = document.createElement('div');
+                item.className = 'border rounded-lg p-3 hover:shadow-md transition-shadow cursor-pointer';
+                item.onclick = () => showMaintenanceDetails(task);
+                item.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold text-sm">${task.equipment_id} - ${equipmentName}</h4>
+                            <p class="text-xs text-gray-500">${task.service_type}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="${serviceTypeClass} text-white text-xs px-2 py-1 rounded">${task.service_type.toUpperCase()}</span>
+                            <div class="text-xs mt-1">$${task.cost.toLocaleString()}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+
+            // Add "More" button if there are more than 5 maintenance tasks
+            if (maintenance.length > 5) {
+                const moreButton = document.createElement('div');
+                moreButton.className = 'text-center mt-4';
+                moreButton.innerHTML = `
+                    <button onclick="window.open('/equipment-list', '_blank')" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                        <i class="fas fa-wrench mr-2"></i>View All Maintenance (${maintenance.length} total)
+                    </button>
+                `;
+                container.appendChild(moreButton);
+            }
+        }
+
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diff = now - date;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const days = Math.floor(hours / 24);
+            
+            if (days > 0) return `${days} day${days > 1 ? 's' : ''} ago`;
+            if (hours > 0) return `${hours} hour${hours > 1 ? 's' : ''} ago`;
+            return 'Just now';
+        }
+
+        async function refreshData() {
+            try {
+                // Show loading state
+                const refreshBtn = event.target;
+                const originalText = refreshBtn.innerHTML;
+                refreshBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Refreshing All...';
+                refreshBtn.disabled = true;
+                
+                // Refresh all modules in parallel
+                const [predictionsResponse, equipmentResponse, anomaliesResponse, maintenanceResponse] = await Promise.all([
+                    fetch('/api/predictions/refresh', { method: 'POST' }),
+                    fetch('/api/equipment'),
+                    fetch('/api/anomalies'),
+                    fetch('/api/maintenance')
+                ]);
+                
+                if (predictionsResponse.ok) {
+                    const result = await predictionsResponse.json();
+                    showNotification(`Refreshed predictions for ${result.total_equipment} equipment`, 'success');
+                }
+                
+                // Reload all dashboard data
+                await loadDashboardData();
+                showNotification('All dashboard modules refreshed successfully', 'success');
+                
+            } catch (error) {
+                console.error('Error refreshing dashboard:', error);
+                showNotification('Failed to refresh dashboard', 'error');
+            } finally {
+                // Restore button state
+                const refreshBtn = document.querySelector('button[onclick="refreshData()"]');
+                if (refreshBtn) {
+                    refreshBtn.innerHTML = '<i class="fas fa-sync-alt mr-2"></i>Refresh';
+                    refreshBtn.disabled = false;
+                }
+            }
+        }
+
+        async function detectAnomalies() {
+            try {
+                showNotification('Analyzing equipment for anomalies...', 'warning');
+                
+                // Get current predictions and identify anomalies
+                const response = await fetch('/api/predictions');
+                const predictions = await response.json();
+                
+                // Identify anomalies based on high failure probability
+                const anomalies = predictions.filter(p => p.failure_probability > 0.6);
+                
+                if (anomalies.length > 0) {
+                    showNotification(`Anomaly detection completed! Found ${anomalies.length} equipment with high risk.`, 'success');
+                    
+                    // Highlight anomalies in the predictions section
+                    anomalies.forEach(anomaly => {
+                        const element = document.querySelector(`[data-equipment-id="${anomaly.equipment_id}"]`);
+                        if (element) {
+                            element.style.border = '2px solid #ef4444';
+                            element.style.backgroundColor = '#fef2f2';
+                        }
+                    });
+                    
+                    await loadDashboardData();
+                } else {
+                    showNotification('No anomalies detected. All equipment operating normally.', 'success');
+                }
+            } catch (error) {
+                console.error('Error detecting anomalies:', error);
+                showNotification('Error detecting anomalies. Please try again.', 'error');
+            }
+        }
+
+        function showEquipmentDetails(equipment) {
+            showNotification(`Equipment details for ${equipment.name}`, 'success');
+        }
+
+        function showAnomalyDetails(anomaly) {
+            showNotification(`Anomaly details: ${anomaly.description}`, 'warning');
+        }
+
+        function showMaintenanceDetails(task) {
+            showNotification(`Maintenance task: ${task.task}`, 'success');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const uploadModal = document.getElementById('uploadModal');
+            const predictiveModal = document.getElementById('predictiveModal');
+            
+            if (event.target === uploadModal) {
+                closeUploadModal();
+            }
+            if (event.target === predictiveModal) {
+                closePredictiveModal();
+            }
+        }
+    </script>
+</body>
+</html>

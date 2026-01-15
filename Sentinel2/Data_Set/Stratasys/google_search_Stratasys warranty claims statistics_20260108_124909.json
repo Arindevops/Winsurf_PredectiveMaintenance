@@ -1,0 +1,14 @@
+{
+  "query": "Stratasys warranty claims statistics",
+  "timestamp": "2026-01-08T12:49:09.705026",
+  "num_results": 1,
+  "results": [
+    {
+      "title": "General information about Stratasys warranty claims statistics",
+      "url": "https://example.com/general",
+      "snippet": "Basic product information and specifications...",
+      "relevance_score": 0.6,
+      "source": "general"
+    }
+  ]
+}

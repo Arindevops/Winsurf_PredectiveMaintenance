@@ -1,0 +1,11 @@
+equipment_id,equipment_type,location,manufacturer,model_name,commissioned_date,manufacture_eol,specifications,operating_hours,mounting_type,last_maintenance_date,asset_criticality,environment,warranty_expiry
+EQP-027,Industrial Robot,Plant B - Assembly Line,KUKA,KR 210 R2700,2022-03-15,2032-03-15,"270kg payload, 2700mm reach",8760,Floor,2025-12-01,Critical,Indoor,2025-03-15
+EQP-028,CNC Machine,Plant B - Production Line 2,Haas,VF-2,2021-06-20,2031-06-20,"3-axis CNC, 30 HP spindle",4380,Fixed,2025-11-15,High,Indoor,2024-06-20
+EQP-029,Conveyor System,Plant B - Material Handling,Dematic,Sortation System,2023-01-10,2033-01-10,"High-speed sortation, 2000 ppm",6570,Floor,2025-12-05,Medium,Indoor,2026-01-10
+EQP-030,Hydraulic Press,Plant A - Forming,Hydraform,HP-500,2020-09-12,2030-09-12,"500 ton capacity, automatic feeding",7000,Fixed,2025-10-20,Critical,Indoor,2023-09-12
+EQP-031,Welding Robot,Plant A - Welding,Fanuc,R-2000iC,2022-11-08,2032-11-08,"200kg payload, arc welding",5255,Floor,2025-11-28,High,Indoor,2025-11-08
+EQP-032,Quality Control Scanner,Plant B - QC,Cognex,Insight 7000,2023-05-22,2033-05-22,"High-resolution vision system",3500,Fixed,2025-12-10,Medium,Indoor,2026-05-22
+EQP-033,Air Compressor,Plant A - Utilities,Atlas Copco,XH 200,2021-02-14,2031-02-14,"200 CFM, variable speed",6205,Fixed,2025-11-05,High,Indoor,2024-02-14
+EQP-034,Cooling Tower,Plant A - Cooling,Marley,CT-800,2020-07-30,2030-07-30,"800 ton capacity, 10 cell",7300,Outdoor,2025-09-15,Critical,Outdoor,2023-07-30
+EQP-035,Injection Molding Machine,Plant B - Molding,Arburg,370E,2022-08-18,2032-08-18,"550 ton clamp force, electric",4380,Floor,2025-12-01,High,Indoor,2025-08-18
+EQP-036,PLC Control System,Plant A - Control,Siemens,S7-1500,2023-03-25,2033-03-25,"Distributed control, 128 I/O",2920,Panel,2025-12-08,Critical,Indoor,2026-03-25

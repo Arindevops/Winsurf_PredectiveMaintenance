@@ -1,0 +1,18 @@
+equipment_id,maintenance_date,service_type,description,technician,parts_used,cost,duration_hours,next_due_date,status
+EQP-027,2025-01-15,Preventive,"Annual robot calibration and lubrication",John Smith,"Calibration kit, grease",450.00,8.0,2026-01-15,Completed
+EQP-027,2025-06-20,Corrective,"Replace servo motor on axis 2",Sarah Chen,"Servo motor R-200",1200.00,12.0,2025-12-20,Completed
+EQP-028,2025-02-10,Preventive,"CNC machine alignment and spindle check",Mike Johnson,"Alignment tools, bearings",320.00,6.0,2025-08-10,Completed
+EQP-028,2025-09-15,Corrective,"Replace spindle bearings",Tom Wilson,"Spindle bearing kit",890.00,10.0,2026-03-15,Completed
+EQP-029,2025-03-25,Preventive,"Conveyor belt inspection and tension adjustment",Lisa Park,"Belt tension gauge, rollers",180.00,4.0,2025-09-25,Completed
+EQP-029,2025-11-10,Corrective,"Replace photoelectric sensor array",David Kim,"Sensor array PE-200",650.00,3.0,2026-05-10,Completed
+EQP-030,2025-04-12,Preventive,"Hydraulic system service and oil change",Robert Brown,"Hydraulic oil, filters",550.00,8.0,2025-10-12,Completed
+EQP-030,2025-08-22,Corrective,"Repair hydraulic leak in main cylinder",Sarah Chen,"Seal kit, hydraulic oil",1100.00,14.0,2026-02-22,Completed
+EQP-031,2025-05-18,Preventive,"Welding robot maintenance program",Mike Johnson,"Nozzle cleaning, wire feeder",280.00,5.0,2025-11-18,Completed
+EQP-032,2025-06-30,Preventive,"Vision system calibration and cleaning",Lisa Park,"Calibration targets, cleaning kit",220.00,3.0,2025-12-30,Completed
+EQP-033,2025-03-10,Preventive,"Compressor service and air filter replacement",Tom Wilson,"Air filters, oil separator",380.00,4.0,2025-09-10,Completed
+EQP-033,2025-10-05,Corrective,"Replace pressure regulator",David Kim,"Pressure regulator PR-150",450.00,2.0,2026-04-05,Completed
+EQP-034,2025-05-20,Preventive,"Cooling tower water treatment and inspection",Robert Brown,"Water treatment chemicals, test kits",420.00,6.0,2025-11-20,Completed
+EQP-034,2025-09-08,Corrective,"Replace cooling tower fan motor",Sarah Chen,"Fan motor FT-300",1800.00,8.0,2026-03-08,Completed
+EQP-035,2025-04-05,Preventive,"Molding machine preventive maintenance",Mike Johnson,"Heater bands, thermocouples",520.00,7.0,2025-10-05,Completed
+EQP-035,2025-11-25,Corrective,"Repair hydraulic clamping system",Lisa Park,"Hydraulic seals, pump",980.00,12.0,2026-05-25,Completed
+EQP-036,2025-07-15,Preventive,"PLC system backup and diagnostics",Tom Wilson,"Backup battery, diagnostic software",350.00,4.0,2026-01-15,Completed

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial Sentinel - Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3F51B5;
+            --background-color: #E8EAF6;
+            --accent-color: #FF9800;
+        }
+        
+        body {
+            background-color: var(--background-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, var(--primary-color), #5C6BC0);
+            color: white;
+        }
+        
+        .status-operational { color: #4CAF50; }
+        .status-warning { color: #FF9800; }
+        .status-failed { color: #F44336; }
+        
+        .severity-high { color: #F44336; }
+        .severity-medium { color: #FF9800; }
+        .severity-low { color: #2196F3; }
+        
+        .priority-high { background-color: #F44336; }
+        .priority-medium { background-color: #FF9800; }
+        .priority-low { background-color: #2196F3; }
+        
+        .btn {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            z-index: 1001;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .notification.success { background-color: #4CAF50; }
+        .notification.error { background-color: #F44336; }
+        .notification.warning { background-color: #FF9800; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Notification Container -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <h3 class="text-xl font-bold mb-4">Upload Sensor Data</h3>
+            <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                <p class="text-gray-600 mb-4">Drop Excel file here or click to browse</p>
+                <input type="file" id="fileInput" accept=".xlsx,.xls" class="hidden">
+                <button onclick="document.getElementById('fileInput').click()" 
+                        class="btn bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                    <i class="fas fa-folder-open mr-2"></i>Choose File
+                </button>
+            </div>
+            <div id="uploadStatus" class="mt-4"></div>
+            <div class="flex justify-end space-x-4 mt-6">
+                <button onclick="closeUploadModal()" 
+                        class="btn bg-gray-300 text-gray-700 px-4 py-2 rounded hover:bg-gray-400">
+                    Cancel
+                </button>
+                <button onclick="uploadFile()" 
+                        class="btn bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                    <i class="fas fa-upload mr-2"></i>Upload
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-6">
+        <!-- Header -->
+        <header class="mb-8">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">Industrial Sentinel</h1>
+                    <p class="text-gray-600">Equipment Monitoring & Anomaly Detection</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="showUploadModal()" class="btn bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                        <i class="fas fa-upload mr-2"></i>Upload Data
+                    </button>
+                    <button onclick="refreshData()" class="btn bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                        <i class="fas fa-sync-alt mr-2"></i>Refresh
+                    </button>
+                    <button onclick="detectAnomalies()" class="btn bg-orange-600 text-white px-4 py-2 rounded hover:bg-orange-700">
+                        <i class="fas fa-exclamation-triangle mr-2"></i>Detect Anomalies
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Overview Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="metric-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm opacity-90">Active Equipment</p>
+                        <p class="text-2xl font-bold" id="active-equipment">-</p>
+                    </div>
+                    <i class="fas fa-cogs text-3xl opacity-50"></i>
+                </div>
+            </div>
+            <div class="metric-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm opacity-90">Anomalies Detected</p>
+                        <p class="text-2xl font-bold" id="anomalies-count">-</p>
+                    </div>
+                    <i class="fas fa-exclamation-triangle text-3xl opacity-50"></i>
+                </div>
+            </div>
+            <div class="metric-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm opacity-90">Pending Maintenance</p>
+                        <p class="text-2xl font-bold" id="pending-maintenance">-</p>
+                    </div>
+                    <i class="fas fa-wrench text-3xl opacity-50"></i>
+                </div>
+            </div>
+            <div class="metric-card p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm opacity-90">Predicted Failures</p>
+                        <p class="text-2xl font-bold" id="predicted-failures">-</p>
+                    </div>
+                    <i class="fas fa-chart-line text-3xl opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Sensor Data Chart -->
+            <div class="card p-6">
+                <h2 class="text-xl font-semibold mb-4">Sensor Data</h2>
+                <p class="text-gray-600 mb-4">Live sensor readings from active equipment</p>
+                <div id="sensor-chart" style="height: 400px;"></div>
+            </div>
+
+            <!-- Equipment Status -->
+            <div class="card p-6">
+                <h2 class="text-xl font-semibold mb-4">Equipment Status</h2>
+                <p class="text-gray-600 mb-4">Current status of all equipment</p>
+                <div id="equipment-status" class="space-y-3">
+                    <!-- Equipment cards will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Anomalies and Maintenance -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Recent Anomalies -->
+            <div class="card p-6">
+                <h2 class="text-xl font-semibold mb-4">Recent Anomalies</h2>
+                <p class="text-gray-600 mb-4">Latest detected anomalies</p>
+                <div id="anomalies-list" class="space-y-3">
+                    <!-- Anomaly items will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Maintenance Schedule -->
+            <div class="card p-6">
+                <h2 class="text-xl font-semibold mb-4">Maintenance Schedule</h2>
+                <p class="text-gray-600 mb-4">Upcoming maintenance tasks</p>
+                <div id="maintenance-list" class="space-y-3">
+                    <!-- Maintenance items will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let equipmentData = [];
+        let sensorData = [];
+        let anomalies = [];
+        let maintenanceTasks = [];
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+            setInterval(loadDashboardData, 30000); // Refresh every 30 seconds
+            
+            // Setup file input
+            document.getElementById('fileInput').addEventListener('change', handleFileSelect);
+        });
+
+        // Notification system
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Upload modal functions
+        function showUploadModal() {
+            document.getElementById('uploadModal').classList.add('show');
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('show');
+            document.getElementById('uploadStatus').innerHTML = '';
+            document.getElementById('fileInput').value = '';
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const uploadStatus = document.getElementById('uploadStatus');
+                uploadStatus.innerHTML = `
+                    <div class="text-sm text-gray-600">
+                        <i class="fas fa-file mr-2"></i>${file.name}
+                        <span class="text-gray-500">(${(file.size / 1024).toFixed(2)} KB)</span>
+                    </div>
+                `;
+            }
+        }
+
+        async function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showNotification('Please select a file first', 'error');
+                return;
+            }
+
+            const uploadStatus = document.getElementById('uploadStatus');
+            uploadStatus.innerHTML = '<div class="loading"></div> Uploading...';
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showNotification(result.message || 'File uploaded successfully!', 'success');
+                    closeUploadModal();
+                    setTimeout(() => loadDashboardData(), 1000);
+                } else {
+                    showNotification(result.detail || 'Upload failed', 'error');
+                }
+            } catch (error) {
+                showNotification('Upload failed: ' + error.message, 'error');
+            } finally {
+                uploadStatus.innerHTML = '';
+            }
+        }
+
+        async function loadDashboardData() {
+            try {
+                // Show loading state
+                document.querySelectorAll('.metric-card p:last-child').forEach(el => {
+                    el.innerHTML = '<div class="loading"></div>';
+                });
+
+                // Load all data
+                const [overview, equipment, sensorPoints, anomalyList, maintenance] = await Promise.all([
+                    fetch('/api/overview').then(r => r.json()),
+                    fetch('/api/equipment').then(r => r.json()),
+                    fetch('/api/sensor-data').then(r => r.json()),
+                    fetch('/api/anomalies').then(r => r.json()),
+                    fetch('/api/maintenance').then(r => r.json())
+                ]);
+
+                equipmentData = equipment;
+                sensorData = sensorPoints;
+                anomalies = anomalyList;
+                maintenanceTasks = maintenance;
+
+                // Update UI
+                updateOverviewCards(overview);
+                updateEquipmentStatus(equipment);
+                updateSensorChart(sensorPoints);
+                updateAnomaliesList(anomalyList);
+                updateMaintenanceList(maintenance);
+
+                showNotification('Dashboard updated successfully', 'success');
+
+            } catch (error) {
+                console.error('Error loading dashboard data:', error);
+                showNotification('Failed to load dashboard data', 'error');
+            }
+        }
+
+        function updateOverviewCards(overview) {
+            document.getElementById('active-equipment').textContent = overview.active_equipment;
+            document.getElementById('anomalies-count').textContent = overview.anomalies_detected;
+            document.getElementById('pending-maintenance').textContent = overview.pending_maintenance;
+            document.getElementById('predicted-failures').textContent = overview.predicted_failures;
+        }
+
+        function updateEquipmentStatus(equipment) {
+            const container = document.getElementById('equipment-status');
+            container.innerHTML = '';
+
+            if (equipment.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No equipment data available</p>';
+                return;
+            }
+
+            equipment.forEach(eq => {
+                const statusClass = `status-${eq.status}`;
+                const healthColor = eq.health_score > 70 ? 'green' : eq.health_score > 40 ? 'orange' : 'red';
+                
+                const card = document.createElement('div');
+                card.className = 'border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer';
+                card.onclick = () => showEquipmentDetails(eq);
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-semibold">${eq.name}</h3>
+                            <p class="text-sm text-gray-600">${eq.location}</p>
+                            <p class="text-sm text-gray-600">${eq.model}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="${statusClass} font-semibold">${eq.status.toUpperCase()}</span>
+                            <div class="mt-2">
+                                <div class="text-sm">Health: ${eq.health_score}%</div>
+                                <div class="w-16 bg-gray-200 rounded-full h-2 mt-1">
+                                    <div class="bg-${healthColor}-500 h-2 rounded-full" style="width: ${eq.health_score}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-3 text-sm text-gray-600">
+                        <div>RUL: ${eq.rul} days</div>
+                        <div>Failure Risk: ${(eq.failure_prediction * 100).toFixed(1)}%</div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function updateSensorChart(sensorPoints) {
+            const container = document.getElementById('sensor-chart');
+            
+            if (sensorPoints.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">No sensor data available. Upload data to see charts.</p>';
+                return;
+            }
+
+            const timestamps = sensorPoints.map(p => p.timestamp);
+            const temperatures = sensorPoints.map(p => p.temperature);
+            const pressures = sensorPoints.map(p => p.pressure);
+            const vibrations = sensorPoints.map(p => p.vibration);
+
+            const trace1 = {
+                x: timestamps,
+                y: temperatures,
+                type: 'scatter',
+                mode: 'lines',
+                name: 'Temperature (°C)',
+                line: {color: 'red'}
+            };
+
+            const trace2 = {
+                x: timestamps,
+                y: pressures,
+                type: 'scatter',
+                mode: 'lines',
+                name: 'Pressure (PSI)',
+                yaxis: 'y2',
+                line: {color: 'blue'}
+            };
+
+            const trace3 = {
+                x: timestamps,
+                y: vibrations,
+                type: 'scatter',
+                mode: 'lines',
+                name: 'Vibration (Hz)',
+                yaxis: 'y3',
+                line: {color: 'green'}
+            };
+
+            const layout = {
+                title: 'Sensor Readings Over Time',
+                xaxis: {title: 'Time'},
+                yaxis: {title: 'Temperature (°C)', side: 'left'},
+                yaxis2: {title: 'Pressure (PSI)', side: 'right', overlaying: 'y'},
+                yaxis3: {title: 'Vibration (Hz)', side: 'right', overlaying: 'y', position: 0.85},
+                hovermode: 'x unified',
+                margin: {l: 50, r: 50, t: 50, b: 50}
+            };
+
+            Plotly.newPlot('sensor-chart', [trace1, trace2, trace3], layout);
+        }
+
+        function updateAnomaliesList(anomalyList) {
+            const container = document.getElementById('anomalies-list');
+            container.innerHTML = '';
+
+            if (anomalyList.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No anomalies detected</p>';
+                return;
+            }
+
+            const recentAnomalies = anomalyList.slice(-5).reverse();
+
+            recentAnomalies.forEach(anomaly => {
+                const severityClass = `severity-${anomaly.severity}`;
+                const timeAgo = getTimeAgo(new Date(anomaly.timestamp));
+                
+                const item = document.createElement('div');
+                item.className = 'border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer';
+                item.onclick = () => showAnomalyDetails(anomaly);
+                item.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-semibold">${anomaly.equipment_name}</h4>
+                            <p class="text-sm text-gray-600">${anomaly.description}</p>
+                            <p class="text-xs text-gray-500 mt-1">${timeAgo}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="${severityClass} font-semibold text-sm">${anomaly.severity.toUpperCase()}</span>
+                            <div class="text-sm mt-1">Score: ${(anomaly.score * 100).toFixed(1)}%</div>
+                        </div>
+                    </div>
+                    <div class="mt-2 text-xs text-gray-600">
+                        <div>T: ${anomaly.sensor_readings.temperature}°C | P: ${anomaly.sensor_readings.pressure} PSI | V: ${anomaly.sensor_readings.vibration} Hz</div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function updateMaintenanceList(maintenance) {
+            const container = document.getElementById('maintenance-list');
+            container.innerHTML = '';
+
+            const pendingTasks = maintenance.filter(t => t.status === 'pending').slice(0, 5);
+
+            if (pendingTasks.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No pending maintenance tasks</p>';
+                return;
+            }
+
+            pendingTasks.forEach(task => {
+                const priorityClass = `priority-${task.priority}`;
+                const dueDate = new Date(task.due_date).toLocaleDateString();
+                
+                const item = document.createElement('div');
+                item.className = 'border rounded-lg p-4 hover:shadow-md transition-shadow cursor-pointer';
+                item.onclick = () => showMaintenanceDetails(task);
+                item.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-semibold">${task.equipment_name}</h4>
+                            <p class="text-sm text-gray-600">${task.task}</p>
+                            <p class="text-xs text-gray-500 mt-1">Due: ${dueDate}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="${priorityClass} text-white text-xs px-2 py-1 rounded">${task.priority.toUpperCase()}</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diff = now - date;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const days = Math.floor(hours / 24);
+            
+            if (days > 0) return `${days} day${days > 1 ? 's' : ''} ago`;
+            if (hours > 0) return `${hours} hour${hours > 1 ? 's' : ''} ago`;
+            return 'Just now';
+        }
+
+        async function refreshData() {
+            await loadDashboardData();
+        }
+
+        async function detectAnomalies() {
+            try {
+                showNotification('Running anomaly detection...', 'warning');
+                
+                const response = await fetch('/api/detect-anomalies', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'}
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(`Anomaly detection completed! Found ${result.anomalies.length} new anomalies.`, 'success');
+                    await loadDashboardData();
+                } else {
+                    showNotification('Error detecting anomalies. Please try again.', 'error');
+                }
+            } catch (error) {
+                console.error('Error detecting anomalies:', error);
+                showNotification('Error detecting anomalies. Please try again.', 'error');
+            }
+        }
+
+        function showEquipmentDetails(equipment) {
+            showNotification(`Equipment details for ${equipment.name}`, 'success');
+        }
+
+        function showAnomalyDetails(anomaly) {
+            showNotification(`Anomaly details: ${anomaly.description}`, 'warning');
+        }
+
+        function showMaintenanceDetails(task) {
+            showNotification(`Maintenance task: ${task.task}`, 'success');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('uploadModal');
+            if (event.target === modal) {
+                closeUploadModal();
+            }
+        }
+    </script>
+</body>
+</html>

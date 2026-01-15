@@ -1,0 +1,14 @@
+{
+  "query": "Stratasys 3D Printer failure rate issues",
+  "timestamp": "2026-01-08T12:49:09.845323",
+  "num_results": 1,
+  "results": [
+    {
+      "title": "General information about Stratasys 3D Printer failure rate issues",
+      "url": "https://example.com/general",
+      "snippet": "Basic product information and specifications...",
+      "relevance_score": 0.6,
+      "source": "general"
+    }
+  ]
+}

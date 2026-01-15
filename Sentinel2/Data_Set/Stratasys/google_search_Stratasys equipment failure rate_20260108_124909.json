@@ -1,0 +1,14 @@
+{
+  "query": "Stratasys equipment failure rate",
+  "timestamp": "2026-01-08T12:49:09.724096",
+  "num_results": 1,
+  "results": [
+    {
+      "title": "General information about Stratasys equipment failure rate",
+      "url": "https://example.com/general",
+      "snippet": "Basic product information and specifications...",
+      "relevance_score": 0.6,
+      "source": "general"
+    }
+  ]
+}

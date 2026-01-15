@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Test</title>
+    <script>
+        async function testAPI() {
+            try {
+                console.log('Testing API endpoints...');
+                
+                // Test each endpoint individually
+                const overview = await fetch('/api/overview').then(r => r.json());
+                console.log('Overview:', overview);
+                
+                const equipment = await fetch('/api/equipment').then(r => r.json());
+                console.log('Equipment:', equipment);
+                
+                const predictions = await fetch('/api/predictions').then(r => r.json());
+                console.log('Predictions:', predictions);
+                
+                const incidents = await fetch('/api/incidents').then(r => r.json());
+                console.log('Incidents:', incidents);
+                
+                const maintenance = await fetch('/api/maintenance').then(r => r.json());
+                console.log('Maintenance:', maintenance);
+                
+                document.getElementById('status').innerHTML = '✅ All APIs loaded successfully';
+                document.getElementById('status').style.color = 'green';
+                
+            } catch (error) {
+                console.error('API Test Error:', error);
+                document.getElementById('status').innerHTML = '❌ Error: ' + error.message;
+                document.getElementById('status').style.color = 'red';
+            }
+        }
+        
+        // Test on page load
+        document.addEventListener('DOMContentLoaded', testAPI);
+    </script>
+</head>
+<body>
+    <h1>Dashboard API Test</h1>
+    <div id="status">Testing APIs...</div>
+    <button onclick="testAPI()">Test Again</button>
+</body>
+</html>

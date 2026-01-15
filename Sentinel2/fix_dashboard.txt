@@ -1,0 +1,7 @@
+Line 440 should be:
+                    updatePredictionsStatus(predictions);
+
+Instead of:
+                    updatePredictionsStatus(predictions);
+
+This is causing the JavaScript error because the function is named updatePredictionsStatus but being called as updatePredictionsStatus.

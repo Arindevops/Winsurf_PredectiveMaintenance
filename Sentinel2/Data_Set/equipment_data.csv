@@ -1,0 +1,30 @@
+id,name,status,location,model,manufacturer,commissioned_date,manufacture_eol,design_capacity,operating_hours,installation_type,warranty_expiry,asset_criticality,environment
+EQP-001,Primary Compressor,operational,Plant A - Production Line 1,Atlas Copco GA55+,Atlas Copco,2021-03-15,2031-03-15,"500 CFM",8760,Fixed,2023-03-15,Critical,Indoor
+EQP-002,Secondary Pump,operational,Plant A - Production Line 1,Grundfos CRN-32,Grundfos,2021-06-20,2031-06-20,"150 GPM",7440,Fixed,2023-06-20,High,Outdoor
+EQP-003,Cooling Tower,warning,Plant B - Cooling System,Marley MC-150,Marley,2020-09-10,2030-09-10,"500 Tons",9500,Outdoor,2022-09-10,High,Outdoor
+EQP-004,Control Panel,operational,Plant A - Control Room,Siemens S7-1500,Siemens,2022-01-05,2032-01-05,"128 I/O",6570,Panel,2024-01-05,Medium,Indoor
+EQP-005,Backup Generator,maintenance,Plant B - Emergency Power,Caterpillar C15,Caterpillar,2019-11-12,2029-11-12,"500 kW",10950,Outdoor,2021-11-12,Critical,Outdoor
+EQP-006,Hydraulic Press,operational,Plant A - Workshop,Hyundai HP-3000,Hyundai,2021-08-30,2031-08-30,"300 Tons",8030,Fixed,2023-08-30,High,Indoor
+EQP-007,Air Handler,operational,Plant B - HVAC,Carrier 50TCQ,Carrier,2022-04-18,2032-04-18,"20000 CFM",6200,Rooftop,2024-04-18,Medium,Outdoor
+EQP-008,Chiller,warning,Plant B - Cooling System,Trane RTAC 300,Trane,2020-12-01,2030-12-01,"300 Tons",8760,Outdoor,2022-12-01,Critical,Indoor
+EQP-009,Conveyor System,operational,Plant A - Production Line 2,Dematic DC-2000,Dematic,2021-10-25,2031-10-25,"2000 FPM",7020,Fixed,2023-10-25,High,Indoor
+EQP-010,Boiler,operational,Plant B - Boiler Room,Cleaver-Brooks CB-1000,Cleaver-Brooks,2019-05-15,2029-05-15,"1000 HP",11200,Fixed,2021-05-15,Critical,Indoor
+EQP-011,Industrial Fan,operational,Plant A - Ventilation System,Howden Buffalo AF-2500,Howden,2022-02-28,2032-02-28,"15000 CFM",8000,Fixed,2023-02-28,Medium,Indoor
+EQP-012,Steam Generator,operational,Plant A - Power Generation,GE Power J920,GE,2021-07-10,2031-07-10,"2000 kW",15000,Outdoor,2022-07-10,High,Indoor
+EQP-013,Water Treatment System,operational,Plant A - Water Treatment,Veolia Water Tech,2022-03-20,2032-03-20,"500 GPM",12000,Outdoor,2023-03-20,Medium,Indoor
+EQP-014,Fire Suppression System,operational,Plant A - Safety Systems,Ansul Silo,Ansul,2021-09-05,2031-09-05,"1000 GPM",5000,Outdoor,2022-09-05,High,Indoor
+EQP-015,Electrical Transformer,operational,Plant A - Power Distribution,ABB,ABB,2021-08-15,2031-08-15,"1000 kVA",8760,Fixed,2023-08-15,Critical,Indoor
+EQP-016,Industrial Oven,operational,Plant A - Heat Treatment,Nordson MP-200,Nordson,2022-01-10,2031-01-10,"500°C",2000,Outdoor,2023-01-10,High,Indoor
+EQP-017,Painting System,operational,Plant A - Surface Treatment,Binks Paints,Binks,2022-02-28,2031-02-28,"1000 L",8760,Fixed,2023-02-28,Medium,Indoor
+EQP-018,Quality Control System,operational,Plant A - Quality Assurance,Mettler Toledo,Mettler,2022-04-10,2031-04-10,"1000 units",8760,Fixed,2023-04-10,High,Indoor
+EQP-019,Robotics System,operational,Plant A - Automation,KUKA Robots,KUKA,2022-05-20,2031-05-20,"5000 kg",8760,Fixed,2023-05-20,High,Indoor
+EQP-020,3D Printer,operational,Plant A - Prototyping,Stratasys,Stratasys,2022-06-15,2031-06-15,"500 mm",8760,Fixed,2023-06-15,High,Indoor
+EQP-021,3D Printer New,operational,Plant A - Prototyping,Stratasys,Stratasys,2025-06-15,2035-06-15,"500 mm",8760,Fixed,2026-06-15,High,Indoor
+EQP-022,3D Printer Epson,operational,Plant A - Prototyping,Epson2021,Epson,2025-06-15,2035-06-15,"500 mm",8760,Fixed,2026-06-15,High,Indoor
+EQP-024,Printer Epson,operational,Plant A - Prototyping,Epson2024,Epson,2025-06-18,2035-06-15,"500 mm",8760,Fixed,2026-06-15,High,Indoor
+EQP-025,Quality Control System,operational,Plant A - Quality Assurance,Mettler Toledo,Mettler,2025-04-10,2035-04-10,"1000 units",8760,Fixed,2026-04-10,High,Indoor
+EQP-026,Printer Epson,operational,Plant B - Prototyping,Epson2024,Epson,2025-08-18,2035-06-15,"500 mm",8760,Fixed,2026-09-30,High,Indoor
+EQP-027,HVAC,operational,Plant B - Quality Assurance,Mettler Toledo,Mettler,2025-07-15,2035-07-14,"1000 units",8760,Fixed,2026-07-15,High,Indoor
+EQP-028,HVAC,operational,Plant A - Quality Assurance,Mettler Toledo,Mettler,2025-07-18,2035-07-18,"1000 units",8760,Fixed,2026-07-18,High,Indoor
+EQP-029,Generator,operational,Plant A - Quality Assurance,Honda Motors,Honda,2025-07-18,2035-07-18,"1000 units",8760,Fixed,2026-07-18,High,Outdoor
+EQP-029,HVAC,operational,Plant A - Quality Assurance,Mettler Toledo,Mettler,2025-07-18,2035-07-18,"1000 units",8760,Fixed,2026-07-18,High,Indoor

@@ -1,0 +1,21 @@
+{
+  "query": "Stratasys customer complaints forum",
+  "timestamp": "2026-01-08T12:49:09.952813",
+  "num_results": 2,
+  "results": [
+    {
+      "title": "Customer complaints about Stratasys equipment",
+      "url": "https://example.com/complaints",
+      "snippet": "Users report various issues with equipment reliability and durability...",
+      "relevance_score": 0.8,
+      "source": "forum"
+    },
+    {
+      "title": "Quality issues with Stratasys products",
+      "url": "https://example.com/quality",
+      "snippet": "Analysis shows higher than expected failure rates...",
+      "relevance_score": 0.7,
+      "source": "review"
+    }
+  ]
+}

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anomaly Detection - Sentinel2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/navigation.css">
+    <style>
+        :root {
+            --primary-color: #3F51B5;
+            --background-color: #E8EAF6;
+            --accent-color: #FF9800;
+        }
+        
+        body {
+            background-color: var(--background-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .severity-critical { 
+            color: #DC2626; 
+            background-color: #FEE2E2;
+            border: 1px solid #FCA5A5;
+        }
+        .severity-high { 
+            color: #EA580C; 
+            background-color: #FED7AA;
+            border: 1px solid #FDBA74;
+        }
+        .severity-medium { 
+            color: #D97706; 
+            background-color: #FEF3C7;
+            border: 1px solid #FDE047;
+        }
+        .severity-low { 
+            color: #059669; 
+            background-color: #D1FAE5;
+            border: 1px solid #6EE7B7;
+        }
+        
+        .btn {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .loading { 
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: white;
+            z-index: 1001;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.3s ease;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .notification.success { background-color: #4CAF50; }
+        .notification.error { background-color: #F44336; }
+        .notification.warning { background-color: #FF9800; }
+        
+        .anomaly-row {
+            transition: all 0.2s ease;
+        }
+        
+        .anomaly-row:hover {
+            background-color: #F9FAFB;
+            transform: scale(1.01);
+        }
+        
+        .filter-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .stats-card {
+            background: linear-gradient(135deg, var(--primary-color), #5C6BC0);
+            color: white;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Include Navigation -->
+    {% include "navigation.html" %}
+
+    <!-- Main Content Area -->
+    <div class="main-content" id="mainContent">
+        <!-- Notification Container -->
+        <div id="notification" class="notification"></div>
+
+        <div class="py-6">
+            <!-- Header -->
+            <header class="mb-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900">Anomaly Detection</h1>
+                        <p class="text-gray-600">Comprehensive view of all detected equipment anomalies and incidents</p>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button onclick="refreshAnomalies()" class="btn bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                            <i class="fas fa-sync-alt mr-2"></i>Refresh
+                        </button>
+                        <button onclick="exportAnomalies()" class="btn bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+                            <i class="fas fa-download mr-2"></i>Export
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Statistics Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="stats-card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-90">Total Anomalies</p>
+                            <p class="text-2xl font-bold" id="total-anomalies">-</p>
+                        </div>
+                        <i class="fas fa-exclamation-triangle text-3xl opacity-50"></i>
+                    </div>
+                </div>
+                <div class="stats-card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-90">Critical</p>
+                            <p class="text-2xl font-bold" id="critical-anomalies">-</p>
+                        </div>
+                        <i class="fas fa-skull-crossbones text-3xl opacity-50"></i>
+                    </div>
+                </div>
+                <div class="stats-card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-90">Total Cost</p>
+                            <p class="text-2xl font-bold" id="total-cost">-</p>
+                        </div>
+                        <i class="fas fa-dollar-sign text-3xl opacity-50"></i>
+                    </div>
+                </div>
+                <div class="stats-card p-6">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-90">Avg Resolution Time</p>
+                            <p class="text-2xl font-bold" id="avg-resolution">-</p>
+                        </div>
+                        <i class="fas fa-clock text-3xl opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section rounded-lg p-6 mb-8">
+                <h3 class="text-lg font-semibold mb-4">Filter Anomalies</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Search Equipment</label>
+                        <input type="text" id="search-equipment" placeholder="Equipment ID, name, or location..." 
+                               class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Severity</label>
+                        <select id="severity-filter" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900">
+                            <option value="">All Severities</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Date Range</label>
+                        <select id="date-filter" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900">
+                            <option value="">All Time</option>
+                            <option value="7">Last 7 Days</option>
+                            <option value="30">Last 30 Days</option>
+                            <option value="90">Last 90 Days</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Anomaly Type</label>
+                        <select id="anomaly-type-filter" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900">
+                            <option value="">All Types</option>
+                            <option value="incident">Incident-Based</option>
+                            <option value="isolation_forest">Isolation Forest</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Status</label>
+                        <select id="status-filter" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900">
+                            <option value="">All Statuses</option>
+                            <option value="open">Open</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="investigating">Investigating</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-end mt-4 space-x-2">
+                    <button onclick="clearFilters()" class="btn bg-gray-500 text-white px-4 py-2 rounded hover:bg-gray-600">
+                        <i class="fas fa-times mr-2"></i>Clear Filters
+                    </button>
+                    <button onclick="applyFilters()" class="btn bg-white text-purple-700 px-4 py-2 rounded hover:bg-gray-100">
+                        <i class="fas fa-filter mr-2"></i>Apply Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Anomalies Table -->
+            <div class="card">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-semibold">Anomaly Records</h2>
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded" id="record-count">Loading...</span>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" onclick="sortTable('date')">
+                                        Date <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" onclick="sortTable('equipment_id')">
+                                        Equipment <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Type
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Description
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" onclick="sortTable('severity')">
+                                        Severity <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100" onclick="sortTable('risk_level')">
+                                        Risk Level <i class="fas fa-sort ml-1"></i>
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Details
+                                    </th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="anomalies-tbody" class="bg-white divide-y divide-gray-200">
+                                <!-- Anomaly rows will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="flex items-center justify-between mt-4">
+                        <div class="text-sm text-gray-700">
+                            Showing <span id="showing-from">0</span> to <span id="showing-to">0</span> of <span id="total-records">0</span> results
+                        </div>
+                        <div class="flex space-x-2">
+                            <button onclick="previousPage()" id="prev-btn" class="btn bg-gray-300 text-gray-700 px-3 py-1 rounded hover:bg-gray-400 disabled:opacity-50" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span class="px-3 py-1" id="page-info">Page 1 of 1</span>
+                            <button onclick="nextPage()" id="next-btn" class="btn bg-gray-300 text-gray-700 px-3 py-1 rounded hover:bg-gray-400 disabled:opacity-50" disabled>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/navigation.js"></script>
+    <script>
+        let anomalies = [];
+        let filteredAnomalies = [];
+        let equipmentData = [];
+        let currentPage = 1;
+        const recordsPerPage = 20;
+        let sortField = 'incident_date';
+        let sortDirection = 'desc';
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            setActiveNavItem();
+            loadAnomalies();
+            
+            // Setup filter listeners
+            document.getElementById('search-equipment').addEventListener('input', debounce(applyFilters, 300));
+            document.getElementById('severity-filter').addEventListener('change', applyFilters);
+            document.getElementById('date-filter').addEventListener('change', applyFilters);
+            document.getElementById('anomaly-type-filter').addEventListener('change', applyFilters);
+            document.getElementById('status-filter').addEventListener('change', applyFilters);
+        });
+
+        async function loadAnomalies() {
+            try {
+                showLoading();
+                
+                // Load equipment data and both types of anomalies
+                const [equipmentResponse, incidentsResponse, isolationResponse] = await Promise.all([
+                    fetch('/api/equipment'),
+                    fetch('/api/incidents'),
+                    fetch('/api/anomalies/isolation-forest')
+                ]);
+                
+                const equipmentData = await equipmentResponse.json();
+                const incidentsData = await incidentsResponse.json();
+                const isolationData = await isolationResponse.json();
+                
+                // Store equipment data for name lookup
+                window.equipmentData = equipmentData;
+                console.log(`📊 Loaded ${equipmentData.length} equipment records`);
+                console.log(`🚨 Loaded ${incidentsData.filter(i => i.incident_type === 'failure').length} incident anomalies`);
+                console.log(`🌲 Loaded ${isolationData.anomalies.length} Isolation Forest anomalies`);
+                
+                // Debug: Show sample equipment data
+                if (equipmentData.length > 0) {
+                    console.log('🔧 Sample equipment:', equipmentData[0]);
+                }
+                
+                // Process incident-based anomalies
+                const incidentAnomalies = incidentsData
+                    .filter(incident => incident.incident_type === 'failure')
+                    .map(incident => {
+                        const equipment = equipmentData.find(eq => eq.id === incident.equipment_id);
+                        return {
+                            ...incident,
+                            date: incident.incident_date,
+                            anomaly_type: 'incident',
+                            risk_level: incident.severity === 'critical' ? 'CRITICAL' : 
+                                       incident.severity === 'high' ? 'HIGH' : 
+                                       incident.severity === 'medium' ? 'MEDIUM' : 'LOW',
+                            equipment_name: equipment ? equipment.name : incident.equipment_id,
+                            equipment_location: equipment ? equipment.location : 'Unknown'
+                        };
+                    });
+                
+                // Process Isolation Forest anomalies
+                const isolationAnomalies = isolationData.anomalies.map(anomaly => {
+                    const equipment = equipmentData.find(eq => eq.id === anomaly.equipment_id);
+                    return {
+                        ...anomaly,
+                        date: anomaly.timestamp,
+                        description: `Sensor anomaly detected (score: ${anomaly.anomaly_score.toFixed(3)})`,
+                        severity: 'medium', // Default severity for sensor anomalies
+                        repair_cost: 0, // No direct cost for sensor anomalies
+                        root_cause: 'Sensor pattern deviation',
+                        equipment_name: equipment ? equipment.name : anomaly.equipment_id,
+                        equipment_location: equipment ? equipment.location : 'Unknown'
+                    };
+                });
+                
+                // Combine both types
+                anomalies = [...incidentAnomalies, ...isolationAnomalies];
+                filteredAnomalies = [...anomalies];
+                
+                updateStatistics();
+                renderTable();
+                hideLoading();
+            } catch (error) {
+                console.error('Error loading anomalies:', error);
+                showNotification('Failed to load anomaly data', 'error');
+                hideLoading();
+            }
+        }
+
+        function updateStatistics() {
+            const total = filteredAnomalies.length;
+            const critical = filteredAnomalies.filter(a => a.severity === 'critical').length;
+            const totalCost = filteredAnomalies.reduce((sum, a) => sum + (a.repair_cost || 0), 0);
+            
+            document.getElementById('total-anomalies').textContent = total;
+            document.getElementById('critical-anomalies').textContent = critical;
+            document.getElementById('total-cost').textContent = `$${totalCost.toLocaleString()}`;
+            document.getElementById('avg-resolution').textContent = '2.5 days'; // Placeholder
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('anomalies-tbody');
+            tbody.innerHTML = '';
+            
+            if (filteredAnomalies.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="px-6 py-4 text-center text-gray-500">No anomalies found</td></tr>';
+                updatePagination();
+                return;
+            }
+            
+            // Sort data
+            const sortedData = [...filteredAnomalies].sort((a, b) => {
+                let aVal = a[sortField];
+                let bVal = b[sortField];
+                
+                if (sortField === 'incident_date') {
+                    aVal = new Date(aVal);
+                    bVal = new Date(bVal);
+                } else if (sortField === 'repair_cost') {
+                    aVal = parseFloat(aVal) || 0;
+                    bVal = parseFloat(bVal) || 0;
+                }
+                
+                if (sortDirection === 'asc') {
+                    return aVal > bVal ? 1 : -1;
+                } else {
+                    return aVal < bVal ? 1 : -1;
+                }
+            });
+            
+            // Pagination
+            const startIndex = (currentPage - 1) * recordsPerPage;
+            const endIndex = startIndex + recordsPerPage;
+            const pageData = sortedData.slice(startIndex, endIndex);
+            
+            pageData.forEach(anomaly => {
+                const row = createAnomalyRow(anomaly);
+                tbody.appendChild(row);
+            });
+            
+            updatePagination();
+        }
+
+        function createAnomalyRow(anomaly) {
+            const row = document.createElement('tr');
+            row.className = 'anomaly-row cursor-pointer';
+            
+            const date = new Date(anomaly.date).toLocaleDateString();
+            const severityClass = `severity-${anomaly.severity}`;
+            const cost = (anomaly.repair_cost || 0).toLocaleString();
+            
+            // Determine type badge and details
+            let typeBadge, typeIcon, detailsContent;
+            if (anomaly.anomaly_type === 'isolation_forest') {
+                typeBadge = '<span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded">Isolation Forest</span>';
+                typeIcon = '<i class="fas fa-tree text-purple-500"></i>';
+                detailsContent = `
+                    <div class="text-xs space-y-1">
+                        <div><strong>Anomaly Score:</strong> ${anomaly.anomaly_score.toFixed(3)}</div>
+                        <div><strong>Temperature:</strong> ${anomaly.sensor_readings.temperature_celsius}°C</div>
+                        <div><strong>Vibration:</strong> ${anomaly.sensor_readings.vibration_hz}Hz</div>
+                        <div><strong>Pressure:</strong> ${anomaly.sensor_readings.pressure_psi}PSI</div>
+                    </div>
+                `;
+            } else {
+                typeBadge = '<span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded">Incident</span>';
+                typeIcon = '<i class="fas fa-exclamation-triangle text-red-500"></i>';
+                detailsContent = `
+                    <div class="text-xs space-y-1">
+                        <div><strong>Cost:</strong> $${cost}</div>
+                        <div><strong>Root Cause:</strong> ${anomaly.root_cause || 'Unknown'}</div>
+                    </div>
+                `;
+            }
+            
+            // Risk level badge
+            const riskLevelBadge = `<span class="px-2 py-1 text-xs rounded ${
+                anomaly.risk_level === 'CRITICAL' ? 'bg-red-500 text-white' :
+                anomaly.risk_level === 'HIGH' ? 'bg-orange-500 text-white' :
+                anomaly.risk_level === 'MEDIUM' ? 'bg-yellow-500 text-white' :
+                'bg-green-500 text-white'
+            }">${anomaly.risk_level}</span>`;
+            
+            row.innerHTML = `
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${date}</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm">
+                        <div class="font-medium text-gray-900">${anomaly.equipment_id}</div>
+                        <div class="text-gray-600 font-medium">${anomaly.equipment_name || getEquipmentName(anomaly.equipment_id)}</div>
+                        <div class="text-xs text-gray-400 flex items-center">
+                            <i class="fas fa-map-marker-alt mr-1"></i>
+                            ${anomaly.equipment_location || 'Unknown'}
+                        </div>
+                    </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    ${typeBadge}
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900">
+                    <div class="max-w-xs truncate" title="${anomaly.description}">
+                        ${anomaly.description}
+                    </div>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    <span class="px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${severityClass}">
+                        ${anomaly.severity.toUpperCase()}
+                    </span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                    ${riskLevelBadge}
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-900">
+                    ${detailsContent}
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                    <button onclick="viewAnomalyDetails('${anomaly.equipment_id}', '${anomaly.date}', '${anomaly.anomaly_type}')" class="text-blue-600 hover:text-blue-900 mr-3">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button onclick="investigateAnomaly('${anomaly.equipment_id}', '${anomaly.date}', '${anomaly.anomaly_type}')" class="text-green-600 hover:text-green-900">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </td>
+            `;
+            
+            return row;
+        }
+
+        function getEquipmentName(equipmentId) {
+            // Use the loaded equipment data to get the actual name
+            if (window.equipmentData) {
+                const equipment = window.equipmentData.find(eq => eq.id === equipmentId);
+                return equipment ? equipment.name : equipmentId;
+            }
+            return equipmentId; // Fallback to ID if data not loaded
+        }
+
+        function updatePagination() {
+            const totalRecords = filteredAnomalies.length;
+            const totalPages = Math.ceil(totalRecords / recordsPerPage);
+            const startIndex = (currentPage - 1) * recordsPerPage + 1;
+            const endIndex = Math.min(currentPage * recordsPerPage, totalRecords);
+            
+            document.getElementById('record-count').textContent = `${totalRecords} records`;
+            document.getElementById('showing-from').textContent = totalRecords > 0 ? startIndex : 0;
+            document.getElementById('showing-to').textContent = endIndex;
+            document.getElementById('total-records').textContent = totalRecords;
+            document.getElementById('page-info').textContent = `Page ${currentPage} of ${totalPages}`;
+            
+            document.getElementById('prev-btn').disabled = currentPage === 1;
+            document.getElementById('next-btn').disabled = currentPage === totalPages || totalPages === 0;
+        }
+
+        function sortTable(field) {
+            if (sortField === field) {
+                sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+                sortField = field;
+                sortDirection = 'asc';
+            }
+            renderTable();
+        }
+
+        function applyFilters() {
+            const searchTerm = document.getElementById('search-equipment').value.toLowerCase();
+            const severityFilter = document.getElementById('severity-filter').value;
+            const dateFilter = document.getElementById('date-filter').value;
+            const anomalyTypeFilter = document.getElementById('anomaly-type-filter').value;
+            const statusFilter = document.getElementById('status-filter').value;
+            
+            filteredAnomalies = anomalies.filter(anomaly => {
+                // Search filter - include equipment ID, name, and location
+                if (searchTerm && !anomaly.equipment_id.toLowerCase().includes(searchTerm) && 
+                    !(anomaly.equipment_name && anomaly.equipment_name.toLowerCase().includes(searchTerm)) &&
+                    !(anomaly.equipment_location && anomaly.equipment_location.toLowerCase().includes(searchTerm)) &&
+                    !anomaly.description.toLowerCase().includes(searchTerm)) {
+                    return false;
+                }
+                
+                // Severity filter
+                if (severityFilter && anomaly.severity !== severityFilter) {
+                    return false;
+                }
+                
+                // Anomaly type filter
+                if (anomalyTypeFilter && anomaly.anomaly_type !== anomalyTypeFilter) {
+                    return false;
+                }
+                
+                // Date filter
+                if (dateFilter) {
+                    const anomalyDate = new Date(anomaly.date);
+                    const daysAgo = parseInt(dateFilter);
+                    const cutoffDate = new Date();
+                    cutoffDate.setDate(cutoffDate.getDate() - daysAgo);
+                    if (anomalyDate < cutoffDate) {
+                        return false;
+                    }
+                }
+                
+                // Status filter (placeholder logic)
+                if (statusFilter && anomaly.status !== statusFilter) {
+                    return false;
+                }
+                
+                return true;
+            });
+            
+            currentPage = 1;
+            updateStatistics();
+            renderTable();
+        }
+
+        function clearFilters() {
+            document.getElementById('search-equipment').value = '';
+            document.getElementById('severity-filter').value = '';
+            document.getElementById('date-filter').value = '';
+            document.getElementById('status-filter').value = '';
+            
+            filteredAnomalies = [...anomalies];
+            currentPage = 1;
+            updateStatistics();
+            renderTable();
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderTable();
+            }
+        }
+
+        function nextPage() {
+            const totalPages = Math.ceil(filteredAnomalies.length / recordsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderTable();
+            }
+        }
+
+        async function refreshAnomalies() {
+            await loadAnomalies();
+            showNotification('Anomaly data refreshed successfully', 'success');
+        }
+
+        function exportAnomalies() {
+            // Create CSV content
+            const headers = ['Date', 'Equipment ID', 'Description', 'Severity', 'Cost', 'Root Cause'];
+            const csvContent = [
+                headers.join(','),
+                ...filteredAnomalies.map(anomaly => [
+                    new Date(anomaly.incident_date).toLocaleDateString(),
+                    anomaly.equipment_id,
+                    `"${anomaly.description}"`,
+                    anomaly.severity,
+                    anomaly.repair_cost || 0,
+                    `"${anomaly.root_cause || 'Unknown'}"`
+                ].join(','))
+            ].join('\n');
+            
+            // Download CSV
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `anomalies_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+            
+            showNotification('Anomaly data exported successfully', 'success');
+        }
+
+        function viewAnomalyDetails(equipmentId, incidentDate) {
+            showNotification(`Viewing details for ${equipmentId} - ${incidentDate}`, 'success');
+        }
+
+        function investigateAnomaly(equipmentId, incidentDate) {
+            showNotification(`Investigating anomaly for ${equipmentId} - ${incidentDate}`, 'warning');
+        }
+
+        function showLoading() {
+            document.getElementById('anomalies-tbody').innerHTML = '<tr><td colspan="7" class="px-6 py-8 text-center"><div class="loading mx-auto"></div><p class="text-gray-500 mt-4">Loading anomaly data...</p></td></tr>';
+        }
+
+        function hideLoading() {
+            // Loading is hidden when table is rendered
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+    </script>
+</body>
+</html>
